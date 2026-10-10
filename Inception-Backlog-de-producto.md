@@ -65,9 +65,17 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU01 |
 | Nombre | Consultar catálogo de álbumes |
 | Descripción | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. Se deben visualizar todos los álbumes en una lista de manera paginada. <br> 2. Se deben ver el nombre, la caratula, genero y fecha de lanzamiento de cada álbum.<br> 3. Cada álbum en la lista debe tener un botón que permita navegar a la información detalla del álbum.<br> 4. Se debe contar con un filtro para hallar álbumes por nombre o genero. <br> 5. En caso de no contar con registros para mostrar se debe mostrar un mensaje notificando que no hay registros disponibles.<br> 6. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador.|
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | Andres Romero |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 |Cargue de la lista total y paginación en front end mostrando cada album| codificación|2.5 | |1 | |
+| 2 |Implantación de filtros en lista para nombre y genero de albumes| codificación|1 | |1 | |
+| 3 |Redirección a detalle del álbum desde cada uno de los álbumes del listado| codificación|0.5 | |1 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -78,9 +86,20 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU02 |
 | Nombre | Consultar la información detallada de un álbum |
 | Descripción | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. Se deben ver el nombre, la caratula, genero, descripción, disquera y fecha de lanzamiento de cada álbum.<br>2. Se debe ver la lista de canciones del álbum (se debe mostrar nombre, la caratula, genero y fecha de lanzamiento), de interpretes (bandas o músicos)(se debe mostrar nombre y la imagen), coleccionistas(se debe mostrar nombre y email) y comentarios (se debe mostrar rating, descripción y nombre del coleccionista) del álbum.<br>3. se debe poder navegar a los detalles de los interpretes o de las canciones del álbum. <br> 4. En caso de no contar con registros para mostrar en alguno de los listados de interpretes o de canciones del álbum se debe mostrar un mensaje notificando que no hay registros disponibles <br> 5. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador.|
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | Andres Romero |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 |Cargue de la información particular del álbum| codificación|0.5 | |1 | |
+| 2 |Cargue de lista de canciones del álbum| codificación|1 | |1 | |
+| 3 |Cargue de lista de interpretes del álbum| codificación|1 | |1 | |
+| 4 |Cargue de lista de comentarios del álbum| codificación|1 | |1 | |
+| 4 |Cargue de lista de coleccionistas del álbum| codificación|1 | |1 | |
+| 5 |Redirección a detalle del álbum desde cada uno de los álbumes del listado| codificación|0.5 | |1 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -91,9 +110,16 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU03 |
 | Nombre | Consultar el listado de artistas |
 | Descripción | Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. Se deben visualizar todos los artistas (músicos y bandas) en una lista de manera paginada. <br> 2. Se deben ver el nombre y la imagen de cada artista.<br> 3. Cada artista en la lista debe tener un botón que permita navegar a su información detalla.<br> 4. Se debe contar con un filtro para hallar artistas por nombre. <br> 5. En caso de no contar con registros para mostrar se debe mostrar un mensaje notificando que no hay registros disponibles.<br> 6. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador.|
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | Andres Romero |
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 |Cargue de la lista total y paginación en front end mostrando cada artista| codificación|2.5 | |1 | |
+| 2 |Implantación de filtros en lista para nombre de artistas| codificación|1 | |1 | |
+| 2 |Implantación de filtros en lista para tipo de artista (banda o musico)| codificación|1 | |1 | |
+| 3 |Redirección a detalle del artista desde cada uno de los artistas del listado| codificación|0.5 | |1 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -104,9 +130,23 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU04 |
 | Nombre | Consultar la información detallada de un artista |
 | Descripción | Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación |  1. Se deben ver el nombre, la imagen y fecha de fundación (banda) o de nacimiento (musico) de cada artista.<br>2. Se debe ver la lista de álbumes del artista (Se deben ver el nombre, la caratula, genero y fecha de lanzamiento) y de premios (Se deben ver el nombre y la organización) coleccionistas que siguen al artista (Se deben ver el nombre y correo), en caso de ser un musico se debe cargar si hace parte de una banda (se debe cargar la imagen y el nombre).<br>3. se debe poder navegar a los detalles de los álbumes, premios o las bandas en el caso de los musicos. <br> 4. En caso de no contar con registros para mostrar en alguno de los listados de álbumes, premios o las bandas se debe mostrar un mensaje notificando que no hay registros disponibles <br> 5. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador. |
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | Andres Romero |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 |Cargue de la información particular del artista| codificación|0.5 | |1 | |
+| 2 |Cargue de lista de álbumes del artista| codificación|1 | |1 | |
+| 3 |Cargue de lista de premios del artista| codificación|1 | |1 | |
+| 4 |Cargue de lista de bandas del artista| codificación|1 | |1 | |
+| 5 |Cargue de lista de seguidores del artista| codificación|1 | |1 | |
+| 6 |Redirección a detalle de álbumes| codificación|0.5 | |1 | |
+| 7 |Redirección a detalle de premios| codificación|0.5 | |1 | |
+| 8 |Redirección a detalle de bandas | codificación|0.5 | |1 | |
+| 9 |Redirección a detalle del coleccionista| codificación|0.5 | |1 | |
 
 [Volver al resumen](#resumen-del-backlog)
 

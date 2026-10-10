@@ -14,60 +14,45 @@ Seleccione el identificador de una historia para ver su detalle.
 
 | Id | Nombre | Resumen | Puntos | Prioridad | Sprint |
 |---|---|---|:-:|:-:|---|
-| [HU01](#hu01) | Consultar catálogo de álbumes | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan | 5 | 1 | Sprint 1 |
-| [HU02](#hu02) | Consultar la información detallada de un álbum | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él | 5 | 2 | Sprint 1 |
-| [HU03](#hu03) | Consultar el listado de artistas | Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan | 5 | 3 | Sprint 2 |
-| [HU04](#hu04) | Consultar la información detallada de un artista | Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él | 5 | 4 | Sprint 2 |
-| [HU05](#hu05) | Consultar listado de coleccionistas | Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese | 3 | 6 | Sprint 3 |
-| [HU06](#hu06) | Consultar la información detallada de coleccionista | Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales | 5 | 7 | Sprint 3 |
-| [HU07](#hu07) | Crear un álbum | Como coleccionista quiero agregar un álbum al listado | 8 | 5 | Sprint 2 |
-| [HU08](#hu08) | Asociar tracks con un álbum | Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo | 5 | 8 | Sprint 3 |
-| | | **Total** | **41** | | |
+| [HU01](#hu01) | Consultar catálogo de álbumes | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan | | | |
+| [HU02](#hu02) | Consultar la información detallada de un álbum | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él | | | |
+| [HU03](#hu03) | Consultar el listado de artistas | Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan | | | |
+| [HU04](#hu04) | Consultar la información detallada de un artista | Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él | | | |
+| [HU05](#hu05) | Consultar listado de coleccionistas | Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese | | | |
+| [HU06](#hu06) | Consultar la información detallada de coleccionista | Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales | | | |
+| [HU07](#hu07) | Crear un álbum | Como coleccionista quiero agregar un álbum al listado | | | |
+| [HU08](#hu08) | Asociar tracks con un álbum | Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo | | | |
+| | | **Total** | | | |
 
-> **Nota:** Los puntos, la prioridad y el sprint son una **propuesta inicial** para validar en el *planning poker* del equipo. La prioridad indica el orden de implementación (1 es la primera). Se cumple lo que exige el curso: 2 historias al terminar el Sprint 1, 5 al terminar el Sprint 2 y 8 al terminar el Sprint 3.
+> **[Por completar]** Puntos, prioridad y sprint de cada historia, según el *planning poker* del equipo. La prioridad indica el orden de implementación (1 es la primera). El curso exige 5 historias al terminar el Sprint 2 y 8 al terminar el Sprint 3, y recomienda 2 en el Sprint 1.
 
 ### Fuera del MVP (HU09 – HU15)
 
 Estas historias se implementan solo si el equipo tiene capacidad después de completar el MVP.
 
-| Id | Nombre | Resumen | Puntos sugeridos |
-|---|---|---|:-:|
-| [HU09](#hu09) | Comentar un álbum | Como coleccionista quiero comentar un álbum para dar a conocer mi opinión | 5 |
-| [HU10](#hu10) | Agregar artistas favoritos | Como coleccionista quiero agregar mis artistas favoritos para que los demás usuarios conozcan mis gustos musicales | 3 |
-| [HU11](#hu11) | Agregar álbum a coleccionista | Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo | 5 |
-| [HU12](#hu12) | Agregar músicos a una banda | Como coleccionista quiero agregar músicos a una banda para actualizar su información | 5 |
-| [HU13](#hu13) | Crear premios | Como coleccionista quiero crear nuevos premios para poder asociarlos a los artistas | Por estimar |
-| [HU14](#hu14) | Agregar un premio a un artista | Como coleccionista quiero agregar un premio a un artista para actualizar su información | Por estimar |
-| [HU15](#hu15) | Agregar un álbum a un artista | Como coleccionista quiero agregar un álbum a un artista para actualizar su información | Por estimar |
+| Id | Nombre | Resumen |
+|---|---|---|
+| [HU09](#hu09) | Comentar un álbum | Como coleccionista quiero comentar un álbum para dar a conocer mi opinión |
+| [HU10](#hu10) | Agregar artistas favoritos | Como coleccionista quiero agregar mis artistas favoritos para que los demás usuarios conozcan mis gustos musicales |
+| [HU11](#hu11) | Agregar álbum a coleccionista | Como coleccionista quiero agregar un álbum para poder venderlo o intercambiarlo |
+| [HU12](#hu12) | Agregar músicos a una banda | Como coleccionista quiero agregar músicos a una banda para actualizar su información |
+| [HU13](#hu13) | Crear premios | Como coleccionista quiero crear nuevos premios para poder asociarlos a los artistas |
+| [HU14](#hu14) | Agregar un premio a un artista | Como coleccionista quiero agregar un premio a un artista para actualizar su información |
+| [HU15](#hu15) | Agregar un álbum a un artista | Como coleccionista quiero agregar un álbum a un artista para actualizar su información |
 
 ## Prioridad y orden del MVP
 
 | Sprint | Historias | Puntos | Por qué |
 |---|---|:-:|---|
-| Sprint 1 | [HU01](#hu01), [HU02](#hu02) | 10 | Primer sprint con Kotlin y MVVM: se construye la base de la app (arquitectura, conexión al API y navegación) con las dos historias de álbumes, que el resto de historias reutiliza. |
-| Sprint 2 | [HU03](#hu03), [HU04](#hu04), [HU07](#hu07) | 18 | Los artistas siguen el mismo patrón de listado y detalle. HU07 es la historia más compleja y de mayor riesgo (formulario, validaciones y creación en el API), así que se adelanta para tener margen de corrección. |
-| Sprint 3 | [HU05](#hu05), [HU06](#hu06), [HU08](#hu08) | 13 | Historias más sencillas que reutilizan lo construido. El sprint queda con menos puntos porque suma la revisión de accesibilidad, las pruebas de reconocimiento y exploración, y el examen final. |
+| Sprint 1 | | | |
+| Sprint 2 | | | |
+| Sprint 3 | | | |
 
-Criterios usados:
-
-1. **Dependencias:** cada listado va antes de su detalle (HU01 antes de HU02, HU03 antes de HU04, HU05 antes de HU06). HU07 agrega álbumes al catálogo de HU01 y HU08 agrega tracks al detalle de HU02.
-2. **Riesgo primero:** la historia más compleja (HU07) se hace a mitad del proyecto, no al final.
-3. **Temas del curso:** el Sprint 2 se enfoca en desempeño y el Sprint 3 en accesibilidad y consolidación, por eso el Sprint 3 lleva menos carga.
-4. **Plan alternativo:** si la velocidad del Sprint 1 resulta menor a la esperada, intercambiar HU07 con HU05. Así, el Sprint 2 queda con HU03, HU04 y HU05 (13 puntos) y el Sprint 3 con HU06, HU07 y HU08 (18 puntos).
+> **[Por completar]** Resultado de la priorización del equipo: qué historias van en cada sprint y por qué (dependencias entre historias, riesgo y temas del curso en cada sprint).
 
 ## Escala de estimación
 
-> **Nota:** Propuesta para la sesión de *planning poker* del equipo.
-
-- **Técnica:** *planning poker*. Cada integrante estima en secreto y se discuten las diferencias hasta llegar a un acuerdo.
-- **Escala:** serie de Fibonacci: 1, 2, 3, 5, 8 y 13 puntos.
-- **Historia de referencia:** [HU05](#hu05) vale **3 puntos**: un listado simple que consume un solo servicio del API.
-
-| Puntos | Referencia |
-|:-:|---|
-| 3 | Listado simple con un solo servicio del API |
-| 5 | Listado o detalle con varias secciones o varias fuentes de datos |
-| 8 | Formulario con validaciones que crea información en el API |
+> **[Por completar]** Técnica usada (por ejemplo, *planning poker*), escala de puntos y la historia de referencia con la que el equipo comparó las demás.
 
 ## Detalle de las historias de usuario
 

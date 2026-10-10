@@ -8,9 +8,9 @@
 
 ## Objetivo del sprint
 
-Consultar el listado y el detalle de los artistas, y permitir a los coleccionistas crear álbumes, con el primer análisis de desempeño.
+> **[Por completar]** Qué quedará funcionando al final del sprint.
 
-**Meta de historias de usuario:** 5 historias implementadas en total: las 2 del Sprint 1 más HU03, HU04 y HU07.
+**Meta de historias de usuario:** **5 historias de usuario** implementadas en total.
 
 ## Entregables
 
@@ -35,13 +35,11 @@ Consultar el listado y el detalle de los artistas, y permitir a los coleccionist
 
 ## Historias de usuario del sprint
 
-Según el [Plan por sprint](Inception-Plan-por-sprint). Propuesta inicial para validar en el *planning poker*.
+Según el [Plan por sprint](Inception-Plan-por-sprint).
 
 | Historia | Puntos | Responsables | Estado |
 |---|:-:|---|:-:|
-| [HU03](Inception-Backlog-de-producto#hu03) · Consultar el listado de artistas | 5 | Por asignar | Pendiente |
-| [HU04](Inception-Backlog-de-producto#hu04) · Consultar la información detallada de un artista | 5 | Por asignar | Pendiente |
-| [HU07](Inception-Backlog-de-producto#hu07) · Crear un álbum | 8 | Por asignar | Pendiente |
+| **[Por completar]** | | | Pendiente |
 
 ## Seguimiento semanal
 

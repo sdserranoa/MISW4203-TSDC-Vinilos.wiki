@@ -66,14 +66,14 @@ Usamos el flujo **GitFlow**: `main` para las versiones entregadas, `develop` par
 
 ## Definición de terminado (DoD)
 
-> **Nota:** Propuesta para aprobar en la próxima reunión del lunes.
+Una historia de usuario está terminada cuando cumple **todas** estas condiciones:
 
-Una tarea o historia de usuario está terminada cuando:
-
-- [ ] Cumple los criterios de aceptación de la historia de usuario.
-- [ ] El código está integrado en `develop` mediante un pull request aprobado (*squash and merge*).
-- [ ] La app compila y las pruebas de la historia pasan.
-- [ ] La issue está cerrada y en la columna **Done** del tablero.
+- [ ] Cumple todos sus criterios de aceptación.
+- [ ] El código sigue la arquitectura del proyecto: MVVM, con los patrones Repository y Service Adapter.
+- [ ] Tiene pruebas E2E en Espresso que cubren sus criterios de aceptación, y esas pruebas están registradas en el inventario de pruebas del sprint.
+- [ ] El pull request hacia `develop` fue aprobado por al menos otro integrante, después de revisar el código y ejecutar las pruebas en local.
+- [ ] Se integró a `develop` con *squash and merge*, y la app compila y pasa todas las pruebas.
+- [ ] Las issues de sus tareas están cerradas y en la columna **Done** del tablero.
 - [ ] La wiki está actualizada si el cambio lo requiere.
 
 ## Aceptación del contrato

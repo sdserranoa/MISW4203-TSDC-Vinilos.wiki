@@ -1,0 +1,1 @@
+💿 **Vinilos** · MISW4203 Ingeniería de software para aplicaciones móviles · Universidad de los Andes · [Repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos) · [Evidencias](Evidencias) · [Equipo](Equipo-y-contrato)

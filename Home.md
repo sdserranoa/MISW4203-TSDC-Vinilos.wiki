@@ -98,7 +98,7 @@ gantt
 | Recurso | Enlace |
 |---|---|
 | Repositorio de código | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos |
-| Tablero del proyecto | **[Por completar]** |
+| Tablero del proyecto | https://github.com/users/sdserranoa/projects/3/views/1 |
 | Milestones | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestones |
 | Issues | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues |
 | Prototipo UX/UI | **[Por completar]** |

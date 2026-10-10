@@ -8,9 +8,9 @@
 
 ## Objetivo del sprint
 
-> **[Por completar]** Qué quedará funcionando al final del sprint.
+Consultar el listado y el detalle de los coleccionistas y asociar tracks a los álbumes, con la revisión de accesibilidad y la consolidación del MVP.
 
-**Meta de historias de usuario:** **Las 8 historias de usuario** del MVP implementadas.
+**Meta de historias de usuario:** Las 8 historias del MVP: se suman HU05, HU06 y HU08.
 
 ## Entregables
 
@@ -37,11 +37,13 @@
 
 ## Historias de usuario del sprint
 
-Según el [Plan por sprint](Inception-Plan-por-sprint).
+Según el [Plan por sprint](Inception-Plan-por-sprint). Propuesta inicial para validar en el *planning poker*.
 
 | Historia | Puntos | Responsables | Estado |
 |---|:-:|---|:-:|
-| **[Por completar]** | | | Pendiente |
+| [HU05](Inception-Backlog-de-producto#hu05) · Consultar listado de coleccionistas | 3 | Por asignar | Pendiente |
+| [HU06](Inception-Backlog-de-producto#hu06) · Consultar la información detallada de coleccionista | 5 | Por asignar | Pendiente |
+| [HU08](Inception-Backlog-de-producto#hu08) · Asociar tracks con un álbum | 5 | Por asignar | Pendiente |
 
 ## Seguimiento semanal
 

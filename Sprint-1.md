@@ -8,9 +8,9 @@
 
 ## Objetivo del sprint
 
-> **[Por completar]** Qué quedará funcionando al final del sprint.
+Construir la base de la app (arquitectura MVVM, conexión al API y navegación) y consultar el catálogo y el detalle de los álbumes.
 
-**Meta de historias de usuario:** Las historias que el equipo planeó para este sprint (se recomiendan 2).
+**Meta de historias de usuario:** 2 historias: HU01 y HU02.
 
 ## Entregables
 
@@ -35,11 +35,12 @@
 
 ## Historias de usuario del sprint
 
-Según el [Plan por sprint](Inception-Plan-por-sprint).
+Según el [Plan por sprint](Inception-Plan-por-sprint). Propuesta inicial para validar en el *planning poker*.
 
 | Historia | Puntos | Responsables | Estado |
 |---|:-:|---|:-:|
-| **[Por completar]** | | | Pendiente |
+| [HU01](Inception-Backlog-de-producto#hu01) · Consultar catálogo de álbumes | 5 | Por asignar | Pendiente |
+| [HU02](Inception-Backlog-de-producto#hu02) · Consultar la información detallada de un álbum | 5 | Por asignar | Pendiente |
 
 ## Seguimiento semanal
 

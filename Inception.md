@@ -30,8 +30,8 @@ Las páginas siguen el mapa de entregables del curso. Algunas tienen un nombre m
 | Producto | Página | Responsable | Estado |
 |---|---|---|:-:|
 | Repositorio público, tablero, milestones y etiquetas | [Repositorio](Inception-Repositorio) | **[Por completar]** | Pendiente |
-| Backlog de producto (HU01 – HU08) | [Backlog de producto](Inception-Backlog-de-producto) | **[Por completar]** | Pendiente |
-| Planeación de las tres iteraciones | [Plan por sprint](Inception-Plan-por-sprint) | **[Por completar]** | Pendiente |
+| Backlog de producto (HU01 – HU08) | [Backlog de producto](Inception-Backlog-de-producto) | **[Por completar]** | En progreso |
+| Planeación de las tres iteraciones | [Plan por sprint](Inception-Plan-por-sprint) | **[Por completar]** | En progreso |
 | Diseño UX/UI: prototipo navegable | [Prototipo UX/UI](Inception-Prototipo-UX-UI) | **[Por completar]** | Pendiente |
 | Reuniones de las semanas 1 y 2 | [Reuniones](Inception-Reuniones) | Oliver Farid Rodriguez Morales | En progreso |
 | Retrospectiva | [Retrospectiva](Inception-Retrospectiva) | **[Por completar]** | Pendiente |

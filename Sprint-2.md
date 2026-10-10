@@ -1,52 +1,71 @@
-🏠 [Inicio](Home) › **⚡ Sprint 2**
+[Inicio](Home) › **Sprint 2**
 
 ---
 
-<p align="center">
-  <img src="https://img.shields.io/badge/semanas-5%20y%206-7C3AED" alt="Semanas 5 y 6">
-  <img src="https://img.shields.io/badge/fechas-2%20al%2015%20nov.%202026-0A66C2" alt="2 – 15 nov. 2026">
-  <img src="https://img.shields.io/badge/peso-20%25%20de%20la%20nota-6B7280" alt="20 % de la nota del curso">
-</p>
+**Semanas:** 5 y 6 · **Fechas:** 2 al 15 de noviembre de 2026 · **Peso en la nota del curso:** 20 %
 
-> 📚 **Tema del curso en este sprint:** **Desempeño.** Buenas prácticas para el manejo de CPU y memoria y evaluación del desempeño de la app con análisis estático y dinámico.
+> **Tema del curso en este sprint:** **Desempeño.** Buenas prácticas para el manejo de CPU y memoria y evaluación del desempeño de la app con análisis estático y dinámico.
 
-## 🎯 Objetivo del sprint
+## Objetivo del sprint
 
 > **[Por completar]** Qué quedará funcionando al final del sprint.
 
-## 📋 Historias de usuario del sprint
+**Meta de historias de usuario:** **5 historias de usuario** implementadas en total.
 
-Según la [planeación por iteración](Inception-Plan-por-sprint).
+## Entregables
+
+| Entregable | Dónde está | Estado |
+|---|---|:-:|
+| APK listo para instalar | Release `sprint-2` en [Releases](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases) | Pendiente |
+| Código de la app con las historias del sprint | Rama `main` del [repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos) | Pendiente |
+| README con instrucciones para resolver dependencias y hacer el *setup* | [README](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos#readme) | Pendiente |
+| Diseño arquitectónico | Página `Sprint-2-Arquitectura` · *por crear* | Pendiente |
+| Estrategia de pruebas | Página `Sprint-2-Estrategia-de-pruebas` · *por crear* | Pendiente |
+| Artefactos de prueba (detalle abajo) | Página `Sprint-2-Artefactos-de-prueba` · *por crear* | Pendiente |
+| Retrospectiva | Página `Sprint-2-Retrospectiva` · *por crear* | Pendiente |
+
+### Artefactos de prueba de este sprint
+
+| Artefacto | Contenido |
+|---|---|
+| Inventario de pruebas | Tabla con los casos de prueba de cada historia de usuario |
+| Scripts / casos de prueba en Espresso | Código en el repositorio (`app/src/androidTest`), enlazado desde la página de artefactos |
+| Reportes de defectos | Issues de los defectos encontrados, enlazadas desde la página de artefactos |
+| Análisis de desempeño | Resultados del análisis estático y dinámico (memoria y CPU) con sus capturas |
+
+## Historias de usuario del sprint
+
+Según el [Plan por sprint](Inception-Plan-por-sprint).
 
 | Historia | Puntos | Responsables | Estado |
 |---|:-:|---|:-:|
-| **[Por completar]** | | | ⚪ |
+| **[Por completar]** | | | Pendiente |
 
-<sub>Estados: ⚪ Pendiente · 🟡 En progreso · 🟢 Terminada</sub>
+## Seguimiento semanal
 
-## 📈 Seguimiento semanal
-
-| Semana | Revisión del equipo Uniandes | Qué se revisa | Captura del tablero |
+| Semana | Fecha | Qué pasa | Captura del tablero |
 |:-:|---|---|---|
-| 5 | Dom. 8 nov., 11:59 p. m. | Avance de la iteración | **[Por completar]** |
-| 6 | Dom. 15 nov., 11:59 p. m. | Iteración terminada | **[Por completar]** |
+| 5 | Dom. 8 nov., 11:59 p. m. | Envío del avance de la iteración | **[Por completar]** |
+| 6 | Dom. 15 nov., 11:59 p. m. | Entrega de la iteración terminada | **[Por completar]** |
+| — | Mié. 18 nov., 11:59 p. m. | Plazo para recibir la retroalimentación de la entrega | — |
 
-## 🤝 Reuniones
+## Reuniones
 
 | Semana | Acta | Evidencia |
 |:-:|---|:-:|
-| 5 | [Acta semana 5](Sprint-2-Acta-semana-5) | ⚪ |
-| 6 | [Acta semana 6](Sprint-2-Acta-semana-6) | ⚪ |
+| 5 | `Sprint-2-Acta-semana-5` · *por crear* | Pendiente |
+| 6 | `Sprint-2-Acta-semana-6` · *por crear* | Pendiente |
 
-## 📦 Entregables
+## Comentarios Uniandes
 
-> **[Por completar]** Según el enunciado del Sprint 2. Las capturas, reportes y archivos van en `evidencias/sprint-2/entregables/`.
+Comentarios recibidos sobre este sprint y cómo se incorporaron en la siguiente entrega. Página `Sprint-2-Comentarios-Uniandes` · *por crear* (misma estructura que [Comentarios Uniandes](Inception-Comentarios-Uniandes) del Inception).
 
-## 🔄 Retrospectiva y comentarios
+---
 
-| Página | Contenido |
-|---|---|
-| [Retrospectiva del Sprint 2](Sprint-2-Retrospectiva) | Qué salió bien, qué mejorar y acciones para el siguiente sprint |
-| [Comentarios Uniandes del Sprint 2](Sprint-2-Comentarios-Uniandes) | Comentarios recibidos y cómo se atendieron |
+> **Cómo crear las páginas *por crear*:** al empezar el sprint, usen el botón **New page** de la wiki con el nombre exacto que aparece aquí (por ejemplo `Sprint-2-Arquitectura`). Luego cambien el nombre en esta página por un enlace, por ejemplo `[Diseño arquitectónico](Sprint-2-Arquitectura)`, y agréguenlo a la barra lateral (`_Sidebar`). Las capturas y los reportes van en `evidencias/sprint-2/` (ver [Evidencias](Evidencias)).
 
-<sub>Las páginas enlazadas en esta sección se crean al empezar el sprint. Al abrir un enlace de una página que aún no existe, GitHub ofrece crearla con ese nombre. Usen las plantillas de [Evidencias](Evidencias) y de las páginas equivalentes del [Inception](Inception).</sub>
+---
+
+| Anterior | Volver a | Siguiente |
+|:---|:---:|---:|
+| [Sprint 1](Sprint-1) | [Inicio](Home) | [Sprint 3](Sprint-3) |

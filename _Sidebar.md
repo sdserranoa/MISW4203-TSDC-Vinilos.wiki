@@ -1,29 +1,29 @@
-### 💿 Vinilos
+**Vinilos**
 
 - [Inicio](Home)
-- 👥 [Equipo y contrato](Equipo-y-contrato)
-- 📎 [Evidencias](Evidencias)
+- [Equipo y contrato](Equipo-y-contrato)
+- [Evidencias](Evidencias)
 
 ---
 
-**🚀 Inception** · semanas 1 y 2
+**Inception** · semanas 1 y 2
 
-- [Resumen y checklist](Inception)
-- 📦 [Repositorio](Inception-Repositorio)
-- 🗂️ Backlog / Planeación
-  - [Producto](Inception-Backlog-de-producto)
-  - [Por iteración](Inception-Plan-por-sprint)
-- 🎨 [Diseño UX/UI](Inception-Prototipo-UX-UI)
-- 🤝 [Reuniones](Inception-Reuniones)
+- [Inception](Inception): resumen y checklist
+- [Repositorio](Inception-Repositorio)
+- Backlog / Planeación
+  - [Backlog de producto](Inception-Backlog-de-producto)
+  - [Plan por sprint](Inception-Plan-por-sprint)
+- [Prototipo UX/UI](Inception-Prototipo-UX-UI)
+- [Reuniones](Inception-Reuniones)
   - [Acta semana 1](Inception-Acta-semana-1)
   - [Acta semana 2](Inception-Acta-semana-2)
-- 🔄 [Retrospectiva](Inception-Retrospectiva)
-- 💬 [Comentarios Uniandes](Inception-Comentarios-Uniandes)
+- [Retrospectiva](Inception-Retrospectiva)
+- [Comentarios Uniandes](Inception-Comentarios-Uniandes)
 
 ---
 
 **Sprints de desarrollo**
 
-- 🏗️ [Sprint 1](Sprint-1) · semanas 3 y 4
-- ⚡ [Sprint 2](Sprint-2) · semanas 5 y 6
-- ♿ [Sprint 3](Sprint-3) · semanas 7 y 8
+- [Sprint 1](Sprint-1) · semanas 3 y 4
+- [Sprint 2](Sprint-2) · semanas 5 y 6
+- [Sprint 3](Sprint-3) · semanas 7 y 8

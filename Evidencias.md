@@ -5,7 +5,8 @@
 Guía para que todo el equipo suba las evidencias de la misma forma y el equipo Uniandes las encuentre rápido.
 
 ##Listado Evidencias reuniones semanales
-###- [Evidencia1](Evidencia1)
+
+[Evidencia1](Evidencia1)
 
 ## ⏰ La regla de la hora
 

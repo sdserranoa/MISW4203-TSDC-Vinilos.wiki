@@ -157,9 +157,9 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU05 |
 | Nombre | Consultar listado de coleccionistas |
 | Descripción | Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. Se deben visualizar todos los coleccionistas registrados en una lista de manera paginada. <br> 2. Se debe ver el nombre y email de cada coleccionista, así como la cantidad de albumes que tiene.<br> 3. Cada coleccionista en la lista debe tener un botón que permita navegar a su información detalla.<br> 4. Se debe contar con un filtro para hallar coleccionistas por nombre. <br> 5. En caso de no contar con registros para mostrar se debe mostrar un mensaje notificando que no hay coleccionistas registrados.<br> 6. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador. |
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | David Silva |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -170,9 +170,9 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU06 |
 | Nombre | Consultar la información detallada de coleccionista |
 | Descripción | Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. Se debe ver el nombre, teléfono y correo de cada coleccionista, junto con sus respectivos comentarios.<br>2. Se deben ver las listas de los albumes que posee (con su nombre, carátula, género y año), así como de sus artistas favoritos (con su nombre e imagen).<br>3. se debe poder navegar a los detalles de los álbumes y artistas listados. <br> 4. En caso de no contar con registros para mostrar en alguno de los listados álbumes o artistas se debe mostrar un mensaje notificando que no hay registros disponibles <br> 5. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador. |
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | David Silva |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -183,9 +183,9 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU07 |
 | Nombre | Crear un álbum |
 | Descripción | Como coleccionista quiero agregar un álbum al listado. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. Se debe solicitar introducir un  nombre, alfanumérico, no vacío, con máximo 100 caracteres. <br> 2. Se debe solicitar una imagen para la caratula del album. <br> 3. Se debe poder seleccionar la fecha de lanzamiento de un selector tipo calendario. <br> 4. Se debe poder ingresar género, sello discográfico, y descripción, todos como valores alfanuméricos. <br> 5. No se debe permitir la creación si falta ingresar algún campo. <br> 6. Al crear mediante el botón de Crear o Guardar, se debe confirmar la creación exitosa al usuario <br> 7. Se debe poder cancelar la creación, en cuyo caso no se crea el álbum y se notifica la cancelación al usuario. <br> 8. En caso de error al crear el album, este no e debe guardar. Se debe redirigir al listado de álbumes, y notificar al usuario del error.  |
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | David Silva |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -196,9 +196,9 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU08 |
 | Nombre | Asociar tracks con un álbum |
 | Descripción | Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. Se debe poder ver el álbum al que se asocia la canción. <br> 2. Se debe poder ingresar el nombre y la duración de la canción en un formulario. <br> 2. Si alguno de los campos no se ingresa, no se debe permitir la asociación de la canción. <br> 3. Al confirmar, se debe realizar la asociación de la canción, y esta debe quedar asociada al album, y se debe redirigir al detalle del álbum. <br> 4. Se debe poder cancelar la asociación, en cuyo caso no se modifica la información y se retorna al detalle del album. <br> 5. En caso de error, no se debe modificar la información, y se debe regresar al detalle del álbum.  |
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | David Silva |
 
 [Volver al resumen](#resumen-del-backlog)
 

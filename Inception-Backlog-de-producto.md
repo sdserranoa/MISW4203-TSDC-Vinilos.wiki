@@ -261,9 +261,17 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU13 |
 | Nombre | Crear premios |
 | Descripción | Como coleccionista quiero crear nuevos premios para poder asociarlos a los artistas. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. El sistema muestra la opción "Crear premio" solo cuando el usuario ingresó como coleccionista.<br>2. Al seleccionar "Crear premio", el sistema muestra un formulario con los campos nombre y organización del premio.<br>3. El nombre y la organización son obligatorios; si alguno está vacío o contiene solo espacios, el sistema muestra un mensaje junto al campo correspondiente y no envía la solicitud.<br>4. Al seleccionar "Guardar" con datos válidos, el sistema crea el premio y deshabilita el botón mientras espera la respuesta para evitar solicitudes duplicadas.<br>5. Si la operación es exitosa, el sistema muestra el mensaje "Premio creado" y el premio queda disponible para asociarlo a un artista (HU14).<br>6. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje "No fue posible crear el premio. Intenta de nuevo." y conserva los datos ingresados.<br>7. El sistema muestra un botón "Cancelar" que cierra el formulario sin guardar. |
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | @sdserranoa |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Construcción del formulario de creación de premios con campos de nombre y organización | codificación | 1 | | | |
+| 2 | Validación de campos obligatorios y mensajes asociados | codificación | 0.5 | | | |
+| 3 | Integración de la creación del premio con manejo de estados de éxito y error | codificación | 1 | | | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -274,9 +282,17 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU14 |
 | Nombre | Agregar un premio a un artista |
 | Descripción | Como coleccionista quiero agregar un premio a un artista para actualizar su información. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. El sistema muestra la opción "Agregar un premio" en el detalle de un artista solo cuando el usuario ingresó como coleccionista.<br>2. Al seleccionar "Agregar un premio", el sistema muestra los premios que todavía no están asociados al artista; para cada premio muestra el nombre y la organización.<br>3. Si no hay premios disponibles para asociar, el sistema muestra el mensaje "No hay premios disponibles para agregar a este artista."<br>4. Al seleccionar un premio, el sistema lo asocia al artista y deshabilita la acción mientras espera la respuesta para evitar solicitudes duplicadas.<br>5. Si la operación es exitosa, el sistema muestra el mensaje "Premio agregado al artista", regresa al detalle del artista y el premio aparece en su lista de premios.<br>6. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje "No fue posible agregar el premio al artista. Intenta de nuevo."<br>7. El sistema muestra un botón "Volver" que regresa al detalle del artista sin hacer cambios. |
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | @sdserranoa |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Cargue y visualización de los premios disponibles para asociar al artista | codificación | 1 | | | |
+| 2 | Asociación del premio seleccionado con el artista y actualización del detalle | codificación | 1 | | | |
+| 3 | Manejo de estados sin premios disponibles, error y regreso sin cambios | codificación | 0.5 | | | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -287,9 +303,17 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU15 |
 | Nombre | Agregar un álbum a un artista |
 | Descripción | Como coleccionista quiero agregar un álbum a un artista para actualizar su información. |
-| Criterios de aceptación | **[Por completar]** |
+| Criterios de aceptación | 1. El sistema muestra la opción "Agregar un álbum" en el detalle de un artista solo cuando el usuario ingresó como coleccionista.<br>2. Al seleccionar "Agregar un álbum", el sistema muestra los álbumes que todavía no están asociados al artista; para cada álbum muestra el nombre, la carátula, el género y la fecha de lanzamiento.<br>3. Si no hay álbumes disponibles para asociar, el sistema muestra el mensaje "No hay álbumes disponibles para agregar a este artista."<br>4. Al seleccionar un álbum, el sistema lo asocia al artista y deshabilita la acción mientras espera la respuesta para evitar solicitudes duplicadas.<br>5. Si la operación es exitosa, el sistema muestra el mensaje "Álbum agregado al artista", regresa al detalle del artista y el álbum aparece en su lista de álbumes.<br>6. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje "No fue posible agregar el álbum al artista. Intenta de nuevo."<br>7. El sistema muestra un botón "Volver" que regresa al detalle del artista sin hacer cambios. |
 | Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
-| Autor | **[Por completar]** |
+| Autor | @sdserranoa |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Cargue y visualización de los álbumes disponibles para asociar al artista | codificación | 1.5 | | | |
+| 2 | Asociación del álbum seleccionado con el artista y actualización del detalle | codificación | 1 | | | |
+| 3 | Manejo de estados sin álbumes disponibles, error y regreso sin cambios | codificación | 0.5 | | | |
 
 [Volver al resumen](#resumen-del-backlog)
 

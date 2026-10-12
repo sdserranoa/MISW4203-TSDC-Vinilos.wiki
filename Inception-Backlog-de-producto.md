@@ -66,7 +66,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Consultar catálogo de álbumes |
 | Descripción | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan. |
 | Criterios de aceptación | 1. Se deben visualizar todos los álbumes en una lista de manera paginada. <br> 2. Se deben ver el nombre, la caratula, genero y fecha de lanzamiento de cada álbum.<br> 3. Cada álbum en la lista debe tener un botón que permita navegar a la información detalla del álbum.<br> 4. Se debe contar con un filtro para hallar álbumes por nombre o genero. <br> 5. En caso de no contar con registros para mostrar se debe mostrar un mensaje notificando que no hay registros disponibles.<br> 6. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador.|
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU01) |
 | Autor | Andres Romero |
 
 **Tareas**
@@ -87,7 +87,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Consultar la información detallada de un álbum |
 | Descripción | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él. |
 | Criterios de aceptación | 1. Se deben ver el nombre, la caratula, genero, descripción, disquera y fecha de lanzamiento de cada álbum.<br>2. Se debe ver la lista de canciones del álbum (se debe mostrar nombre, la caratula, genero y fecha de lanzamiento), de interpretes (bandas o músicos)(se debe mostrar nombre y la imagen), coleccionistas(se debe mostrar nombre y email) y comentarios (se debe mostrar rating, descripción y nombre del coleccionista) del álbum.<br>3. se debe poder navegar a los detalles de los interpretes o de las canciones del álbum. <br> 4. En caso de no contar con registros para mostrar en alguno de los listados de interpretes o de canciones del álbum se debe mostrar un mensaje notificando que no hay registros disponibles <br> 5. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador.|
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU02) |
 | Autor | Andres Romero |
 
 **Tareas**
@@ -111,7 +111,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Consultar el listado de artistas |
 | Descripción | Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan. |
 | Criterios de aceptación | 1. Se deben visualizar todos los artistas (músicos y bandas) en una lista de manera paginada. <br> 2. Se deben ver el nombre y la imagen de cada artista.<br> 3. Cada artista en la lista debe tener un botón que permita navegar a su información detalla.<br> 4. Se debe contar con un filtro para hallar artistas por nombre. <br> 5. En caso de no contar con registros para mostrar se debe mostrar un mensaje notificando que no hay registros disponibles.<br> 6. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador.|
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups |[Detalle](UIHU03) |
 | Autor | Andres Romero |
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
@@ -131,7 +131,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Consultar la información detallada de un artista |
 | Descripción | Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él. |
 | Criterios de aceptación |  1. Se deben ver el nombre, la imagen y fecha de fundación (banda) o de nacimiento (musico) de cada artista.<br>2. Se debe ver la lista de álbumes del artista (Se deben ver el nombre, la caratula, genero y fecha de lanzamiento) y de premios (Se deben ver el nombre y la organización) coleccionistas que siguen al artista (Se deben ver el nombre y correo), en caso de ser un musico se debe cargar si hace parte de una banda (se debe cargar la imagen y el nombre).<br>3. se debe poder navegar a los detalles de los álbumes, premios o las bandas en el caso de los musicos. <br> 4. En caso de no contar con registros para mostrar en alguno de los listados de álbumes, premios o las bandas se debe mostrar un mensaje notificando que no hay registros disponibles <br> 5. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU04) |
 | Autor | Andres Romero |
 
 **Tareas**
@@ -158,7 +158,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Consultar listado de coleccionistas |
 | Descripción | Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese. |
 | Criterios de aceptación | 1. Se deben visualizar todos los coleccionistas registrados en una lista de manera paginada. <br> 2. Se debe ver el nombre y email de cada coleccionista, así como la cantidad de albumes que tiene.<br> 3. Cada coleccionista en la lista debe tener un botón que permita navegar a su información detalla.<br> 4. Se debe contar con un filtro para hallar coleccionistas por nombre. <br> 5. En caso de no contar con registros para mostrar se debe mostrar un mensaje notificando que no hay coleccionistas registrados.<br> 6. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU05) |
 | Autor | David Silva |
 
 [Volver al resumen](#resumen-del-backlog)
@@ -171,7 +171,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Consultar la información detallada de coleccionista |
 | Descripción | Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales. |
 | Criterios de aceptación | 1. Se debe ver el nombre, teléfono y correo de cada coleccionista, junto con sus respectivos comentarios.<br>2. Se deben ver las listas de los albumes que posee (con su nombre, carátula, género y año), así como de sus artistas favoritos (con su nombre e imagen).<br>3. se debe poder navegar a los detalles de los álbumes y artistas listados. <br> 4. En caso de no contar con registros para mostrar en alguno de los listados álbumes o artistas se debe mostrar un mensaje notificando que no hay registros disponibles <br> 5. En caso de presentarse un error se debe mostrar un mensaje notificando e indicando que se comuniquen con el administrador. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU06) |
 | Autor | David Silva |
 
 [Volver al resumen](#resumen-del-backlog)
@@ -184,7 +184,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Crear un álbum |
 | Descripción | Como coleccionista quiero agregar un álbum al listado. |
 | Criterios de aceptación | 1. Se debe solicitar introducir un  nombre, alfanumérico, no vacío, con máximo 100 caracteres. <br> 2. Se debe solicitar una imagen para la caratula del album. <br> 3. Se debe poder seleccionar la fecha de lanzamiento de un selector tipo calendario. <br> 4. Se debe poder ingresar género, sello discográfico, y descripción, todos como valores alfanuméricos. <br> 5. No se debe permitir la creación si falta ingresar algún campo. <br> 6. Al crear mediante el botón de Crear o Guardar, se debe confirmar la creación exitosa al usuario <br> 7. Se debe poder cancelar la creación, en cuyo caso no se crea el álbum y se notifica la cancelación al usuario. <br> 8. En caso de error al crear el album, este no e debe guardar. Se debe redirigir al listado de álbumes, y notificar al usuario del error.  |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU07) |
 | Autor | David Silva |
 
 [Volver al resumen](#resumen-del-backlog)
@@ -197,7 +197,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Asociar tracks con un álbum |
 | Descripción | Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo. |
 | Criterios de aceptación | 1. Se debe poder ver el álbum al que se asocia la canción. <br> 2. Se debe poder ingresar el nombre y la duración de la canción en un formulario. <br> 2. Si alguno de los campos no se ingresa, no se debe permitir la asociación de la canción. <br> 3. Al confirmar, se debe realizar la asociación de la canción, y esta debe quedar asociada al album, y se debe redirigir al detalle del álbum. <br> 4. Se debe poder cancelar la asociación, en cuyo caso no se modifica la información y se retorna al detalle del album. <br> 5. En caso de error, no se debe modificar la información, y se debe regresar al detalle del álbum.  |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU08) |
 | Autor | David Silva |
 
 [Volver al resumen](#resumen-del-backlog)
@@ -210,7 +210,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Comentar un álbum |
 | Descripción | Como coleccionista quiero comentar un álbum para dar a conocer mi opinión. El comentario incluye un texto y una calificación de 1 a 5, queda asociado al coleccionista y todos los usuarios lo pueden ver en el detalle del álbum. |
 | Criterios de aceptación | 1. El sistema muestra la opción "Agregar comentario" en el detalle de un álbum solo cuando el usuario ingresó como coleccionista.<br>2. Al seleccionar "Agregar comentario", el sistema muestra un formulario con:<br>&nbsp;&nbsp;&nbsp;- **Comentario**: campo de texto obligatorio.<br>&nbsp;&nbsp;&nbsp;- **Calificación**: selección obligatoria de 1 a 5.<br>3. Si el comentario está vacío o solo tiene espacios, el sistema muestra junto al campo el mensaje: "Escribe un comentario."<br>4. Si no se selecciona una calificación, el sistema muestra el mensaje: "Selecciona una calificación de 1 a 5."<br>5. Al seleccionar "Publicar" con datos válidos, el sistema envía el comentario asociado al coleccionista con el que el usuario ingresó y deshabilita el botón mientras espera la respuesta, para evitar comentarios duplicados.<br>6. Si el comentario se publica correctamente, el sistema muestra el mensaje "Comentario publicado" y el comentario aparece en la sección de comentarios del álbum con su calificación.<br>7. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje: "No fue posible publicar el comentario. Revisa tu conexión e intenta de nuevo." y conserva lo escrito.<br>8. El sistema muestra un botón "Cancelar" que cierra el formulario y regresa al detalle del álbum sin publicar. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU09) |
 | Autor | [@Farid13-dev](https://github.com/Farid13-dev) |
 
 [Volver al resumen](#resumen-del-backlog)
@@ -223,7 +223,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Agregar artistas favoritos |
 | Descripción | Como coleccionista quiero agregar mis artistas favoritos para que los demás usuarios conozcan mis gustos musicales. Los favoritos pueden ser músicos o bandas y se muestran en el detalle del coleccionista. |
 | Criterios de aceptación | 1. El sistema muestra el botón "Agregar a favoritos" en el detalle de un artista (músico o banda) solo cuando el usuario ingresó como coleccionista.<br>2. Si el artista ya está en los favoritos del coleccionista, el sistema muestra en su lugar el texto "En tus favoritos" y no permite agregarlo de nuevo.<br>3. Al seleccionar "Agregar a favoritos", el sistema asocia el artista al coleccionista con el que el usuario ingresó, según el tipo de artista (músico o banda).<br>4. Mientras espera la respuesta, el sistema deshabilita el botón para evitar solicitudes duplicadas.<br>5. Si la operación es exitosa, el sistema muestra el mensaje "Agregado a tus favoritos" y el botón cambia a "En tus favoritos".<br>6. El artista agregado aparece en la sección "Artistas favoritos" del detalle del coleccionista.<br>7. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje: "No fue posible agregar el artista a tus favoritos. Intenta de nuevo." y el botón vuelve a su estado anterior. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU10) |
 | Autor | [@Farid13-dev](https://github.com/Farid13-dev) |
 
 [Volver al resumen](#resumen-del-backlog)
@@ -236,7 +236,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Agregar álbum a coleccionista |
 | Descripción | Como coleccionista quiero agregar un álbum a mi colección para poder venderlo o intercambiarlo. Cada álbum de la colección tiene un precio y un estado que indica si está disponible para la venta o el intercambio. |
 | Criterios de aceptación | 1. El sistema muestra la opción "Agregar a mi colección" en el detalle de un álbum solo cuando el usuario ingresó como coleccionista.<br>2. Si el álbum ya está en la colección del coleccionista, el sistema muestra el texto "En tu colección" en lugar de la opción.<br>3. Al seleccionar "Agregar a mi colección", el sistema muestra un formulario con:<br>&nbsp;&nbsp;&nbsp;- **Precio**: campo numérico obligatorio.<br>&nbsp;&nbsp;&nbsp;- **Estado**: "Disponible" o "No disponible", con "Disponible" seleccionado por defecto.<br>4. Si el precio está vacío o no es mayor que 0, el sistema muestra junto al campo el mensaje: "Ingresa un precio mayor que 0."<br>5. Al seleccionar "Guardar" con datos válidos, el sistema agrega el álbum a la colección del coleccionista con el que el usuario ingresó y deshabilita el botón mientras espera la respuesta.<br>6. Si la operación es exitosa, el sistema muestra el mensaje "Álbum agregado a tu colección" y regresa al detalle del álbum.<br>7. El álbum agregado aparece en el detalle del coleccionista con su precio y su estado.<br>8. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje: "No fue posible agregar el álbum a tu colección. Intenta de nuevo." y conserva los datos ingresados.<br>9. El sistema muestra un botón "Cancelar" que cierra el formulario sin guardar. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU11) |
 | Autor | [@Farid13-dev](https://github.com/Farid13-dev) |
 
 [Volver al resumen](#resumen-del-backlog)
@@ -249,7 +249,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Agregar músicos a una banda |
 | Descripción | Como coleccionista quiero agregar músicos a una banda para actualizar su información. Un músico solo puede pertenecer a una banda a la vez, por lo que agregarlo a una banda lo retira de la anterior. |
 | Criterios de aceptación | 1. El sistema muestra la opción "Agregar músico" en el detalle de una banda solo cuando el usuario ingresó como coleccionista.<br>2. Al seleccionar "Agregar músico", el sistema muestra el listado de músicos que no son integrantes de esa banda. Para cada músico muestra:<br>&nbsp;&nbsp;&nbsp;- Nombre del músico.<br>&nbsp;&nbsp;&nbsp;- Banda a la que pertenece actualmente, si tiene.<br>3. Si no hay músicos disponibles, el sistema muestra el mensaje informativo: "No hay músicos disponibles para agregar a esta banda."<br>4. Al seleccionar un músico que no pertenece a ninguna banda, el sistema pide confirmación: "¿Agregar a [músico] a [banda]?"<br>5. Al seleccionar un músico que pertenece a otra banda, el sistema advierte: "[Músico] pertenece a [banda actual]. Si continúas, dejará esa banda y se unirá a [banda]." y solo lo agrega si el usuario confirma.<br>6. Si la operación es exitosa, el sistema muestra el mensaje "Músico agregado a la banda", regresa al detalle de la banda y el músico aparece en la sección de integrantes.<br>7. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje: "No fue posible agregar el músico. Intenta de nuevo."<br>8. El sistema muestra un botón "Volver" que regresa al detalle de la banda sin hacer cambios. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU12) |
 | Autor | [@Farid13-dev](https://github.com/Farid13-dev) |
 
 [Volver al resumen](#resumen-del-backlog)
@@ -262,7 +262,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Crear premios |
 | Descripción | Como coleccionista quiero crear nuevos premios para poder asociarlos a los artistas. |
 | Criterios de aceptación | 1. El sistema muestra la opción "Crear premio" solo cuando el usuario ingresó como coleccionista.<br>2. Al seleccionar "Crear premio", el sistema muestra un formulario con los campos nombre y organización del premio.<br>3. El nombre y la organización son obligatorios; si alguno está vacío o contiene solo espacios, el sistema muestra un mensaje junto al campo correspondiente y no envía la solicitud.<br>4. Al seleccionar "Guardar" con datos válidos, el sistema crea el premio y deshabilita el botón mientras espera la respuesta para evitar solicitudes duplicadas.<br>5. Si la operación es exitosa, el sistema muestra el mensaje "Premio creado" y el premio queda disponible para asociarlo a un artista (HU14).<br>6. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje "No fue posible crear el premio. Intenta de nuevo." y conserva los datos ingresados.<br>7. El sistema muestra un botón "Cancelar" que cierra el formulario sin guardar. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU13) |
 | Autor | @sdserranoa |
 
 **Tareas**
@@ -283,7 +283,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Agregar un premio a un artista |
 | Descripción | Como coleccionista quiero agregar un premio a un artista para actualizar su información. |
 | Criterios de aceptación | 1. El sistema muestra la opción "Agregar un premio" en el detalle de un artista solo cuando el usuario ingresó como coleccionista.<br>2. Al seleccionar "Agregar un premio", el sistema muestra los premios que todavía no están asociados al artista; para cada premio muestra el nombre y la organización.<br>3. Si no hay premios disponibles para asociar, el sistema muestra el mensaje "No hay premios disponibles para agregar a este artista."<br>4. Al seleccionar un premio, el sistema lo asocia al artista y deshabilita la acción mientras espera la respuesta para evitar solicitudes duplicadas.<br>5. Si la operación es exitosa, el sistema muestra el mensaje "Premio agregado al artista", regresa al detalle del artista y el premio aparece en su lista de premios.<br>6. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje "No fue posible agregar el premio al artista. Intenta de nuevo."<br>7. El sistema muestra un botón "Volver" que regresa al detalle del artista sin hacer cambios. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU14) |
 | Autor | @sdserranoa |
 
 **Tareas**
@@ -304,7 +304,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Nombre | Agregar un álbum a un artista |
 | Descripción | Como coleccionista quiero agregar un álbum a un artista para actualizar su información. |
 | Criterios de aceptación | 1. El sistema muestra la opción "Agregar un álbum" en el detalle de un artista solo cuando el usuario ingresó como coleccionista.<br>2. Al seleccionar "Agregar un álbum", el sistema muestra los álbumes que todavía no están asociados al artista; para cada álbum muestra el nombre, la carátula, el género y la fecha de lanzamiento.<br>3. Si no hay álbumes disponibles para asociar, el sistema muestra el mensaje "No hay álbumes disponibles para agregar a este artista."<br>4. Al seleccionar un álbum, el sistema lo asocia al artista y deshabilita la acción mientras espera la respuesta para evitar solicitudes duplicadas.<br>5. Si la operación es exitosa, el sistema muestra el mensaje "Álbum agregado al artista", regresa al detalle del artista y el álbum aparece en su lista de álbumes.<br>6. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje "No fue posible agregar el álbum al artista. Intenta de nuevo."<br>7. El sistema muestra un botón "Volver" que regresa al detalle del artista sin hacer cambios. |
-| Mockups | **[Por completar]** Imagen de la pantalla del prototipo (ver [Prototipo UX/UI](Inception-Prototipo-UX-UI)) |
+| Mockups | [Detalle](UIHU15) |
 | Autor | @sdserranoa |
 
 **Tareas**

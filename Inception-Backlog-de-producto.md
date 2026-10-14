@@ -14,15 +14,15 @@ Seleccione el identificador de una historia para ver su detalle.
 
 | Id | Nombre | Resumen | Puntos | Prioridad | Sprint |
 |---|---|---|:-:|:-:|---|
-| [HU01](#hu01) | Consultar catálogo de álbumes | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan | | | |
-| [HU02](#hu02) | Consultar la información detallada de un álbum | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él | | | |
-| [HU03](#hu03) | Consultar el listado de artistas | Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan | | | |
-| [HU04](#hu04) | Consultar la información detallada de un artista | Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él | | | |
-| [HU05](#hu05) | Consultar listado de coleccionistas | Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese | | | |
-| [HU06](#hu06) | Consultar la información detallada de coleccionista | Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales | | | |
-| [HU07](#hu07) | Crear un álbum | Como coleccionista quiero agregar un álbum al listado | | | |
-| [HU08](#hu08) | Asociar tracks con un álbum | Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo | | | |
-| | | **Total** | | | |
+| [HU01](#hu01) | Consultar catálogo de álbumes | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan | 5 | | |
+| [HU02](#hu02) | Consultar la información detallada de un álbum | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él | 8 | | |
+| [HU03](#hu03) | Consultar el listado de artistas | Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan | 5 | | |
+| [HU04](#hu04) | Consultar la información detallada de un artista | Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él | 8 | | |
+| [HU05](#hu05) | Consultar listado de coleccionistas | Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese | 5 | | |
+| [HU06](#hu06) | Consultar la información detallada de coleccionista | Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales | 5 | | |
+| [HU07](#hu07) | Crear un álbum | Como coleccionista quiero agregar un álbum al listado | 8 | | |
+| [HU08](#hu08) | Asociar tracks con un álbum | Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo | 3 | | |
+| | | **Total** | 47 | | |
 
 > **[Por completar]** Puntos, prioridad y sprint de cada historia, según el *planning poker* del equipo. La prioridad indica el orden de implementación (1 es la primera). El curso exige 5 historias al terminar el Sprint 2 y 8 al terminar el Sprint 3, y recomienda 2 en el Sprint 1.
 

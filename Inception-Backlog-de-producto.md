@@ -161,6 +161,15 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Mockups | [Detalle](UIHU05) |
 | Autor | David Silva |
 
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Cargue de la lista total y paginación para mostrar los coleccionistas | codificación | 2.5 | | | |
+| 2 | Implantación de filtros en lista para nombre de coleccionista | codificación | 1 | | | |
+| 3 | Redirección a detalle del coleccionista desde cada uno de los coleccionistas del listado | codificación | 0.5 | | | |
+| 4 | Implementación de pruebas unitarias | codificación | 1 | | | |
+
 [Volver al resumen](#resumen-del-backlog)
 
 ### HU06
@@ -174,6 +183,17 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Mockups | [Detalle](UIHU06) |
 | Autor | David Silva |
 
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Cargue de la información particular del coleccionista | codificación | 0.5 | | | |
+| 2 | Cargue de lista de álbumes del coleccionista | codificación | 1 | | | |
+| 3 | Cargue de lista de artistas favoritos del coleccionista | codificación | 1 | | | |
+| 4 | Redirección a detalle de álbumes | codificación | 0.5 | | | |
+| 5 | Redirección a detalle de artistas | codificación | 0.5 | | | |
+| 6 | Implementación de pruebas unitarias | codificación | 1 | | | |
+
 [Volver al resumen](#resumen-del-backlog)
 
 ### HU07
@@ -183,9 +203,21 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Identificador | HU07 |
 | Nombre | Crear un álbum |
 | Descripción | Como coleccionista quiero agregar un álbum al listado. |
-| Criterios de aceptación | 1. Se debe solicitar introducir un  nombre, alfanumérico, no vacío, con máximo 100 caracteres. <br> 2. Se debe solicitar una imagen para la caratula del album. <br> 3. Se debe poder seleccionar la fecha de lanzamiento de un selector tipo calendario. <br> 4. Se debe poder ingresar género, sello discográfico, y descripción, todos como valores alfanuméricos. <br> 5. No se debe permitir la creación si falta ingresar algún campo. <br> 6. Al crear mediante el botón de Crear o Guardar, se debe confirmar la creación exitosa al usuario <br> 7. Se debe poder cancelar la creación, en cuyo caso no se crea el álbum y se notifica la cancelación al usuario. <br> 8. En caso de error al crear el album, este no e debe guardar. Se debe redirigir al listado de álbumes, y notificar al usuario del error.  |
+| Criterios de aceptación | 1. Se debe solicitar introducir un  nombre, alfanumérico, no vacío, con máximo 100 caracteres. <br> 2. Se debe solicitar una imagen para la caratula del album. <br> 3. Se debe poder seleccionar la fecha de lanzamiento de un selector tipo calendario. <br> 4. Se debe poder ingresar descripción como valor alfanumérico, y género y sello discográfico de un selector. <br> 5. No se debe permitir la creación si falta ingresar algún campo. <br> 6. Al crear mediante el botón de Crear o Guardar, se debe confirmar la creación exitosa al usuario <br> 7. Se debe poder cancelar la creación, en cuyo caso no se crea el álbum y se notifica la cancelación al usuario. <br> 8. En caso de error al crear el album, este no e debe guardar. Se debe redirigir al listado de álbumes, y notificar al usuario del error.  |
 | Mockups | [Detalle](UIHU07) |
 | Autor | David Silva |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Creación de campos para nombre y descripción con validaciones | codificación | 1.5 | | | |
+| 2 | Selectores de género y sello discográfico con validaciones | codificación | 1 | | | |
+| 3 | Campo para cargue de la imagen de carátula del álbum | codificación | 1 | | | |
+| 4 | Selector de fecha de lanzamiento del álbum | codificación | 1 | | | |
+| 5 | Manejo de botones y redirecciones | codificación | 1 | | | |
+| 6 | Manejo de error | codificación | 0.5 | | | |
+| 7 | Implementación de pruebas unitarias | codificación | 2 | | | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -199,6 +231,15 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Criterios de aceptación | 1. Se debe poder ver el álbum al que se asocia la canción. <br> 2. Se debe poder ingresar el nombre y la duración de la canción en un formulario. <br> 2. Si alguno de los campos no se ingresa, no se debe permitir la asociación de la canción. <br> 3. Al confirmar, se debe realizar la asociación de la canción, y esta debe quedar asociada al album, y se debe redirigir al detalle del álbum. <br> 4. Se debe poder cancelar la asociación, en cuyo caso no se modifica la información y se retorna al detalle del album. <br> 5. En caso de error, no se debe modificar la información, y se debe regresar al detalle del álbum.  |
 | Mockups | [Detalle](UIHU08) |
 | Autor | David Silva |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Creación de campos para nombre y duración con validaciones | codificación | 1 | | | |
+| 2 | Cargue de información del álbum | codificación | 0.5 | | | |
+| 3 | Manejo de errores y botones | codificación | 0.5 | | | |
+| 4 | Implementación de pruebas unitarias | codificación | 1 | | | |
 
 [Volver al resumen](#resumen-del-backlog)
 

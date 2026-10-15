@@ -83,7 +83,7 @@ Cada integrante marca su aceptación **editando esta tabla desde su propia cuent
 | Integrante | Acepto el contrato | Fecha |
 |---|:-:|:-:|
 | David Felipe Silva Chacón | | |
-| Andrés Esteban Romero Romero | | |
+| Andrés Esteban Romero Romero |Acepto |14/10/2026 |
 | Oliver Farid Rodriguez Morales | | |
 | Santiago De Jesus Serrano Ayarza | | |
 

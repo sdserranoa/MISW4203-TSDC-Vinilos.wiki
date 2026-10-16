@@ -76,6 +76,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | 1 |Cargue de la lista total y paginación en front end mostrando cada album| codificación|2.5 | |1 | |
 | 2 |Implantación de filtros en lista para nombre y genero de albumes| codificación|1 | |1 | |
 | 3 |Redirección a detalle del álbum desde cada uno de los álbumes del listado| codificación|0.5 | |1 | |
+| 4 |Implementación pruebas unitarias | Pruebas|1 | |1 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -100,6 +101,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | 4 |Cargue de lista de comentarios del álbum| codificación|1 | |1 | |
 | 4 |Cargue de lista de coleccionistas del álbum| codificación|1 | |1 | |
 | 5 |Redirección a detalle del álbum desde cada uno de los álbumes del listado| codificación|0.5 | |1 | |
+| 6 |Implementación pruebas unitarias | Pruebas|1 | |1 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -120,6 +122,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | 2 |Implantación de filtros en lista para nombre de artistas| codificación|1 | |1 | |
 | 2 |Implantación de filtros en lista para tipo de artista (banda o musico)| codificación|1 | |1 | |
 | 3 |Redirección a detalle del artista desde cada uno de los artistas del listado| codificación|0.5 | |1 | |
+| 6 |Implementación pruebas unitarias| Pruebas|1 | |1 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -147,6 +150,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | 7 |Redirección a detalle de premios| codificación|0.5 | |1 | |
 | 8 |Redirección a detalle de bandas | codificación|0.5 | |1 | |
 | 9 |Redirección a detalle del coleccionista| codificación|0.5 | |1 | |
+| 10 |Implementación pruebas unitarias| Pruebas|1.5 | |1 | |
 
 [Volver al resumen](#resumen-del-backlog)
 

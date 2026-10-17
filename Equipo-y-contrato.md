@@ -10,7 +10,7 @@ Contrato de trabajo del equipo para el proyecto de *Ingeniería de Software para
 
 | Integrante | Correo | GitHub | Rol |
 |---|---|---|---|
-| David Felipe Silva Chacón | d.silvac23@uniandes.edu.co | **[Por completar]** | Scrum Master y desarrollador |
+| David Felipe Silva Chacón | d.silvac23@uniandes.edu.co | [@David-Silva-Chacon](https://github.com/David-Silva-Chacon) | Scrum Master y desarrollador |
 | Andrés Esteban Romero Romero | ae.romeror1@uniandes.edu.co | [@ae-romeror](https://github.com/ae-romeror) | Desarrollador |
 | Oliver Farid Rodriguez Morales | of.rodriguez@uniandes.edu.co | [@Farid13-dev](https://github.com/Farid13-dev) | Desarrollador · responsable de la wiki |
 | Santiago De Jesus Serrano Ayarza | sd.serrano@uniandes.edu.co | [@sdserranoa](https://github.com/sdserranoa) | Desarrollador |
@@ -82,7 +82,7 @@ Cada integrante marca su aceptación **editando esta tabla desde su propia cuent
 
 | Integrante | Acepto el contrato | Fecha |
 |---|:-:|:-:|
-| David Felipe Silva Chacón | | |
+| David Felipe Silva Chacón | Acepto | 16/10/2026 |
 | Andrés Esteban Romero Romero |Acepto |14/10/2026 |
 | Oliver Farid Rodriguez Morales | | |
 | Santiago De Jesus Serrano Ayarza | | |

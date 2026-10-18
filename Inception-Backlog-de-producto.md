@@ -12,17 +12,17 @@ Seleccione el identificador de una historia para ver su detalle.
 
 ### MVP (HU01 – HU08)
 
-| Id | Nombre | Resumen | Puntos | Prioridad | Sprint |
-|---|---|---|:-:|:-:|---|
-| [HU01](#hu01) | Consultar catálogo de álbumes | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan | 5 | | 1 |
-| [HU02](#hu02) | Consultar la información detallada de un álbum | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él | 8 | | 1 |
-| [HU03](#hu03) | Consultar el listado de artistas | Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan | 5 | | 2 |
-| [HU04](#hu04) | Consultar la información detallada de un artista | Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él | 8 | | 2 |
-| [HU05](#hu05) | Consultar listado de coleccionistas | Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese | 5 | | 3 |
-| [HU06](#hu06) | Consultar la información detallada de coleccionista | Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales | 5 | | 3 |
-| [HU07](#hu07) | Crear un álbum | Como coleccionista quiero agregar un álbum al listado | 8 | | 3 |
-| [HU08](#hu08) | Asociar tracks con un álbum | Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo | 3 | | 2 |
-| | | **Total** | 47 | |  |
+| Id | Nombre | Resumen | Puntos | Sprint |
+|---|---|---|:-:|---|
+| [HU01](#hu01) | Consultar catálogo de álbumes | Como usuario visitante quiero navegar el catálogo de los álbumes para escoger los que más me interesan | 5 | 1 |
+| [HU02](#hu02) | Consultar la información detallada de un álbum | Como usuario visitante quiero ver el detalle de un álbum para ampliar la información sobre él | 8 | 1 |
+| [HU03](#hu03) | Consultar el listado de artistas | Como usuario visitante quiero ver el listado de artistas para escoger los que más me interesan | 5 | 2 |
+| [HU04](#hu04) | Consultar la información detallada de un artista | Como usuario visitante quiero ver el detalle de un artista para ampliar la información sobre él | 8 | 2 |
+| [HU05](#hu05) | Consultar listado de coleccionistas | Como usuario visitante quiero consultar el listado de coleccionistas para seleccionar el que más me interese | 5 | 3 |
+| [HU06](#hu06) | Consultar la información detallada de coleccionista | Como usuario visitante quiero ver el detalle de un coleccionista para conocer sus gustos musicales | 5 | 3 |
+| [HU07](#hu07) | Crear un álbum | Como coleccionista quiero agregar un álbum al listado | 8 | 3 |
+| [HU08](#hu08) | Asociar tracks con un álbum | Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo | 3 | 2 |
+| | | **Total** | 47 |  |
 
 > **[Por completar]** Puntos, prioridad y sprint de cada historia, según el *planning poker* del equipo. La prioridad indica el orden de implementación (1 es la primera). El curso exige 5 historias al terminar el Sprint 2 y 8 al terminar el Sprint 3, y recomienda 2 en el Sprint 1.
 
@@ -40,19 +40,11 @@ Estas historias se implementan solo si el equipo tiene capacidad después de com
 | [HU14](#hu14) | Agregar un premio a un artista | Como coleccionista quiero agregar un premio a un artista para actualizar su información |
 | [HU15](#hu15) | Agregar un álbum a un artista | Como coleccionista quiero agregar un álbum a un artista para actualizar su información |
 
-## Prioridad y orden del MVP
-
-| Sprint | Historias | Puntos | Por qué |
-|---|---|:-:|---|
-| Sprint 1 | | | |
-| Sprint 2 | | | |
-| Sprint 3 | | | |
-
-> **[Por completar]** Resultado de la priorización del equipo: qué historias van en cada sprint y por qué (dependencias entre historias, riesgo y temas del curso en cada sprint).
 
 ## Escala de estimación
 
-> **[Por completar]** Técnica usada (por ejemplo, *planning poker*), escala de puntos y la historia de referencia con la que el equipo comparó las demás.
+Historia base: HU02. Debido a que requiere el cargue de múltiples listados, comentarios, y sus respectivas navegaciones, se asignaron 8 PHU.
+Se realizó Planning Poker para estimar las 8 historias del MVP.
 
 ## Detalle de las historias de usuario
 

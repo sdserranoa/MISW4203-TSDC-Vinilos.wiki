@@ -8,32 +8,29 @@ Retrospectiva del equipo al cierre del Inception: qué funcionó, qué hay que m
 
 | Dato | Valor |
 |---|---|
-| Fecha | **[Por completar]** |
-| Participantes | **[Por completar]** |
-| Dinámica usada | **[Por completar]** (por ejemplo: *Start, Stop, Continue* o *Mad, Sad, Glad*) |
-| Facilita | **[Por completar]** |
+| Fecha | 17/10/2026 |
+| Participantes | Todos los integrantes |
+| Dinámica usada | Estrella de mar |
 
 ## ¿Qué salió bien?
 
-- **[Por completar]**
+Buena comunicación, buena responsabilidad de todos los integrantes
 
 ## ¿Qué se puede mejorar?
 
-- **[Por completar]**
+Documentación más estricta
 
 ## ¿Qué problemas tuvimos?
 
-- **[Por completar]**
+No se ha iniciado el desarrollo así que no se han presentado problemas en el equipo
 
 ## Acciones para el Sprint 1
 
-| Acción | Responsable | Cómo sabremos que se cumplió |
-|---|---|---|
-| | | |
+Mantener la responsabilidad y el trabajo en equipo, ser más estrictos con los aspectos técnicos.
 
 ## Evidencia
 
-> **[Por completar]** Captura del tablero o del documento usado en la retrospectiva, guardada en `evidencias/inception/retrospectiva/` (ver [Evidencias](Evidencias)).
+<img width="1183" height="857" alt="RetrospectivaIt0" src="https://github.com/user-attachments/assets/6f8d09bf-5b96-4458-8534-e1bb9fce3937" />
 
 ---
 

@@ -29,7 +29,7 @@ Las páginas siguen el mapa de entregables del curso. Algunas tienen un nombre m
 
 | Producto | Página | Estado |
 |---|---|:-:|
-| Repositorio público, tablero, milestones y etiquetas | [Repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki) | Listo |
+| Repositorio público, tablero, milestones y etiquetas | [Repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Inception-Repositorio) | Listo |
 | Backlog de producto (HU01 – HU08) | [Backlog de producto](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Inception-Backlog-de-producto) | Listo  |
 | Planeación de las tres iteraciones | [Plan por sprint](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Inception-Plan-por-sprint) | Listo  |
 | Diseño UX/UI: prototipo navegable | [Prototipo UX/UI](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Inception-Prototipo-UX-UI)| Listo |
@@ -53,11 +53,11 @@ Revisen esta lista antes de cada entrega. La columna *Evidencia* indica dónde e
 
 | Criterio | Puntos | Evidencia | Listo |
 |---|:-:|---|:-:|
-| Se puede acceder al repositorio | 4 | [Repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki) | Sí |
-| El tablero tiene (mínimo) las columnas TO-DO, Diseño, Implementación, Integración, Pruebas y Done | 4 | [Tablero](https://github.com/users/sdserranoa/projects/3) | Sí |
-| El tablero tiene todas las tareas de implementación de las 8 historias de usuario | 4 | [Tablero](https://github.com/users/sdserranoa/projects/3) | Sí |
-| Las tareas están asignadas a las iteraciones (milestones) | 4 | [Tablero](https://github.com/users/sdserranoa/projects/3) |Sí |
-| Las tareas están asignadas a los miembros del equipo | 4 | [Tablero](https://github.com/users/sdserranoa/projects/3) | Sí |
+| Se puede acceder al repositorio | 4 | [Repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos) | Sí |
+| El tablero tiene (mínimo) las columnas TO-DO, Diseño, Implementación, Integración, Pruebas y Done | 4 | [Tablero](https://github.com/users/sdserranoa/projects/3/views/3) | Sí |
+| El tablero tiene todas las tareas de implementación de las 8 historias de usuario | 4 | [Tablero](https://github.com/users/sdserranoa/projects/3/views/3) | Sí |
+| Las tareas están asignadas a las iteraciones (milestones) | 4 | [Tablero](https://github.com/users/sdserranoa/projects/3/views/3) |Sí |
+| Las tareas están asignadas a los miembros del equipo | 4 | [Tablero](https://github.com/users/sdserranoa/projects/3/views/3) | Sí |
 | Los comentarios del equipo Uniandes se tuvieron en cuenta en la versión final | 4 | [Comentarios Uniandes](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Inception-Comentarios-Uniandes) | Sí |
 | Hay evidencia de la reunión de equipo de las semanas 1 y 2 | 6 | [Reuniones](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Inception-Reuniones) | Sí |
 

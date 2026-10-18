@@ -63,10 +63,10 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 |Cargue de la lista total y paginación en front end mostrando cada album| codificación|2.5 | |1 | |
-| 2 |Implantación de filtros en lista para nombre y genero de albumes| codificación|1 | |1 | |
-| 3 |Redirección a detalle del álbum desde cada uno de los álbumes del listado| codificación|0.5 | |1 | |
-| 4 |Implementación pruebas unitarias | Pruebas|1 | |1 | |
+| 1 | Cargue de la lista total y paginación en front end mostrando cada album | codificación | 2.5 | David Silva y Oliver Rodriguez | 1 | [#10](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/10) |
+| 2 | Implantación de filtros en lista para nombre y genero de albumes | codificación | 1 | David Silva y Oliver Rodriguez | 1 | [#11](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/11) |
+| 3 | Redirección a detalle del álbum desde cada uno de los álbumes del listado | codificación | 0.5 | David Silva y Oliver Rodriguez | 1 | [#12](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/12) |
+| 4 | Implementación pruebas unitarias | Pruebas | 1 | David Silva y Oliver Rodriguez | 1 | [#62](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/62) |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -85,13 +85,13 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 |Cargue de la información particular del álbum| codificación|0.5 | |1 | |
-| 2 |Cargue de lista de canciones del álbum| codificación|1 | |1 | |
-| 3 |Cargue de lista de interpretes del álbum| codificación|1 | |1 | |
-| 4 |Cargue de lista de comentarios del álbum| codificación|1 | |1 | |
-| 4 |Cargue de lista de coleccionistas del álbum| codificación|1 | |1 | |
-| 5 |Redirección a detalle del álbum desde cada uno de los álbumes del listado| codificación|0.5 | |1 | |
-| 6 |Implementación pruebas unitarias | Pruebas|1 | |1 | |
+| 1 | Cargue de la información particular del álbum | codificación | 0.5 | Andrés Romero y Santiago Serrano | 1 | [#22](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/22) |
+| 2 | Cargue de lista de canciones del álbum | codificación | 1 | Andrés Romero y Santiago Serrano | 1 | [#23](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/23) |
+| 3 | Cargue de lista de interpretes del álbum | codificación | 1 | Andrés Romero y Santiago Serrano | 1 | [#24](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/24) |
+| 4 | Cargue de lista de comentarios del álbum | codificación | 1 | Andrés Romero y Santiago Serrano | 1 | [#25](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/25) |
+| 5 | Cargue de lista de coleccionistas del álbum | codificación | 1 | Andrés Romero y Santiago Serrano | 1 | [#26](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/26) |
+| 6 | Redirección a detalle del álbum desde cada uno de los álbumes del listado | codificación | 0.5 | Andrés Romero y Santiago Serrano | 1 | [#27](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/27) |
+| 7 | Implementación pruebas unitarias | Pruebas | 1 | Andrés Romero y Santiago Serrano | 1 | [#63](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/63) |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -108,11 +108,11 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 |Cargue de la lista total y paginación en front end mostrando cada artista| codificación|2.5 | |2 | |
-| 2 |Implantación de filtros en lista para nombre de artistas| codificación|1 | |2 | |
-| 2 |Implantación de filtros en lista para tipo de artista (banda o musico)| codificación|1 | |2 | |
-| 3 |Redirección a detalle del artista desde cada uno de los artistas del listado| codificación|0.5 | |2 | |
-| 6 |Implementación pruebas unitarias| Pruebas|1 | |2 | |
+| 1 | Cargue de la lista total y paginación en front end mostrando cada artista | codificación | 2.5 | David Silva y Santiago Serrano | 2 | [#28](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/28) |
+| 2 | Implantación de filtros en lista para nombre de artistas | codificación | 1 | David Silva y Santiago Serrano | 2 | [#29](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/29) |
+| 3 | Implantación de filtros en lista para tipo de artista (banda o musico) | codificación | 1 | David Silva y Santiago Serrano | 2 | [#30](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/30) |
+| 4 | Redirección a detalle del artista desde cada uno de los artistas del listado | codificación | 0.5 | David Silva y Santiago Serrano | 2 | [#31](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/31) |
+| 5 | Implementación pruebas unitarias | Pruebas | 1 | David Silva y Santiago Serrano | 2 | [#65](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/65) |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -131,16 +131,16 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 |Cargue de la información particular del artista| codificación|0.5 | |2 | |
-| 2 |Cargue de lista de álbumes del artista| codificación|1 | |2 | |
-| 3 |Cargue de lista de premios del artista| codificación|1 | |2 | |
-| 4 |Cargue de lista de bandas del artista| codificación|1 | |2 | |
-| 5 |Cargue de lista de seguidores del artista| codificación|1 | |2 | |
-| 6 |Redirección a detalle de álbumes| codificación|0.5 | |2 | |
-| 7 |Redirección a detalle de premios| codificación|0.5 | |2 | |
-| 8 |Redirección a detalle de bandas | codificación|0.5 | |2 | |
-| 9 |Redirección a detalle del coleccionista| codificación|0.5 | |2 | |
-| 10 |Implementación pruebas unitarias| Pruebas|1.5 | |2 | |
+| 1 | Cargue de la información particular del artista | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 2 | [#32](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/32) |
+| 2 | Cargue de lista de álbumes del artista | codificación | 1 | Andrés Romero y Oliver Rodriguez | 2 | [#33](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/33) |
+| 3 | Cargue de lista de premios del artista | codificación | 1 | Andrés Romero y Oliver Rodriguez | 2 | [#34](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/34) |
+| 4 | Cargue de lista de bandas del artista | codificación | 1 | Andrés Romero y Oliver Rodriguez | 2 | [#35](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/35) |
+| 5 | Cargue de lista de seguidores del artista | codificación | 1 | Andrés Romero y Oliver Rodriguez | 2 | [#36](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/36) |
+| 6 | Redirección a detalle de álbumes | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 2 | [#37](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/37) |
+| 7 | Redirección a detalle de premios | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 2 | [#38](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/38) |
+| 8 | Redirección a detalle de bandas | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 2 | [#39](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/39) |
+| 9 | Redirección a detalle del coleccionista | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 2 | [#40](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/40) |
+| 10 | Implementación pruebas unitarias | Pruebas | 1.5 | Andrés Romero y Oliver Rodriguez | 2 | [#66](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/66) |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -159,10 +159,10 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 | Cargue de la lista total y paginación para mostrar los coleccionistas | codificación | 2.5 | |3 | |
-| 2 | Implantación de filtros en lista para nombre de coleccionista | codificación | 1 | |3 | |
-| 3 | Redirección a detalle del coleccionista desde cada uno de los coleccionistas del listado | codificación | 0.5 | |3 | |
-| 4 | Implementación de pruebas unitarias | codificación | 1 | |3 | |
+| 1 | Cargue de la lista total y paginación para mostrar los coleccionistas | codificación | 2.5 | David Silva y Santiago Serrano | 3 | [#41](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/41) |
+| 2 | Implantación de filtros en lista para nombre de coleccionista | codificación | 1 | David Silva y Santiago Serrano | 3 | [#42](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/42) |
+| 3 | Redirección a detalle del coleccionista desde cada uno de los coleccionistas del listado | codificación | 0.5 | David Silva y Santiago Serrano | 3 | [#43](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/43) |
+| 4 | Implementación de pruebas unitarias | Pruebas | 1 | David Silva y Santiago Serrano | 3 | [#67](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/67) |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -181,12 +181,12 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 | Cargue de la información particular del coleccionista | codificación | 0.5 | |3 | |
-| 2 | Cargue de lista de álbumes del coleccionista | codificación | 1 | |3 | |
-| 3 | Cargue de lista de artistas favoritos del coleccionista | codificación | 1 | |3 | |
-| 4 | Redirección a detalle de álbumes | codificación | 0.5 | |3 | |
-| 5 | Redirección a detalle de artistas | codificación | 0.5 | |3 | |
-| 6 | Implementación de pruebas unitarias | codificación | 1 | |3 | |
+| 1 | Cargue de la información particular del coleccionista | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 3 | [#45](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/45) |
+| 2 | Cargue de lista de álbumes del coleccionista | codificación | 1 | Andrés Romero y Oliver Rodriguez | 3 | [#46](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/46) |
+| 3 | Cargue de lista de artistas favoritos del coleccionista | codificación | 1 | Andrés Romero y Oliver Rodriguez | 3 | [#47](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/47) |
+| 4 | Redirección a detalle de álbumes | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 3 | [#48](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/48) |
+| 5 | Redirección a detalle de artistas | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 3 | [#49](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/49) |
+| 6 | Implementación de pruebas unitarias | Pruebas | 1 | Andrés Romero y Oliver Rodriguez | 3 | [#68](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/68) |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -205,13 +205,13 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 | Creación de campos para nombre y descripción con validaciones | codificación | 1.5 | |3 | |
-| 2 | Selectores de género y sello discográfico con validaciones | codificación | 1 | |3 | |
-| 3 | Campo para cargue de la imagen de carátula del álbum | codificación | 1 | |3 | |
-| 4 | Selector de fecha de lanzamiento del álbum | codificación | 1 | |3 | |
-| 5 | Manejo de botones y redirecciones | codificación | 1 | |3 | |
-| 6 | Manejo de error | codificación | 0.5 | |3 | |
-| 7 | Implementación de pruebas unitarias | codificación | 2 | |3 | |
+| 1 | Creación de campos para nombre y descripción con validaciones | codificación | 1.5 | David Silva y Santiago Serrano | 3 | [#51](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/51) |
+| 2 | Selectores de género y sello discográfico con validaciones | codificación | 1 | David Silva y Santiago Serrano | 3 | [#52](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/52) |
+| 3 | Campo para cargue de la imagen de carátula del álbum | codificación | 1 | David Silva y Santiago Serrano | 3 | [#53](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/53) |
+| 4 | Selector de fecha de lanzamiento del álbum | codificación | 1 | David Silva y Santiago Serrano | 3 | [#54](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/54) |
+| 5 | Manejo de botones y redirecciones | codificación | 1 | David Silva y Santiago Serrano | 3 | [#55](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/55) |
+| 6 | Manejo de error | codificación | 0.5 | David Silva y Santiago Serrano | 3 | [#56](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/56) |
+| 7 | Implementación de pruebas unitarias | Pruebas | 2 | David Silva y Santiago Serrano | 3 | [#69](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/69) |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -230,10 +230,10 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 | Creación de campos para nombre y duración con validaciones | codificación | 1 | |2 | |
-| 2 | Cargue de información del álbum | codificación | 0.5 | |2 | |
-| 3 | Manejo de errores y botones | codificación | 0.5 | |2 | |
-| 4 | Implementación de pruebas unitarias | codificación | 1 | |2 | |
+| 1 | Creación de campos para nombre y duración con validaciones | codificación | 1 | Andrés Romero y Oliver Rodriguez | 2 | [#58](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/58) |
+| 2 | Cargue de información del álbum | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 2 | [#59](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/59) |
+| 3 | Manejo de errores y botones | codificación | 0.5 | Andrés Romero y Oliver Rodriguez | 2 | [#60](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/60) |
+| 4 | Implementación de pruebas unitarias | Pruebas | 1 | Andrés Romero y Oliver Rodriguez | 2 | [#70](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/70) |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -248,6 +248,17 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Mockups | [Detalle](UIHU09) |
 | Autor | [@Farid13-dev](https://github.com/Farid13-dev) |
 
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Mostrar la opción "Agregar comentario" en el detalle del álbum solo para coleccionista | codificación | 0.5 | | | [#74](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/74) |
+| 2 | Formulario de comentario con selector de calificación de 1 a 5 | codificación | 1 | | | [#75](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/75) |
+| 3 | Validaciones del comentario y de la calificación con sus mensajes | codificación | 0.5 | | | [#76](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/76) |
+| 4 | Integración con `POST /albums/{albumId}/comments` con el coleccionista de la sesión | codificación | 1 | | | [#77](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/77) |
+| 5 | Manejo de éxito, error y cancelación | codificación | 1 | | | [#78](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/78) |
+| 6 | Implementación de pruebas unitarias | Pruebas | 1 | | | [#79](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/79) |
+
 [Volver al resumen](#resumen-del-backlog)
 
 ### HU10
@@ -260,6 +271,17 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Criterios de aceptación | 1. El sistema muestra el botón "Agregar a favoritos" en el detalle de un artista (músico o banda) solo cuando el usuario ingresó como coleccionista.<br>2. Si el artista ya está en los favoritos del coleccionista, el sistema muestra en su lugar el texto "En tus favoritos" y no permite agregarlo de nuevo.<br>3. Al seleccionar "Agregar a favoritos", el sistema asocia el artista al coleccionista con el que el usuario ingresó, según el tipo de artista (músico o banda).<br>4. Mientras espera la respuesta, el sistema deshabilita el botón para evitar solicitudes duplicadas.<br>5. Si la operación es exitosa, el sistema muestra el mensaje "Agregado a tus favoritos" y el botón cambia a "En tus favoritos".<br>6. El artista agregado aparece en la sección "Artistas favoritos" del detalle del coleccionista.<br>7. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje: "No fue posible agregar el artista a tus favoritos. Intenta de nuevo." y el botón vuelve a su estado anterior. |
 | Mockups | [Detalle](UIHU10) |
 | Autor | [@Farid13-dev](https://github.com/Farid13-dev) |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Mostrar el botón "Agregar a favoritos" en el detalle del artista solo para coleccionista | codificación | 0.5 | | | [#80](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/80) |
+| 2 | Consulta de favoritos con `GET /collectors/{collectorId}/performers` para mostrar "En tus favoritos" | codificación | 1 | | | [#81](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/81) |
+| 3 | Integración con `POST /collectors/{collectorId}/musicians/{musicianId}` o `/bands/{bandId}` según el tipo de artista | codificación | 1 | | | [#82](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/82) |
+| 4 | Manejo de éxito y error con el estado del botón | codificación | 0.5 | | | [#83](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/83) |
+| 5 | Actualización de la sección "Artistas favoritos" en el detalle del coleccionista | codificación | 0.5 | | | [#84](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/84) |
+| 6 | Implementación de pruebas unitarias | Pruebas | 1 | | | [#85](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/85) |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -274,6 +296,18 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Mockups | [Detalle](UIHU11) |
 | Autor | [@Farid13-dev](https://github.com/Farid13-dev) |
 
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Mostrar la opción "Agregar a mi colección" solo para coleccionista y verificar con `GET /collectors/{collectorId}/albums/{albumId}` si ya está en la colección | codificación | 1 | | | [#86](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/86) |
+| 2 | Formulario de precio y estado (Disponible = `Active`, No disponible = `Inactive`) | codificación | 1 | | | [#87](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/87) |
+| 3 | Validación del precio mayor que 0 (la API no la hace) | codificación | 0.5 | | | [#88](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/88) |
+| 4 | Integración con `POST /collectors/{collectorId}/albums/{albumId}` | codificación | 1 | | | [#89](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/89) |
+| 5 | Manejo de éxito, error y cancelación | codificación | 0.5 | | | [#90](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/90) |
+| 6 | Mostrar precio y estado de los álbumes en el detalle del coleccionista | codificación | 0.5 | | | [#91](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/91) |
+| 7 | Implementación de pruebas unitarias | Pruebas | 1 | | | [#92](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/92) |
+
 [Volver al resumen](#resumen-del-backlog)
 
 ### HU12
@@ -286,6 +320,17 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | Criterios de aceptación | 1. El sistema muestra la opción "Agregar músico" en el detalle de una banda solo cuando el usuario ingresó como coleccionista.<br>2. Al seleccionar "Agregar músico", el sistema muestra el listado de músicos que no son integrantes de esa banda. Para cada músico muestra:<br>&nbsp;&nbsp;&nbsp;- Nombre del músico.<br>&nbsp;&nbsp;&nbsp;- Banda a la que pertenece actualmente, si tiene.<br>3. Si no hay músicos disponibles, el sistema muestra el mensaje informativo: "No hay músicos disponibles para agregar a esta banda."<br>4. Al seleccionar un músico que no pertenece a ninguna banda, el sistema pide confirmación: "¿Agregar a [músico] a [banda]?"<br>5. Al seleccionar un músico que pertenece a otra banda, el sistema advierte: "[Músico] pertenece a [banda actual]. Si continúas, dejará esa banda y se unirá a [banda]." y solo lo agrega si el usuario confirma.<br>6. Si la operación es exitosa, el sistema muestra el mensaje "Músico agregado a la banda", regresa al detalle de la banda y el músico aparece en la sección de integrantes.<br>7. Si no hay conexión o el servidor responde con error, el sistema muestra el mensaje: "No fue posible agregar el músico. Intenta de nuevo."<br>8. El sistema muestra un botón "Volver" que regresa al detalle de la banda sin hacer cambios. |
 | Mockups | [Detalle](UIHU12) |
 | Autor | [@Farid13-dev](https://github.com/Farid13-dev) |
+
+**Tareas**
+
+| # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
+|---|---|---|---|---|---|---|
+| 1 | Mostrar la opción "Agregar músico" en el detalle de la banda solo para coleccionista | codificación | 0.5 | | | [#93](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/93) |
+| 2 | Cargue de músicos disponibles y su banda actual (cruce de `GET /musicians` con `GET /bands`) | codificación | 1.5 | | | [#94](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/94) |
+| 3 | Diálogos de confirmación y advertencia de cambio de banda | codificación | 1 | | | [#95](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/95) |
+| 4 | Integración con `POST /bands/{bandId}/musicians/{musicianId}` | codificación | 1 | | | [#96](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/96) |
+| 5 | Manejo de éxito, error y botón Volver | codificación | 0.5 | | | [#97](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/97) |
+| 6 | Implementación de pruebas unitarias | Pruebas | 1 | | | [#98](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/98) |
 
 [Volver al resumen](#resumen-del-backlog)
 

@@ -11,7 +11,7 @@ Configuración del repositorio y de las herramientas de seguimiento del proyecto
 | Repositorio público | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos |
 | Wiki | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki |
 | Issues | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues |
-| Tablero | https://github.com/users/sdserranoa/projects/3 |
+| Tablero | https://github.com/users/sdserranoa/projects/3/views/3 |
 | README (instalación y *setup*) | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos#readme |
 | Releases (APK de cada sprint) | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases |
 

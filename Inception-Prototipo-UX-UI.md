@@ -8,35 +8,32 @@ Diseño de la interfaz de Vinilos: prototipo digital navegable de **calidad wire
 
 | Dato | Valor |
 |---|---|
-| Herramienta | **[Por completar]** (Figma, Adobe XD o Marvel) |
-| Enlace al prototipo | **[Por completar]** (con acceso público de solo lectura) |
-| Responsable | **[Por completar]** |
-| Última actualización | **[Por completar]** |
-
-> **Sugerencia:** Prueben el enlace en una ventana de incógnito: el equipo Uniandes debe poder abrirlo y navegarlo sin pedir acceso.
+| Herramienta | Figma |
+| Enlace al prototipo | [Enlace](https://www.figma.com/proto/kDHm8xyEO5S1p97Pkwe7yq/Vinilos?node-id=1-2&t=7wp9ZstrROiWJBhC-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2) |
+| Responsable | Equipo |
 
 ## Mapa de navegación
 
 Diagrama con todas las pantallas y las transiciones entre ellas.
 
-> **[Por completar]** Insertar la imagen guardada en `evidencias/inception/diseno/` (ver [Evidencias](Evidencias)).
+[Enlace a Figma](https://www.figma.com/design/kDHm8xyEO5S1p97Pkwe7yq/Vinilos?node-id=0-1&t=CgnO8E1xP4hK0NFv-1).
 
 ## Pantallas por historia de usuario
 
-| Historia | Pantallas | Componentes gráficos | Transiciones | Captura |
-|---|---|---|---|---|
-| **HU01** · Consultar catálogo de álbumes |[Detalle](UIHU01) | | | |
-| **HU02** · Consultar la información detallada de un álbum |[Detalle](UIHU02) | | | |
-| **HU03** · Consultar el listado de artistas |[Detalle](UIHU03) | | | |
-| **HU04** · Consultar la información detallada de un artista |[Detalle](UIHU04) | | | |
-| **HU05** · Consultar listado de coleccionistas |[Detalle](UIHU05) | | | |
-| **HU06** · Consultar la información detallada de coleccionista |[Detalle](UIHU06) | | |
-| **HU07** · Crear un álbum |[Detalle](UIHU07) | | | |
-| **HU08** · Asociar tracks con un álbum |[Detalle](UIHU08) | | | |
+| Historia | Pantallas |
+|---|---|
+| **HU01** · Consultar catálogo de álbumes |[Detalle](UIHU01) |
+| **HU02** · Consultar la información detallada de un álbum |[Detalle](UIHU02) |
+| **HU03** · Consultar el listado de artistas |[Detalle](UIHU03) |
+| **HU04** · Consultar la información detallada de un artista |[Detalle](UIHU04) |
+| **HU05** · Consultar listado de coleccionistas |[Detalle](UIHU05) |
+| **HU06** · Consultar la información detallada de coleccionista |[Detalle](UIHU06) |
+| **HU07** · Crear un álbum |[Detalle](UIHU07) |
+| **HU08** · Asociar tracks con un álbum |[Detalle](UIHU08) |
 
 ## Decisiones de diseño
 
-> **[Por completar]** Sistema de diseño usado (por ejemplo Material Design), navegación principal, tipografía, manejo de estados (cargando, error, sin datos) y criterios de accesibilidad.
+Se decidió emplear Material Design con una interfaz con colores que invocan el tema de Vinilos de la aplicación.
 
 ## Referencias
 

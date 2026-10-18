@@ -44,8 +44,7 @@
 
 | Reunión | Fecha | Notas |
 |---|---|---|
-| *Daily* del jueves, 8:00 p. m. | | |
-| Validación de entregables del sábado, 8:00 p. m. | | |
+| Validación de entregables del sábado, 8:00 p. m. | 17 de octubre | Reunión con el equipo|
 
 ## Evidencias
 

@@ -6,7 +6,6 @@ Guía para que todo el equipo suba las evidencias de la misma forma y el equipo 
 
 ##Listado Evidencias reuniones semanales
 
-[Evidencia reunión semana 1](Evidencia1)
 
 ## ⏰ La regla de la hora
 

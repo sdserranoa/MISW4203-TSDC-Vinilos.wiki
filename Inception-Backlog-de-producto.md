@@ -24,8 +24,6 @@ Seleccione el identificador de una historia para ver su detalle.
 | [HU08](#hu08) | Asociar tracks con un álbum | Como coleccionista quiero agregar tracks a un álbum para actualizar el catálogo | 3 | 2 |
 | | | **Total** | 47 |  |
 
-> **[Por completar]** Puntos, prioridad y sprint de cada historia, según el *planning poker* del equipo. La prioridad indica el orden de implementación (1 es la primera). El curso exige 5 historias al terminar el Sprint 2 y 8 al terminar el Sprint 3, y recomienda 2 en el Sprint 1.
-
 ### Fuera del MVP (HU09 – HU15)
 
 Estas historias se implementan solo si el equipo tiene capacidad después de completar el MVP.

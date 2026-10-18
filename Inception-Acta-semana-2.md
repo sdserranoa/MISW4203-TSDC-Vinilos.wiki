@@ -2,25 +2,23 @@
 
 ---
 
-> **[Por completar]** Llenen esta acta el mismo día de la reunión y suban la captura de asistentes a `evidencias/inception/semana-2/`.
-
 ## Datos de la reunión
 
 | Dato | Valor |
 |---|---|
-| Fecha | **[Por completar]** |
-| Hora | 8:00 p. m. – **[Por completar]** (GMT-5) |
-| Medio | Google Meet / Microsoft Teams |
-| Redacta | **[Por completar]** |
+| Fecha | Martes 13 de octubre de 2026 |
+| Hora | 8:00 p. m. – 9:30 pm (GMT-5) |
+| Medio | Google Meet |
+| Redacta | Oliver Rodriguez |
 
 ## Asistencia
 
 | Integrante | Asistió |
 |---|:-:|
-| David Felipe Silva Chacón | |
-| Andrés Esteban Romero Romero | |
-| Oliver Farid Rodriguez Morales | |
-| Santiago De Jesus Serrano Ayarza | |
+| David Felipe Silva Chacón | Sí |
+| Andrés Esteban Romero Romero | Sí |
+| Oliver Farid Rodriguez Morales | Sí |
+| Santiago De Jesus Serrano Ayarza | Sí |
 
 ## Agenda
 

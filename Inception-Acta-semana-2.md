@@ -49,6 +49,8 @@
 
 ## Evidencias
 
+<img width="1600" height="865" alt="WhatsApp Image 2026-10-13 at 8 12 59 PM" src="https://github.com/user-attachments/assets/d63d01ff-c811-4001-8552-cbebd446dc9b" />
+
 > **[Por completar]** Captura de la reunión con los asistentes y, si existe, enlace a la grabación (ver [Evidencias](Evidencias)).
 
 ---

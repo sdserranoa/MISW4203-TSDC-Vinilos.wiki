@@ -30,9 +30,19 @@
 4. Retrospectiva del Inception.
 5. Preparación del Sprint 1 y pendientes para la entrega final.
 
+
 ## Desarrollo y decisiones
 
-- **[Por completar]**
+- El tablero de GitHub contiene todas las tareas de implementación correspondientes a las ocho historias de usuario (HUs).
+- Las tareas están organizadas y asignadas a sus respectivas iteraciones (*milestones*).
+- Cada tarea tiene asignado un responsable del equipo.
+- Los comentarios y las recomendaciones del equipo Uniandes fueron tenidos en cuenta para la elaboración de la versión final.
+- La wiki del repositorio contiene la descripción del Product Backlog, la estimación en puntos de las historias de usuario, el listado de tareas y el diseño de la interfaz de usuario (UI).
+- Completar la sección de Prototipo UX/UI en la wiki.
+- Elaborar los *mockups* de las historias de usuario y desarrollar un prototipo navegable.
+- Revisar y firmar el contrato del equipo.
+- Realizar la retrospectiva del equipo para identificar aprendizajes, dificultades y oportunidades de mejora.
+
 
 ## Compromisos
 

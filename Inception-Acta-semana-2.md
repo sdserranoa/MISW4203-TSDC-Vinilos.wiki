@@ -7,6 +7,7 @@
 | Dato | Valor |
 |---|---|
 | Fecha | Martes 13 de octubre de 2026 |
+| Cambio de fecha | La reunión de los lunes se pasó al martes 13 de octubre, a la misma hora, porque el lunes 12 de octubre fue festivo. El equipo lo acordó en el grupo de WhatsApp, como lo indica el [contrato](Equipo-y-contrato). |
 | Hora | 8:00 p. m. – 9:30 pm (GMT-5) |
 | Medio | Google Meet |
 | Redacta | Oliver Rodriguez |

@@ -4,70 +4,36 @@
 
 Planeación de las tres iteraciones de desarrollo: qué historias de usuario se implementan en cada sprint y cómo se reparten las tareas entre los integrantes.
 
-> **Nota:** El curso recomienda implementar **2 historias en el Sprint 1, 3 en el Sprint 2 y 3 en el Sprint 3**. Es obligatorio tener **5 historias al terminar el Sprint 2** y **8 al terminar el Sprint 3**.
-
 ## Resumen
 
 | Sprint | Fechas | Milestone | Historias de usuario | Puntos |
 |---|---|---|---|---|
-| Sprint 1 | 19 oct. – 1 nov. 2026 | **[Por completar]** | **[Por completar]** | |
-| Sprint 2 | 2 – 15 nov. 2026 | **[Por completar]** | **[Por completar]** | |
-| Sprint 3 | 16 – 29 nov. 2026 | **[Por completar]** | **[Por completar]** | |
-
-## Criterios para repartir el trabajo
-
-> **[Por completar]** Cómo decidió el equipo el orden de las historias (dependencias, complejidad, temas del curso en cada sprint) y cómo equilibró la carga entre los integrantes (por horas estimadas, no solo por número de tareas).
+| Sprint 1 | 19 oct. – 1 nov. 2026 | [Milestone 1](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/1) | HU01 y HU02 | 13 |
+| Sprint 2 | 2 – 15 nov. 2026 | [Milestone 2](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/2) | HU03, HU04 y HU08 | 16 |
+| Sprint 3 | 16 – 29 nov. 2026 | [Milestone 3](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/3) | HU05, HU06 y HU07 | 18 |
 
 ## Sprint 1
 
-**Objetivo:** **[Por completar]**
-
-| Tarea | Historia | Tipo | Estimación (h) | Responsable | Issue |
-|---|---|---|---|---|---|
-| | | | | | |
-
-**Carga por integrante**
-
-| Integrante | Horas estimadas |
-|---|---|
-| David Felipe Silva Chacón | |
-| Andrés Esteban Romero Romero | |
-| Oliver Farid Rodriguez Morales | |
-| Santiago De Jesus Serrano Ayarza | |
+| Historia | PHU | Estimación (h) | Responsable | Issue |
+|---|---|---|---|---|
+| HU01 | 5 | 5 | David Silva y Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/1) |
+| HU02 | 8 | 6 | Andrés Romero y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/13) |
 
 ## Sprint 2
 
-**Objetivo:** **[Por completar]**
-
-| Tarea | Historia | Tipo | Estimación (h) | Responsable | Issue |
-|---|---|---|---|---|---|
-| | | | | | |
-
-**Carga por integrante**
-
-| Integrante | Horas estimadas |
-|---|---|
-| David Felipe Silva Chacón | |
-| Andrés Esteban Romero Romero | |
-| Oliver Farid Rodriguez Morales | |
-| Santiago De Jesus Serrano Ayarza | |
+| Historia | PHU | Estimación (h) | Responsable | Issue |
+|---|---|---|---|---|
+| HU03 | 5 | 6 | David Silva y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/14) |
+| HU04 | 8 | 8 | Andrés Romero y Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/15) |
+| HU08 | 3 | 3 | Andrés Romero y Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/17) |
 
 ## Sprint 3
 
-**Objetivo:** **[Por completar]**
-
-| Tarea | Historia | Tipo | Estimación (h) | Responsable | Issue |
-|---|---|---|---|---|---|
-| | | | | | |
-
-**Carga por integrante**
-
-| Integrante | Horas estimadas |
-|---|---|
-| David Felipe Silva Chacón | |
-| Andrés Esteban Romero Romero | |
-| Oliver Farid Rodriguez Morales | |
-| Santiago De Jesus Serrano Ayarza | |
+| Historia | PHU | Estimación (h) | Responsable | Issue |
+|---|---|---|---|---|
+| HU05 | 5 | 5 | David Silva y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/20) |
+| HU06 | 5 | 4.5 | Andrés Romero y Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/21) |
+| HU07 | 8 | 8 | David Silva y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/16) |
 
 ---
 

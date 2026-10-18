@@ -43,6 +43,18 @@ Un milestone por cada sprint de desarrollo. Cada tarea está asignada al milesto
 | Sprint 2 | 2 – 15 nov. 2026 | [Milestone 2](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/2) | HU03, HU04 y HU08 | 16 |
 | Sprint 3 | 16 – 29 nov. 2026 | [Milestone 3](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/3) | HU05, HU06 y HU07 | 18 |
 
+## Etiquetas
+
+Cada issue lleva la etiqueta de su historia de usuario y, si es una tarea, la de su tipo. Sirven para filtrar el tablero y la lista de issues; por ejemplo, `label:HU04` o `label:pruebas`. Lista completa: [etiquetas del repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/labels).
+
+| Etiqueta | Uso |
+|---|---|
+| `HU01` … `HU12` | Historia de usuario a la que pertenece la issue |
+| `codificación` | Tarea de desarrollo del código de la app |
+| `pruebas` | Tarea de pruebas, unitarias o E2E |
+| [`fuera-mvp`](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues?q=is%3Aissue+label%3Afuera-mvp) | Historias HU09 a HU15 y sus tareas. No tienen milestone porque el MVP es HU01 a HU08 |
+| `bug` | Defecto encontrado en las pruebas (desde el Sprint 1) |
+
 ## GitFlow
 
 El repositorio se organiza con **GitFlow**, como lo exige el proyecto: una rama para *releases*, una rama de desarrollo e integración y una rama por cada funcionalidad.

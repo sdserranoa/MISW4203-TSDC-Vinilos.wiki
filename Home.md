@@ -24,7 +24,7 @@ The Software Design Company (TSDC) nos contrató para crear la versión móvil d
 
 | Integrante | Rol | GitHub |
 |---|---|---|
-| David Felipe Silva Chacón | Scrum Master y desarrollador | Por completar |
+| David Felipe Silva Chacón | Scrum Master y desarrollador | [@David-Silva-Chacon](https://github.com/David-Silva-Chacon) |
 | Andrés Esteban Romero Romero | Desarrollador | [@ae-romeror](https://github.com/ae-romeror) |
 | Oliver Farid Rodriguez Morales | Desarrollador, responsable de la wiki | [@Farid13-dev](https://github.com/Farid13-dev) |
 | Santiago De Jesus Serrano Ayarza | Desarrollador | [@sdserranoa](https://github.com/sdserranoa) |
@@ -101,5 +101,5 @@ gantt
 | Tablero del proyecto | https://github.com/users/sdserranoa/projects/3/views/1 |
 | Milestones | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestones |
 | Issues | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues |
-| Prototipo UX/UI | **[Por completar]** |
+| Prototipo UX/UI | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Inception-Prototipo-UX-UI |
 | API (backend) | https://github.com/TheSoftwareDesignLab/BackVynils |

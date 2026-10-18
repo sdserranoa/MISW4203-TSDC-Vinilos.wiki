@@ -110,10 +110,10 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 |Cargue de la lista total y paginación en front end mostrando cada artista| codificación|2.5 | |1 | |
-| 2 |Implantación de filtros en lista para nombre de artistas| codificación|1 | |1 | |
-| 2 |Implantación de filtros en lista para tipo de artista (banda o musico)| codificación|1 | |1 | |
-| 3 |Redirección a detalle del artista desde cada uno de los artistas del listado| codificación|0.5 | |1 | |
+| 1 |Cargue de la lista total y paginación en front end mostrando cada artista| codificación|2.5 | |2 | |
+| 2 |Implantación de filtros en lista para nombre de artistas| codificación|1 | |2 | |
+| 2 |Implantación de filtros en lista para tipo de artista (banda o musico)| codificación|1 | |2 | |
+| 3 |Redirección a detalle del artista desde cada uno de los artistas del listado| codificación|0.5 | |2 | |
 | 6 |Implementación pruebas unitarias| Pruebas|1 | |1 | |
 
 [Volver al resumen](#resumen-del-backlog)
@@ -133,16 +133,16 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 |Cargue de la información particular del artista| codificación|0.5 | |1 | |
-| 2 |Cargue de lista de álbumes del artista| codificación|1 | |1 | |
-| 3 |Cargue de lista de premios del artista| codificación|1 | |1 | |
-| 4 |Cargue de lista de bandas del artista| codificación|1 | |1 | |
-| 5 |Cargue de lista de seguidores del artista| codificación|1 | |1 | |
-| 6 |Redirección a detalle de álbumes| codificación|0.5 | |1 | |
-| 7 |Redirección a detalle de premios| codificación|0.5 | |1 | |
-| 8 |Redirección a detalle de bandas | codificación|0.5 | |1 | |
-| 9 |Redirección a detalle del coleccionista| codificación|0.5 | |1 | |
-| 10 |Implementación pruebas unitarias| Pruebas|1.5 | |1 | |
+| 1 |Cargue de la información particular del artista| codificación|0.5 | |2 | |
+| 2 |Cargue de lista de álbumes del artista| codificación|1 | |2 | |
+| 3 |Cargue de lista de premios del artista| codificación|1 | |2 | |
+| 4 |Cargue de lista de bandas del artista| codificación|1 | |2 | |
+| 5 |Cargue de lista de seguidores del artista| codificación|1 | |2 | |
+| 6 |Redirección a detalle de álbumes| codificación|0.5 | |2 | |
+| 7 |Redirección a detalle de premios| codificación|0.5 | |2 | |
+| 8 |Redirección a detalle de bandas | codificación|0.5 | |2 | |
+| 9 |Redirección a detalle del coleccionista| codificación|0.5 | |2 | |
+| 10 |Implementación pruebas unitarias| Pruebas|1.5 | |2 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -161,10 +161,10 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 | Cargue de la lista total y paginación para mostrar los coleccionistas | codificación | 2.5 | | | |
-| 2 | Implantación de filtros en lista para nombre de coleccionista | codificación | 1 | | | |
-| 3 | Redirección a detalle del coleccionista desde cada uno de los coleccionistas del listado | codificación | 0.5 | | | |
-| 4 | Implementación de pruebas unitarias | codificación | 1 | | | |
+| 1 | Cargue de la lista total y paginación para mostrar los coleccionistas | codificación | 2.5 | |3 | |
+| 2 | Implantación de filtros en lista para nombre de coleccionista | codificación | 1 | |3 | |
+| 3 | Redirección a detalle del coleccionista desde cada uno de los coleccionistas del listado | codificación | 0.5 | |3 | |
+| 4 | Implementación de pruebas unitarias | codificación | 1 | |3 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -183,12 +183,12 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 | Cargue de la información particular del coleccionista | codificación | 0.5 | | | |
-| 2 | Cargue de lista de álbumes del coleccionista | codificación | 1 | | | |
-| 3 | Cargue de lista de artistas favoritos del coleccionista | codificación | 1 | | | |
-| 4 | Redirección a detalle de álbumes | codificación | 0.5 | | | |
-| 5 | Redirección a detalle de artistas | codificación | 0.5 | | | |
-| 6 | Implementación de pruebas unitarias | codificación | 1 | | | |
+| 1 | Cargue de la información particular del coleccionista | codificación | 0.5 | |3 | |
+| 2 | Cargue de lista de álbumes del coleccionista | codificación | 1 | |3 | |
+| 3 | Cargue de lista de artistas favoritos del coleccionista | codificación | 1 | |3 | |
+| 4 | Redirección a detalle de álbumes | codificación | 0.5 | |3 | |
+| 5 | Redirección a detalle de artistas | codificación | 0.5 | |3 | |
+| 6 | Implementación de pruebas unitarias | codificación | 1 | |3 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -207,13 +207,13 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 | Creación de campos para nombre y descripción con validaciones | codificación | 1.5 | | | |
-| 2 | Selectores de género y sello discográfico con validaciones | codificación | 1 | | | |
-| 3 | Campo para cargue de la imagen de carátula del álbum | codificación | 1 | | | |
-| 4 | Selector de fecha de lanzamiento del álbum | codificación | 1 | | | |
-| 5 | Manejo de botones y redirecciones | codificación | 1 | | | |
-| 6 | Manejo de error | codificación | 0.5 | | | |
-| 7 | Implementación de pruebas unitarias | codificación | 2 | | | |
+| 1 | Creación de campos para nombre y descripción con validaciones | codificación | 1.5 | |3 | |
+| 2 | Selectores de género y sello discográfico con validaciones | codificación | 1 | |3 | |
+| 3 | Campo para cargue de la imagen de carátula del álbum | codificación | 1 | |3 | |
+| 4 | Selector de fecha de lanzamiento del álbum | codificación | 1 | |3 | |
+| 5 | Manejo de botones y redirecciones | codificación | 1 | |3 | |
+| 6 | Manejo de error | codificación | 0.5 | |3 | |
+| 7 | Implementación de pruebas unitarias | codificación | 2 | |3 | |
 
 [Volver al resumen](#resumen-del-backlog)
 
@@ -232,10 +232,10 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 
 | # | Tarea | Tipo | Estimación (h) | Responsable | Sprint | Issue |
 |---|---|---|---|---|---|---|
-| 1 | Creación de campos para nombre y duración con validaciones | codificación | 1 | | | |
-| 2 | Cargue de información del álbum | codificación | 0.5 | | | |
-| 3 | Manejo de errores y botones | codificación | 0.5 | | | |
-| 4 | Implementación de pruebas unitarias | codificación | 1 | | | |
+| 1 | Creación de campos para nombre y duración con validaciones | codificación | 1 | |2 | |
+| 2 | Cargue de información del álbum | codificación | 0.5 | |2 | |
+| 3 | Manejo de errores y botones | codificación | 0.5 | |2 | |
+| 4 | Implementación de pruebas unitarias | codificación | 1 | |2 | |
 
 [Volver al resumen](#resumen-del-backlog)
 

@@ -114,7 +114,7 @@ Formato común para todas las historias. Los mockups se toman del [Prototipo UX/
 | 2 |Implantación de filtros en lista para nombre de artistas| codificación|1 | |2 | |
 | 2 |Implantación de filtros en lista para tipo de artista (banda o musico)| codificación|1 | |2 | |
 | 3 |Redirección a detalle del artista desde cada uno de los artistas del listado| codificación|0.5 | |2 | |
-| 6 |Implementación pruebas unitarias| Pruebas|1 | |1 | |
+| 6 |Implementación pruebas unitarias| Pruebas|1 | |2 | |
 
 [Volver al resumen](#resumen-del-backlog)
 

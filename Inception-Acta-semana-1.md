@@ -34,13 +34,17 @@
 
 ## Compromisos
 
+
+# Compromisos del equipo
+
 | Compromiso | Responsable | Fecha límite |
-|---|---|---|---|
-| Detallar las HUs correspondientes | Todos los integrantes | Domingo 11 de octubre |
+|---|---|---|
+| Detallar las Historias de Usuario (HUs) correspondientes | Todos los integrantes | Domingo 11 de octubre |
 | Organizar la wiki del repositorio | Oliver Rodriguez | Domingo 11 de octubre |
-| Organizar el tablero y el proyecto en github | Santiago Serrano | Domingo 11 de octubre |
-| Implementar pipelines y flujo de trabajo | David Silva | Domingo 11 de octubre |
-| Crear Product backlog en la wiki | Andrés Romero | Domingo 11 de octubre |
+| Organizar el tablero y el proyecto en GitHub | Santiago Serrano | Domingo 11 de octubre |
+| Implementar los pipelines y el flujo de trabajo | David Silva | Domingo 11 de octubre |
+| Crear el Product Backlog en la wiki | Andrés Romero | Domingo 11 de octubre |
+
 
 ## Seguimiento de la semana
 

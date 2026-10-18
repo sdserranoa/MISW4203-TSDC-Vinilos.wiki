@@ -84,7 +84,7 @@ Cada integrante marca su aceptación **editando esta tabla desde su propia cuent
 |---|:-:|:-:|
 | David Felipe Silva Chacón | Acepto | 16/10/2026 |
 | Andrés Esteban Romero Romero |Acepto |14/10/2026 |
-| Oliver Farid Rodriguez Morales | | |
+| Oliver Farid Rodriguez Morales | Acepto| 18/10/2026|
 | Santiago De Jesus Serrano Ayarza | Acepto | 17/10/2026 |
 
 ---

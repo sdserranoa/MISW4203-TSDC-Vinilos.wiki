@@ -11,7 +11,7 @@ Configuración del repositorio y de las herramientas de seguimiento del proyecto
 | Repositorio público | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos |
 | Wiki | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki |
 | Issues | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues |
-| Tablero | **[Por completar]** |
+| Tablero | https://github.com/users/sdserranoa/projects/3 |
 | README (instalación y *setup*) | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos#readme |
 | Releases (APK de cada sprint) | https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases |
 
@@ -33,31 +33,15 @@ flowchart LR
 | **Pruebas** | Se están escribiendo o ejecutando las pruebas |
 | **Done** | Cumple la definición de terminado de [Equipo y contrato](Equipo-y-contrato) |
 
-**Evidencia: captura del tablero**
-
-> **[Por completar]** Insertar la captura guardada en `evidencias/inception/tablero/` (ver [Evidencias](Evidencias)).
-
 ## Milestones
 
 Un milestone por cada sprint de desarrollo. Cada tarea está asignada al milestone del sprint en que se implementará.
 
-| Milestone | Inicio | Vence | Enlace |
-|---|---|---|---|
-| Sprint 1 | 19 oct. 2026 | 1 nov. 2026 | **[Por completar]** |
-| Sprint 2 | 2 nov. 2026 | 15 nov. 2026 | **[Por completar]** |
-| Sprint 3 | 16 nov. 2026 | 29 nov. 2026 | **[Por completar]** |
-
-**Evidencia: captura de los milestones con sus fechas**
-
-> **[Por completar]** Insertar la captura guardada en `evidencias/inception/tablero/`.
-
-## Etiquetas
-
-Etiquetas que definió el equipo para clasificar las issues.
-
-| Etiqueta | Uso |
-|---|---|
-| **[Por completar]** | |
+| Sprint | Fechas | Milestone | Historias de usuario | Puntos |
+|---|---|---|---|---|
+| Sprint 1 | 19 oct. – 1 nov. 2026 | [Milestone 1](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/1) | HU01 y HU02 | 13 |
+| Sprint 2 | 2 – 15 nov. 2026 | [Milestone 2](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/2) | HU03, HU04 y HU08 | 16 |
+| Sprint 3 | 16 – 29 nov. 2026 | [Milestone 3](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/3) | HU05, HU06 y HU07 | 18 |
 
 ## GitFlow
 
@@ -74,30 +58,21 @@ gitGraph
     commit id: "Catálogo de álbumes"
     checkout develop
     merge feature/HU01 id: "PR squash HU01"
-    branch feature/HU02
-    checkout feature/HU02
-    commit id: "Detalle de álbum"
-    checkout develop
-    merge feature/HU02 id: "PR squash HU02"
+    branch release/1.0.0
+    checkout release/1.0.0
+    commit id: "Preparación de la versión"
     checkout main
-    merge develop tag: "sprint-1"
+    merge release/1.0.0 tag: "v1.0.0"
+    checkout develop
+    merge release/1.0.0 id: "Integrar release"
 ```
 
 | Rama | Para qué | Regla |
 |---|---|---|
-| `main` | *Releases*: la versión que se entrega al final de cada sprint | Solo recibe código de `develop` después de ejecutar **todas las pruebas en diferentes dispositivos y versiones de la API de Android** |
-| `develop` | Desarrollo e integración | Recibe las funcionalidades por pull request, con **squash and merge** |
-| `feature/…` | Una rama por funcionalidad o tarea, creada desde `develop` | El pull request lo aprueba otro integrante **después de revisar el código y ejecutar las pruebas locales** |
-
-### Flujo de un pull request
-
-1. Crear la rama `feature/…` desde `develop` y enlazarla a su issue.
-2. Abrir el pull request hacia `develop`, mencionando la issue (por ejemplo `Closes #12`).
-3. Otro integrante revisa el código, ejecuta las pruebas en local y aprueba.
-4. Integrar con **Squash and merge** y borrar la rama.
-5. Al cerrar el sprint: pasar `develop` a `main` tras las pruebas completas y publicar un *release* con el APK.
-
-> **[Por completar]** Convención de nombres de ramas y de mensajes de commit que acuerde el equipo (por ejemplo `feature/HU01-catalogo-albumes`).
+| `main` | Rama principal que contiene las versiones estables publicadas. | Solo recibe merges desde Release, luego de haber revisado el PR y aprobado la ejecución de todas las pruebas manuales y automatizadas. |
+| `release` | Prepara la versión, permite realizar ajustes finales | Se crea a partir de Develop con commits que contengan "#RELEASE". |
+| `develop` | Desarrollo e integración | Recibe las funcionalidades por pull requests desde ramas feature/ mediante commits que contengan "#DONE" |
+| `feature/…` | Una rama por funcionalidad o tarea, creada desde `develop` | El pull request lo aprueba manualmente otro integrante después de revisar el código y ejecutar las pruebas correspondientes |
 
 ---
 

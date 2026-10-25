@@ -2,7 +2,9 @@
 
 ---
 
-Retrospectiva del equipo al cierre del Inception: qué funcionó, qué hay que mejorar y qué acciones concretas se aplicarán en el Sprint 1.
+El equipo realizó la retrospectiva usando la metodología de Estrella de mar. Durante el Sprint 0 de desarrollo, el equipo demostró un comportamiento positivo, caracterizado por una buena comunicación, el compromiso y la responsabilidad de todos sus integrantes. Se evidenció una buena disposición para trabajar en equipo y colaborar en el cumplimiento de los objetivos establecidos. No se identificaron problemas significativos en la dinámica del equipo, dado que aún no se había iniciado la fase de desarrollo. Sin embargo, se reconoció la necesidad de fortalecer algunos aspectos relacionados con la documentación y el rigor en el cumplimiento de los criterios técnicos.
+
+De cara al Sprint 1, el equipo estableció como principales acciones mantener la responsabilidad individual, la comunicación efectiva y el trabajo colaborativo que caracterizaron el Sprint 0. Asimismo, se acordó ser más estrictos con la documentación y los aspectos técnicos del proyecto, procurando que las historias de usuario y las tareas definidas cuenten con información clara, completa y organizada. También se destacó la importancia de mejorar la puntualidad en las reuniones para aprovechar mejor el tiempo y facilitar la coordinación entre los integrantes. En general, el balance del Sprint 0 fue favorable y permitió encontrar oportunidades de mejora que contribuirán a optimizar el desempeño del equipo durante las siguientes etapas del desarrollo.
 
 ## Datos
 
@@ -22,11 +24,11 @@ Documentación más estricta
 
 ## ¿Qué problemas tuvimos?
 
-No se ha iniciado el desarrollo así que no se han presentado problemas en el equipo
+No se ha iniciado el desarrollo así que no se han presentado problemas en el equipo.
 
 ## Acciones para el Sprint 1
 
-Mantener la responsabilidad y el trabajo en equipo, ser más estrictos con los aspectos técnicos.
+Mantener la responsabilidad y el trabajo en equipo, ser más estrictos con los aspectos técnicos y la puntualidad en las reuniones.
 
 ## Evidencia
 

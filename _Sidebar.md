@@ -25,5 +25,6 @@
 **Sprints de desarrollo**
 
 - [Sprint 1](Sprint-1) · semanas 3 y 4
+  - [Acta semana 3](Sprint-1-Acta-semana-3)
 - [Sprint 2](Sprint-2) · semanas 5 y 6
 - [Sprint 3](Sprint-3) · semanas 7 y 8

@@ -45,7 +45,7 @@ Según el [Plan por sprint](Inception-Plan-por-sprint).
 
 | Semana | Fecha | Qué pasa | Captura del tablero |
 |:-:|---|---|---|
-| 3 | Dom. 25 oct., 11:59 p. m. | Envío del avance de la iteración | **[Por completar]** |
+| 3 | Dom. 25 oct., 11:59 p. m. | Envío del avance de la iteración | https://github.com/users/sdserranoa/projects/3/views/1?filterQuery=iteration%3A%22Iteration+1%22|
 | 4 | Dom. 1 nov., 11:59 p. m. | Entrega de la iteración terminada | **[Por completar]** |
 | — | Mié. 4 nov., 11:59 p. m. | Plazo para recibir la retroalimentación de la entrega | — |
 

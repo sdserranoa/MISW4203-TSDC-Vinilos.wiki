@@ -14,16 +14,17 @@
 
 ## Entregables
 
-| Entregable | Dónde está | Estado |
-|---|---|:-:|
-| APK listo para instalar | Release `sprint-1` en [Releases](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases) | Pendiente |
-| Código de la app con las historias del sprint | Rama `main` del [repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos) | En progreso |
-| README con instrucciones para resolver dependencias y hacer el *setup* | [README](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos#readme) | Pendiente |
-| Repositorio: README, tablero, labels y milestones, issues, wiki y GitFlow | [Repositorio](Inception-Repositorio) | Pendiente |
-| Diseño arquitectónico | Página `Sprint-1-Arquitectura` · *por crear* | Pendiente |
-| Estrategia de pruebas | Página `Sprint-1-Estrategia-de-pruebas` · *por crear* | Pendiente |
-| Artefactos de prueba (detalle abajo) | Página `Sprint-1-Artefactos-de-prueba` · *por crear* | Pendiente |
-| Retrospectiva | Página `Sprint-1-Retrospectiva` · *por crear* | Pendiente |
+| Entregable | Dónde está |
+|---|---|
+| APK listo para instalar | Release `sprint-1` en [Releases](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases) |
+| Código de la app con las historias del sprint | Rama `main` del [repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos) |
+| README con instrucciones para resolver dependencias y hacer el *setup* | [README](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos#readme) |
+| Repositorio: README, tablero, labels y milestones, issues, wiki y GitFlow | [Repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki) |
+| Planeación Sprint | [Planeación](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint1-Planeacion) |
+| Diseño arquitectónico | [Diseño arquitectónico](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Diseno-Arquitectonico-Sprint1) |
+| Estrategia de pruebas | [Estrategia de Pruebas](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Estrategia-Pruebas-Sprint1) |
+| Artefactos de prueba (detalle abajo) | Página `Sprint-1-Artefactos-de-prueba` · *por crear* |
+| Retrospectiva | Página `Sprint-1-Retrospectiva` · *por crear* |
 
 ### Artefactos de prueba de este sprint
 
@@ -39,31 +40,8 @@ Según el [Plan por sprint](Inception-Plan-por-sprint).
 
 | Historia | Puntos | Responsables | Estado |
 |---|:-:|---|:-:|
-| [HU01](Inception-Backlog-de-producto#hu01): Consultar catálogo de álbumes ([#1](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/1)) | 5 | David Silva y Oliver Rodriguez | En progreso |
-| [HU02](Inception-Backlog-de-producto#hu02): Consultar la información detallada de un álbum ([#13](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/13)) | 8 | Andrés Romero y Santiago Serrano | En progreso |
-
-### Avance de la semana 3
-
-Corte del domingo 25 de octubre de 2026.
-
-| Historia | Tarea | Issue | Estado |
-|---|---|:-:|:-:|
-| HU01 | Cargue de la lista total y paginación en la app. Integrada en `develop` con el [PR #102](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/102), que incluye pruebas del ViewModel, de la pantalla en Compose y del contrato JSON | [#10](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/10) | Terminada |
-| HU01 | Filtros por nombre y género | [#11](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/11) | Pendiente |
-| HU01 | Navegación al detalle del álbum | [#12](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/12) | Pendiente |
-| HU01 | Pruebas unitarias | [#62](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/62) | En progreso |
-| HU02 | Cargue de la información del álbum. Vista básica del detalle en la rama `feature/HU02-detalle-album` | [#22](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/22) | En progreso |
-| HU02 | Listas de canciones, intérpretes, comentarios y coleccionistas | [#23](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/23) – [#26](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/26) | Pendiente |
-| HU02 | Navegación desde el listado y pruebas unitarias | [#27](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/27), [#63](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/63) | Pendiente |
-| HU01 y HU02 | Pruebas E2E de la iteración | [#64](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/64) | Pendiente |
-
-## Seguimiento semanal
-
-| Semana | Fecha | Qué pasa | Captura del tablero |
-|:-:|---|---|---|
-| 3 | Dom. 25 oct., 11:59 p. m. | Envío del avance de la iteración | https://github.com/users/sdserranoa/projects/3/views/1?filterQuery=iteration%3A%22Iteration+1%22|
-| 4 | Dom. 1 nov., 11:59 p. m. | Entrega de la iteración terminada | **[Por completar]** |
-| — | Mié. 4 nov., 11:59 p. m. | Plazo para recibir la retroalimentación de la entrega | — |
+| [HU01](Inception-Backlog-de-producto#hu01): Consultar catálogo de álbumes ([#1](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/1)) | 5 | David Silva y Oliver Rodriguez | Done |
+| [HU02](Inception-Backlog-de-producto#hu02): Consultar la información detallada de un álbum ([#13](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/13)) | 8 | Andrés Romero y Santiago Serrano | Done |
 
 ## Reuniones
 

@@ -10,7 +10,7 @@ Planeación de la primera iteración de desarrollo: qué historias de usuario se
 # Subtareas:
 
 | HU | Subtarea | Responsable | Issue |
-|---|---|---|---|---|
+|---|---|---|---|
 | HU01 | Cargue de la lista total | Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/10) |
 | HU01 | Implantación de Filtros | David Silva | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/11) |
 | HU01 | Redirección a detalle | David Silva | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/12) |

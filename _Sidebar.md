@@ -27,9 +27,9 @@
 - [Sprint 1](Sprint-1) · semanas 3 y 4
   - [Acta semana 3](Sprint-1-Acta-semana-3)
   - [Acta semana 4](Sprint-1-Acta-semana-4)
-  - [Diseño Arquitectónico](Diseno-Arquitectonico)
-  - [Estrategia de Pruebas](Estrategia-Pruebas)
+  - [Diseño Arquitectónico Sprint1](Diseno-Arquitectonico-Sprint1)
+  - [Estrategia de Pruebas Sprint1](Estrategia-Pruebas-Sprint1)
   - [Planeación sprint 1](Sprint1-Planeacion)
-  - [Release y APK](Sprint1-Planeacion)
+  - [Release y APK Sprint1](Release-Sprint1)
 - [Sprint 2](Sprint-2) · semanas 5 y 6
 - [Sprint 3](Sprint-3) · semanas 7 y 8

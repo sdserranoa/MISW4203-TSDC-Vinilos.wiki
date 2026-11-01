@@ -1,25 +1,42 @@
-Planeación de la primera iteración de desarrollo: qué historias de usuario se implementan y cómo se reparten las tareas entre los integrantes.
+# Diseño arquitectónico de la solución - Sprint 1
 
-## Sprint 1
+## Resumen
+Aplicación Android nativa (Kotlin + Jetpack Compose) que consume la API REST del
+catálogo musical BackVynils. La app permite:
 
-| Historia | PHU | Estimación (h) | Responsable | Issue |
-|---|---|---|---|---|
-| HU01 | 5 | 5 | David Silva y Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/1) |
-| HU02 | 8 | 6 | Andrés Romero y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/13) |
+1. **HU01 – Catálogo de álbumes**: listar álbumes obtenidos de `GET /albums`
+   (respuesta sin paginación en el backend; la paginación se hace en el cliente con
+   `PAGE_SIZE = 10`).
+2. **HU02 – Detalle de álbum**: consultar un álbum por `GET /albums/{id}` y
+   presentar pistas, intérpretes y comentarios/reseñas con sus pestañas.
 
-# Subtareas:
+La arquitectura sigue el patrón **MVVM** (Model-View-ViewModel) con capa
+**Repository** y **Service Adapter** (Retrofit + OkHttp) sobre el modelo de red.
 
-| HU | Subtarea | Responsable | Issue |
-|---|---|---|---|
-| HU01 | Cargue de la lista total | Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/10) |
-| HU01 | Implantación de Filtros | David Silva | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/11) |
-| HU01 | Redirección a detalle | David Silva | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/12) |
-| HU01 | Creación de pruebas unitarias | Oliver Rodriguez y David Silva | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/62) |
-| HU02 | Cargue de la información | Andrés Romero | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/22) |
-| HU02 | Cargue de lista de canciones | Andrés Romero y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/23) |
-| HU02 | Cargue de lista de intérpretes | Andrés Romero y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/24) |
-| HU02 | Cargue de lista de comentarios | Andrés Romero y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/25) |
-| HU02 | Cargue de lista de coleccionistas | Andrés Romero y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/26) |
-| HU02 | Redirección a detalle | Andrés Romero | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/27) |
-| HU02 | Creación de pruebas unitarias | Andrés Romero y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/63) |
-| HU01, HU02 | Creación de pruebas E2E | Todos los integrantes | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/64) |
+## Diagramas
+
+### Diagrama de Componentes
+<img width="2070" height="632" alt="Sprint1Componentes" src="https://github.com/user-attachments/assets/d2264640-4298-44c9-be2c-6158890fc0b4" />
+
+### Diagrama Entidad Relacion
+<img width="712" height="356" alt="Sprint1EntidadRelacion" src="https://github.com/user-attachments/assets/c8e44234-42f7-4f9e-8384-c3e2d069cd76" />
+
+### Diagrama de Clases
+<img width="1092" height="766" alt="Sprint1Clases" src="https://github.com/user-attachments/assets/ffb4752c-dbf0-469f-849e-4017ef8829c1" />
+
+### Diagrama de Paquetes
+<img width="982" height="612" alt="Sprint1Paquetes" src="https://github.com/user-attachments/assets/dc577035-0379-48c0-bf35-34b7ba89a027" />
+
+### Diagrama de Secuencia HU01
+<img width="1256" height="527" alt="Sprint1SecuenciaHU1" src="https://github.com/user-attachments/assets/724d9579-e1ed-488c-bb6d-aad55eac9970" />
+
+### Diagrama de Secuencia HU02
+<img width="1133" height="485" alt="Sprint1SecuenciaHU2" src="https://github.com/user-attachments/assets/437f07a0-4e94-4a4c-a0b7-e324c876b4d5" />
+
+## Patrones de diseño implementados
+
+- **MVVM**: `UI ← StateFlow ← ViewModel ← Repository ← Service Adapter`.
+- **Repository**: única fuente de datos para la capa de presentación
+  (`AlbumRepository`).
+- **Service Adapter**: abstracción de red (`VinilosApiService` sobre Retrofit/OkHttp).
+- **Factory**: `AlbumListViewModel.Factory` / `AlbumDetailViewModel.Factory`.

@@ -69,7 +69,7 @@ Las ejecuciones de E2E automatizadas incluyen la prueba de ejemplo de la plantil
 
 ## 4. Cobertura de código
 
-Medida con el JaCoCo integrado en AGP sobre las pruebas en JVM. La configuración está en la rama `feature/cobertura-pruebas`.
+Medida con el JaCoCo integrado en AGP sobre las pruebas en JVM. La configuración se integró en `develop` con el PR [#107](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/107).
 
 | Métrica | Cubierto | Total | % |
 |---|:-:|:-:|:-:|
@@ -100,7 +100,7 @@ Supera la meta de OBJ-01 (≥ 60 %). Por paquete: `data/repository` 100 %, `ui/c
 | Corrección | Se agregaron al `OkHttpClient` de `VinilosApi` (que también usa Coil) las raíces ISRG Root X1, ISRG Root X2 y GTS Root R4 con `HandshakeCertificates` de OkHttp (`okhttp-tls`), además de las del sistema. En Android 6.0 no aplica `network_security_config`, que existe desde Android 7.0. |
 | Evidencia | [Sesión E2E manual › D-01](Sprint-1-Sesion-E2E-manual#evidencia-del-defecto-d-01) |
 | Issue | [#108](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/108) |
-| Estado | **Corregido** en el PR [#109](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/109) (pendiente de integrar a `develop`). Verificado en Android 6.0: las imágenes cargan y las E2E pasan 4/4; sin regresión en el Samsung S24 FE. |
+| Estado | **Corregido y cerrado.** La corrección se integró en `develop` con el PR [#109](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/109) y el issue #108 se cerró el 1 de noviembre de 2026. Verificado en Android 6.0: las imágenes cargan y las E2E pasan 4/4; sin regresión en el Samsung S24 FE. |
 
 Las pruebas E2E automatizadas no detectaron D-01 porque usan datos falsos sin URLs de imágenes reales. La corrección agrega la prueba `TrustedRootCertificatesTest`, que verifica las huellas oficiales de las raíces y que el cliente HTTP conserve las autoridades del sistema.
 

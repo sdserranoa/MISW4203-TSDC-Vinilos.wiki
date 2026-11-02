@@ -29,6 +29,8 @@
   - [Acta semana 4](Sprint-1-Acta-semana-4)
   - [Diseño Arquitectónico Sprint1](Diseno-Arquitectonico-Sprint1)
   - [Estrategia de Pruebas Sprint1](Estrategia-Pruebas-Sprint1)
+  - [Artefactos de prueba](Sprint-1-Artefactos-de-prueba)
+  - [Sesión E2E manual](Sprint-1-Sesion-E2E-manual)
   - [Planeación sprint 1](Sprint1-Planeacion)
   - [Release y APK Sprint1](Release-Sprint1)
 - [Sprint 2](Sprint-2) · semanas 5 y 6

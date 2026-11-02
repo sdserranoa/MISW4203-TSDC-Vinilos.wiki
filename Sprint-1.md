@@ -23,16 +23,16 @@
 | Planeación Sprint | [Planeación](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint1-Planeacion) |
 | Diseño arquitectónico | [Diseño arquitectónico](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Diseno-Arquitectonico-Sprint1) |
 | Estrategia de pruebas | [Estrategia de Pruebas](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Estrategia-Pruebas-Sprint1) |
-| Artefactos de prueba (detalle abajo) | Página `Sprint-1-Artefactos-de-prueba` · *por crear* |
+| Artefactos de prueba (detalle abajo) | [Artefactos de prueba](Sprint-1-Artefactos-de-prueba) · [Sesión E2E manual](Sprint-1-Sesion-E2E-manual) |
 | Retrospectiva | Página `Sprint-1-Retrospectiva` · *por crear* |
 
 ### Artefactos de prueba de este sprint
 
 | Artefacto | Contenido |
 |---|---|
-| Inventario de pruebas | Tabla con los casos de prueba de cada historia de usuario |
-| Scripts / casos de prueba en Espresso | Código en el repositorio (`app/src/androidTest`), enlazado desde la página de artefactos |
-| Reportes de defectos | Issues de los defectos encontrados, enlazadas desde la página de artefactos |
+| Inventario de pruebas | [Inventario](Sprint-1-Artefactos-de-prueba#1-inventario-de-pruebas-automatizadas): 56 casos automatizados y 14 escenarios E2E manuales |
+| Scripts / casos de prueba en Espresso | [`app/src/androidTest`](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/tree/develop/app/src/androidTest/java/com/example/misw4203_tsdc_vinilos): E2E con Jetpack Compose UI Test sobre Espresso |
+| Reportes de defectos | [Reporte de defectos](Sprint-1-Artefactos-de-prueba#5-reporte-de-defectos): D-01 y observaciones de UX |
 
 ## Historias de usuario del sprint
 

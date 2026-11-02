@@ -38,7 +38,7 @@ Se mantienen los compromisos de la semana 3.
 
 | Compromiso | Responsable | Fecha límite |
 |---|---|---|
-| Teminar las subtareas de HU02: Consultar la información detallada de un álbum. | Andrés Romero | Cierre del Sprint 1 · domingo 1 de noviembre |
+| Teminar las subtareas de HU02: Consultar la información detallada de un álbum. | Andrés Romero y Santiago Serrano | Cierre del Sprint 1 · domingo 1 de noviembre |
 | Terminar las subtareas de HU01: Cargue de la lista total y paginación en front end mostrando cada album. | David Silva | Cierre del Sprint 1 · domingo 1 de noviembre |
 | Definir y realizar la estrategia de pruebas con Jetpack Compose. | Oliver Rodriguez y Santiago Serrano | Cierre del Sprint 1 · domingo 1 de noviembre |
 | Revisar los entregables del sprint 1. | Todos los integrantes | Cierre del Sprint 1 · domingo 1 de noviembre |

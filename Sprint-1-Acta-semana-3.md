@@ -64,4 +64,4 @@
 
 | Anterior | Volver a | Siguiente |
 |:---|:---:|---:|
-| [Sprint 1](Sprint-1) | [Sprint 1](Sprint-1) | Acta semana 4 · *por crear* |
+| [Sprint 1](Sprint-1) | [Sprint 1](Sprint-1) | [Acta semana 4](Sprint-1-Acta-semana-4) |

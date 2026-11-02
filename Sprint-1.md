@@ -48,7 +48,7 @@ Según el [Plan por sprint](Inception-Plan-por-sprint).
 | Semana | Acta | Evidencia |
 |:-:|---|:-:|
 | 3 | [Acta semana 3](Sprint-1-Acta-semana-3) · lunes 19 de octubre | Sí |
-| 4 | `Sprint-1-Acta-semana-4` · *por crear* | Pendiente |
+| 4 | [Acta semana 4](Sprint-1-Acta-semana-4) · lunes 26 de octubre | Sí |
 
 ## Comentarios Uniandes
 

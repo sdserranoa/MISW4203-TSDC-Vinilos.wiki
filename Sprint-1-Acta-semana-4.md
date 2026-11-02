@@ -7,7 +7,7 @@
 | Dato | Valor |
 |---|---|
 | Fecha | Lunes 26 de octubre de 2026 |
-| Hora | 8:20 p. m. (GMT-5), hora registrada en la evidencia |
+| Hora | 8:00 p. m. – 9:30 p. m. (GMT-5) |
 | Medio | Google Meet |
 | Redacta | Oliver Rodriguez |
 

@@ -16,7 +16,7 @@
 
 | Entregable | Dónde está |
 |---|---|
-| APK listo para instalar | Release `sprint-1` en [Releases](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases) |
+| APK listo para instalar | [Release v2026.11.01](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases/tag/v2026.11.01) · [`vinilos-sprint1.apk`](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases/download/v2026.11.01/vinilos-sprint1.apk) · [Release y APK](Release-Sprint1) |
 | Código de la app con las historias del sprint | Rama `main` del [repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos) |
 | README con instrucciones para resolver dependencias y hacer el *setup* | [README](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos#readme) |
 | Repositorio: README, tablero, labels y milestones, issues, wiki y GitFlow | [Repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki) |

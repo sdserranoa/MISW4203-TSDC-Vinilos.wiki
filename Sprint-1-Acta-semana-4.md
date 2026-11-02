@@ -30,7 +30,7 @@
 - El equipo se reunió y revisó los avances del Sprint 1.
 - David presentó en pantalla la lectura *Primera versión de "Vinilos"*. Los criterios de evaluación son los que se presentaron en las indicaciones de la semana 3: prácticas ágiles, documentación, diseño y construcción, y calidad.
 - Entre los criterios de prácticas ágiles está la evidencia de la reunión de equipo de las semanas 3 y 4 (4 puntos). En documentación, la wiki debe incluir el diseño arquitectónico (2 puntos) y la estrategia de pruebas (3 puntos).
-- Los compromisos del [Acta semana 3](Sprint-1-Acta-semana-3) se mantienen igual.
+- A continuación se detallan los compromisos en seguimiento de la [Acta semana 3](Sprint-1-Acta-semana-3).
 
 ## Compromisos
 

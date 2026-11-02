@@ -19,6 +19,17 @@ Según el enunciado del curso, la iteración 1 se concentra en **pruebas E2E man
 
 Las pruebas de unidad e integración se mantienen como red de seguridad en CI.
 
+## Arquitectura bajo prueba
+
+La app sigue MVVM con Repository y Service Adapter; los diagramas de componentes, clases y paquetes están en [Diseño arquitectónico](Diseno-Arquitectonico-Sprint1). Cada nivel de prueba cubre una parte:
+
+| Nivel | Qué cubre |
+|---|---|
+| Unidad | ViewModels (`AlbumListViewModel`, `AlbumDetailViewModel`) |
+| Integración | Contrato JSON de la capa de red y flujos de navegación |
+| UI en JVM | Pantallas y componentes de Jetpack Compose |
+| E2E | Recorrido completo desde la UI hasta la capa de red, con un servicio falso inyectado en `VinilosApi` |
+
 ## Herramienta E2E: Jetpack Compose UI Test sobre Espresso
 
 Las pruebas E2E usan **Jetpack Compose UI Test** (`createAndroidComposeRule`), que se ejecuta con `AndroidJUnitRunner` y se sincroniza con la infraestructura de **Espresso** (`espresso-core 3.7.0`, incluida en el proyecto).

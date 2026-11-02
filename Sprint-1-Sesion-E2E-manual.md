@@ -78,6 +78,14 @@ En Android 6.0 no cargan las carátulas de *Poeta del pueblo* y *A Night at the 
 |:-:|:-:|:-:|
 | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-1/entregables/sesion-e2e-manual/2026-11-01_a6-d01-navegador-wikimedia.jpg" width="180"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-1/entregables/sesion-e2e-manual/2026-11-01_a6-d01-navegador-shopify.jpg" width="180"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-1/entregables/sesion-e2e-manual/2026-11-01_a6-d01-navegador-pinimg-control.jpg" width="180"> |
 
+### Después de la corrección (PR [#109](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/109))
+
+Con las raíces agregadas, en el mismo emulador con Android 6.0 cargan todas las carátulas y la fotografía de Rubén Blades.
+
+| Catálogo | Catálogo (continuación) | Intérpretes |
+|:-:|:-:|:-:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-1/entregables/sesion-e2e-manual/2026-11-01_a6-d01-corregido-catalogo.jpg" width="180"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-1/entregables/sesion-e2e-manual/2026-11-01_a6-d01-corregido-catalogo-2.jpg" width="180"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-1/entregables/sesion-e2e-manual/2026-11-01_a6-d01-corregido-interpretes.jpg" width="180"> |
+
 ---
 
 | Anterior | Volver a | Siguiente |

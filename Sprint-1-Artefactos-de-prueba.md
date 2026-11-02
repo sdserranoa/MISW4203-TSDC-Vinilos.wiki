@@ -97,11 +97,12 @@ Supera la meta de OBJ-01 (≥ 60 %). Por paquete: `data/repository` 100 %, `ui/c
 | Esperado | Se ven las carátulas de los 4 álbumes y la fotografía de Rubén Blades. |
 | Obtenido | Las carátulas de *Poeta del pueblo* (`cdn.shopify.com`) y *A Night at the Opera* (`upload.wikimedia.org`) y la foto de Rubén Blades (`upload.wikimedia.org`) aparecen como marcador gris o iniciales. |
 | Causa | Esos servidores usan certificados de autoridades raíz recientes (Let's Encrypt ISRG Root X1/X2 y Google Trust Services) que Android 6.0 no incluye. Al abrir las mismas URLs en el navegador del emulador aparece una advertencia de certificado. Las imágenes de `i.pinimg.com` y `www.udiscovermusic.com` (DigiCert) sí cargan. |
-| Corrección propuesta | Agregar al `OkHttpClient` de `VinilosApi` (que también usa Coil) las autoridades raíz faltantes con `HandshakeCertificates` de OkHttp (`okhttp-tls`), además de las del sistema. En Android 6.0 no aplica `network_security_config`, que existe desde Android 7.0. |
+| Corrección | Se agregaron al `OkHttpClient` de `VinilosApi` (que también usa Coil) las raíces ISRG Root X1, ISRG Root X2 y GTS Root R4 con `HandshakeCertificates` de OkHttp (`okhttp-tls`), además de las del sistema. En Android 6.0 no aplica `network_security_config`, que existe desde Android 7.0. |
 | Evidencia | [Sesión E2E manual › D-01](Sprint-1-Sesion-E2E-manual#evidencia-del-defecto-d-01) |
-| Issue | *Por registrar* (etiqueta `bug`) |
+| Issue | [#108](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/108) |
+| Estado | **Corregido** en el PR [#109](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/109) (pendiente de integrar a `develop`). Verificado en Android 6.0: las imágenes cargan y las E2E pasan 4/4; sin regresión en el Samsung S24 FE. |
 
-Las pruebas E2E automatizadas no detectaron D-01 porque usan datos falsos sin URLs de imágenes reales; se agregará un caso con carátulas de los dominios afectados.
+Las pruebas E2E automatizadas no detectaron D-01 porque usan datos falsos sin URLs de imágenes reales. La corrección agrega la prueba `TrustedRootCertificatesTest`, que verifica las huellas oficiales de las raíces y que el cliente HTTP conserve las autoridades del sistema.
 
 ### Observaciones de UX (severidad Baja, propuestas de mejora)
 

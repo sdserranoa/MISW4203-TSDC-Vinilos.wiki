@@ -34,4 +34,10 @@ Poner una meta más temprana para finaliazar el desarrollo, hacer merges de las 
 
 <img width="1258" height="787" alt="EstrellaMarIteracion1" src="https://github.com/user-attachments/assets/218551a2-361c-4744-ae60-f8252fc72357" />
 
+## Burdown Chart sprint 1
+
+<img width="831" height="619" alt="BC Sprint 1" src="https://github.com/user-attachments/assets/fd7c5efa-c79b-4950-ba11-ef2a185b3adb" />
+
+Se evidencia que la velocidad del equipo fue ligeramente mayor a la planeada. Para la primera semana de la iteración, se tenía desarrollado un PHU más de lo planeado. Esto se debe a que el equipo aprovechó el tiempo anterior a la iteración 1 para instalar AndroidStudio y familiarizarse con los conceptos de desarrollo de apps en ese IDE. Debido a esto, se considera que para el sprint 2 se puede avanzar con una velocidad significativamente mayor a la del sprint 1, por lo que se planeará de manera que muchas más tareas se realizen en esta segunda iteración.
+
 ---

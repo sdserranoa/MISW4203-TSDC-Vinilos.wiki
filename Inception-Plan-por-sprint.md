@@ -6,11 +6,18 @@ Planeación de las tres iteraciones de desarrollo: qué historias de usuario se 
 
 ## Resumen
 
+Planeación inicial:
+
 | Sprint | Fechas | Milestone | Historias de usuario | Puntos |
 |---|---|---|---|---|
 | Sprint 1 | 19 oct. – 1 nov. 2026 | [Milestone 1](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/1) | HU01 y HU02 | 13 |
 | Sprint 2 | 2 – 15 nov. 2026 | [Milestone 2](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/2) | HU03, HU04 y HU08 | 16 |
 | Sprint 3 | 16 – 29 nov. 2026 | [Milestone 3](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/3) | HU05, HU06 y HU07 | 18 |
+
+Planeación actualizada tras sprint 1:
+
+| Sprint 1 | 19 oct. – 1 nov. 2026 | [Milestone 1](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/1) | HU01 y HU02 | 13 |
+| Sprint 2 | 2 – 15 nov. 2026 | [Milestone 2](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/milestone/2) | HU03, HU04, HU05, HU06, HU07 y HU08 | 34 |
 
 ## Sprint 1
 

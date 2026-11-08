@@ -23,17 +23,14 @@ Planeación de las tres iteraciones de desarrollo: qué historias de usuario se 
 
 | Historia | PHU | Estimación (h) | Responsable | Issue |
 |---|---|---|---|---|
-| HU03 | 5 | 6 | David Silva y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/14) |
-| HU04 | 8 | 8 | Andrés Romero y Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/15) |
-| HU08 | 3 | 3 | Andrés Romero y Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/17) |
+| HU03 | 5 | 6 | David Silva | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/14) |
+| HU04 | 8 | 8 | Andrés Romero | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/15) |
+| HU05 | 5 | 5 | Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/20) |
+| HU06 | 5 | 4.5 | Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/21) |
+| HU07 | 8 | 8 | Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/16) |
+| HU08 | 3 | 3 | David Silva | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/17) |
 
 ## Sprint 3
-
-| Historia | PHU | Estimación (h) | Responsable | Issue |
-|---|---|---|---|---|
-| HU05 | 5 | 5 | David Silva y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/20) |
-| HU06 | 5 | 4.5 | Andrés Romero y Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/21) |
-| HU07 | 8 | 8 | David Silva y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/16) |
 
 ---
 

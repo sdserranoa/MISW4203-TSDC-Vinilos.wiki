@@ -33,6 +33,7 @@
   - [Sesión E2E manual](Sprint-1-Sesion-E2E-manual)
   - [Planeación sprint 1](Sprint1-Planeacion)
   - [Release y APK Sprint1](Release-Sprint1)
+  - [Retrospectiva](Sprint1-Retrospectiva)
 - [Sprint 2](Sprint-2) · semanas 5 y 6
   - [Acta semana 5](Sprint-1-Acta-semana-5)
   - [Acta semana 6](Sprint-1-Acta-semana-6)

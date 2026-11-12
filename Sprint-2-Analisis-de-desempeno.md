@@ -13,6 +13,46 @@ El tema de la iteración 2 es el **desempeño**: buenas prácticas de manejo de 
 
 ---
 
+## Método de medición
+
+Todas las historias se miden igual para que los resultados se puedan comparar.
+
+**1. Compilación.** Se mide la compilación **release**, con R8 activo (`optimization { enable = true }` en `app/build.gradle.kts`), firmada con la llave de depuración del equipo solo para poder instalarla. Para comparar, se mide también la compilación debug.
+
+```bash
+# Backend: BackVynils en Docker; el teléfono lo alcanza por USB
+adb reverse tcp:3000 tcp:3000
+
+# Release con R8, firmada con la llave de depuración
+./gradlew assembleRelease -Pvinilos.apiBaseUrl=http://localhost:3000/ \
+  -Pandroid.injected.signing.store.file=$HOME/.android/debug.keystore \
+  -Pandroid.injected.signing.store.password=android \
+  -Pandroid.injected.signing.key.alias=androiddebugkey \
+  -Pandroid.injected.signing.key.password=android
+adb install -r app/build/outputs/apk/release/app-release.apk
+
+# Debug, para la comparación
+./gradlew assembleDebug -Pvinilos.apiBaseUrl=http://localhost:3000/
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+**2. Medición.** El script [`perfilar.sh`](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/perfilar.sh) (Git Bash en Windows) toma las métricas con `adb` y guarda la salida completa como evidencia:
+
+```bash
+./perfilar.sh inicio hu05   # datos del dispositivo, 3 arranques en frío, reinicia los contadores de cuadros
+# ... recorrer la app ...
+./perfilar.sh fin hu05      # fluidez, memoria y captura; imprime el resumen y la fila para la tabla
+```
+
+| Métrica | Fuente | Qué indica |
+|---|---|---|
+| Arranque en frío | `am start -W` (`TotalTime`), mediana de 3 arranques con la app detenida | Tiempo hasta el primer cuadro de la app |
+| Cuadros con *jank* y percentiles p50 / p90 / p99 | `dumpsys gfxinfo`, contadores reiniciados antes del recorrido | Fluidez: cuadros que no alcanzaron a dibujarse a tiempo |
+| Hilo de UI lento | `dumpsys gfxinfo` | Cuadros retrasados por trabajo en el hilo principal |
+| Memoria total (PSS), *Java heap*, *native heap*, gráficos | `dumpsys meminfo` al terminar el recorrido | Consumo de memoria de la app |
+
+---
+
 ## HU05 y HU06 · Coleccionistas
 
 Las dos historias forman el módulo de coleccionistas: el listado con búsqueda y paginación (HU05) y el detalle con perfil, álbumes, artistas favoritos y comentarios (HU06). Comparten el Service Adapter, el repositorio y el modelo, así que se analizan juntas.
@@ -98,55 +138,67 @@ Comando: `./gradlew lintDebug` sobre `develop` después de integrar HU05 y HU06.
 
 ### 4. Análisis dinámico
 
-#### Dispositivos y entorno
+Medido con el [método común](#método-de-medición) el 11 de noviembre de 2026 sobre `develop` con HU05 y HU06 integradas (commit `a471cd0`), con la API real.
+
+#### Dispositivos
 
 | Dispositivo | Tipo | Android | Memoria | Uso |
 |---|---|---|---|---|
-| Samsung Galaxy S24 FE (SM-S721B) | Físico | 16 (API 36) | 8 GB | Mediciones de arranque, memoria y fluidez; recorridos con la API real |
+| Samsung Galaxy S24 FE (SM-S721B) | Físico | 16 (API 36) | 8 GB | Arranque, memoria y fluidez; recorridos con la API real |
 | Nexus 6P | Emulador | 6.0 (API 23, versión mínima de la app) | 2 GB | Compatibilidad con la versión mínima y pruebas E2E |
 
-Backend: BackVynils en Docker; el teléfono accede por `adb reverse tcp:3000 tcp:3000`.
+#### Recorridos
 
-#### Método
-
-Para cada historia se midieron dos compilaciones del mismo código: **debug** (la que usa el equipo al desarrollar) y **release** con R8 activo (`optimization { enable = true }` en `app/build.gradle.kts`), firmada con la llave de depuración solo para poder instalarla en la medición.
-
-| Métrica | Comando | Escenario |
-|---|---|---|
-| Arranque en frío | `adb shell am start -W -n com.example.misw4203_tsdc_vinilos/.MainActivity` (valor `TotalTime`) | App detenida con `am force-stop` antes de cada arranque |
-| Fluidez (*jank* y percentiles de tiempo por cuadro) | `adb shell dumpsys gfxinfo <paquete> reset`, recorrido, luego `dumpsys gfxinfo <paquete>` | **HU05:** abrir Coleccionistas, desplazarse, buscar por nombre y cambiar de página. **HU06:** abrir el detalle, recorrer las pestañas Álbumes, Artistas y Comentarios, y desplazarse |
-| Memoria | `adb shell dumpsys meminfo <paquete>` al terminar el recorrido | Mismo recorrido |
+| Recorrido | Pasos (se repiten 3 veces) |
+|---|---|
+| HU05 | Abrir Coleccionistas, buscar «Manolo», limpiar la búsqueda, desplazarse, cambiar a la pestaña Álbumes y volver a Coleccionistas (la pantalla se restaura sin consultar de nuevo la API) |
+| HU06 | Abrir el detalle de cada coleccionista, recorrer las pestañas Álbumes, Artistas y Comentarios desplazándose en cada una, y volver al listado |
 
 #### Resultados · HU05 (listado de coleccionistas)
 
 | Métrica | Debug | Release | Cambio |
 |---|:-:|:-:|:-:|
-| Arranque en frío | 608 ms | **169 ms** | −72 % |
-| Memoria total (PSS) | 150,4 MB | **97,6 MB** | −35 % |
-| *Java heap* | 24,4 MB | **15,7 MB** | −36 % |
-| Cuadros con *jank* | 4,32 % (84 de 1.944) | **3,08 %** (60 de 1.950) | −1,2 pp |
-| Tiempo por cuadro p50 / p90 | 5 ms / 7 ms | **5 ms / 6 ms** | |
-| Tiempo por cuadro p99 | 38 ms | **19 ms** | −50 % |
-| Tamaño del APK | 14,1 MB | **2,6 MB** | −82 % |
+| Arranque en frío (mediana de 3) | 628 ms | **158 ms** | −75 % |
+| Memoria total (PSS) | 158,2 MB | **98,2 MB** | −38 % |
+| *Java heap* | 19,5 MB | **9,8 MB** | −50 % |
+| Cuadros con *jank* | 4,16 % (97 de 2.329) | **3,03 %** (71 de 2.345) | −1,1 pp |
+| Tiempo por cuadro p50 / p90 | 6 ms / 10 ms | **6 ms / 10 ms** | = |
+| Tiempo por cuadro p99 | 36 ms | **19 ms** | −47 % |
+| Cuadros con el hilo de UI lento | 85 | **41** | −52 % |
+| Tamaño del APK | 14,1 MB | **2,8 MB** | −80 % |
 
 #### Resultados · HU06 (detalle de coleccionista)
 
 | Métrica | Debug | Release | Cambio |
 |---|:-:|:-:|:-:|
-| Arranque en frío | 695 ms | **169 ms** | −76 % |
-| Memoria total (PSS) | 178,4 MB | **102,9 MB** | −42 % |
-| *Java heap* | 33,5 MB | **19,4 MB** | −42 % |
-| Cuadros con *jank* | 3,31 % (79 de 2.389) | **2,77 %** (67 de 2.419) | −0,5 pp |
-| Tiempo por cuadro p50 / p90 | 5 ms / 8 ms | **5 ms / 6 ms** | |
-| Tiempo por cuadro p99 | 46 ms | **19 ms** | −59 % |
+| Arranque en frío (mediana de 3) | 628 ms | **150 ms** | −76 % |
+| Memoria total (PSS) | 169,7 MB | **111,9 MB** | −34 % |
+| *Java heap* | 33,8 MB | **22,6 MB** | −33 % |
+| Cuadros con *jank* | 2,18 % (81 de 3.717) | **2,39 %** (90 de 3.769) | ≈ |
+| Tiempo por cuadro p50 / p90 | 5 ms / 9 ms | **5 ms / 7 ms** | |
+| Tiempo por cuadro p99 | 30 ms | **17 ms** | −43 % |
+| Cuadros con el hilo de UI lento | 74 | **58** | −22 % |
 | Cargas lentas de imágenes (*slow bitmap uploads*) | 0 | **0** | |
+
+#### Evidencia
+
+Salida completa de cada medición (datos del dispositivo, arranques, `gfxinfo`, `meminfo` y captura al final del recorrido):
+
+| Recorrido | Release | Debug |
+|---|---|---|
+| HU05 | [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu05-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu05-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu05-release/meminfo.txt) · [arranques](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu05-release/arranque.txt) | [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu05-debug/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu05-debug/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu05-debug/meminfo.txt) · [arranques](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu05-debug/arranque.txt) |
+| HU06 | [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu06-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu06-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu06-release/meminfo.txt) · [arranques](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu06-release/arranque.txt) | [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu06-debug/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu06-debug/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu06-debug/meminfo.txt) · [arranques](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu06-debug/arranque.txt) |
+
+| HU05 · release, al final del recorrido | HU06 · release, al final del recorrido |
+|:-:|:-:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu05-release/captura.png" width="220" alt="Listado de coleccionistas al final del recorrido de HU05"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/samsung-sm-s721b/hu06-release/captura.png" width="220" alt="Detalle de coleccionista al final del recorrido de HU06"> |
 
 #### Interpretación
 
-- **Fluidez.** El 90 % de los cuadros se dibuja en 6 ms o menos en release, muy por debajo de los 16,7 ms que permite una pantalla de 60 Hz. Menos del 3,1 % de los cuadros tiene *jank* en las dos historias, y no hay cargas lentas de imágenes, lo que confirma que las fotografías se decodifican al tamaño que se dibujan (M4).
-- **Hilo principal.** Ningún recorrido produjo bloqueos ni ANR: la red, el mapeo, el filtro y la paginación corren fuera del hilo principal (C1 a C4).
-- **Memoria.** El detalle (HU06) usa unos 5 MB más que el listado porque mantiene álbumes, artistas y comentarios, y sus imágenes. En release ninguna de las dos pantallas supera los 20 MB de *Java heap*.
-- **Debug frente a release.** La compilación debug es depurable (el código no se optimiza igual en tiempo de ejecución) y no aplica R8; por eso arranca unas cuatro veces más lento y usa entre 35 % y 42 % más memoria. Por eso el APK de la entrega del Sprint 2 debe generarse en **release**.
+- **Fluidez.** En release el 90 % de los cuadros se dibuja en 10 ms o menos, por debajo de los 16,7 ms de una pantalla de 60 Hz, y solo entre el 2,4 % y el 3,0 % de los cuadros tiene *jank*, una proporción que Android calcula contra la frecuencia real de la pantalla (hasta 120 Hz en este equipo). No hay cargas lentas de imágenes, lo que confirma que las fotografías se decodifican al tamaño en que se dibujan (M4).
+- **Hilo principal.** Ningún recorrido produjo bloqueos ni ANR: la red, el mapeo, el filtro y la paginación corren fuera del hilo principal (C1 a C4). En release los cuadros con el hilo de UI lento bajan a la mitad en HU05.
+- **Memoria.** El detalle (HU06) usa unos 14 MB más que el listado porque mantiene álbumes, artistas, comentarios y sus imágenes. En release el *Java heap* se queda por debajo de 23 MB en las dos pantallas, aun después de abrir seis veces el detalle.
+- **Debug frente a release.** La compilación debug es depurable (el código no se optimiza igual en tiempo de ejecución) y no aplica R8: arranca unas cuatro veces más lento, usa entre 34 % y 38 % más memoria y duplica el p99 del tiempo por cuadro. El *jank* de HU06 es prácticamente igual en las dos (2,2 % y 2,4 %), porque esa pantalla ya se dibuja dentro del presupuesto de cuadro. Por eso el APK de la entrega del Sprint 2 debe generarse en **release**.
 
 ### 5. Defecto encontrado durante el análisis
 

@@ -31,7 +31,7 @@
 | Inventario de pruebas | Tabla con los casos de prueba de cada historia de usuario |
 | Scripts / casos de prueba en Espresso | Código en el repositorio (`app/src/androidTest`), enlazado desde la página de artefactos |
 | Reportes de defectos | Issues de los defectos encontrados, enlazadas desde la página de artefactos |
-| Análisis de desempeño | Resultados del análisis estático y dinámico (memoria y CPU) con sus capturas |
+| [Análisis de desempeño](Sprint-2-Analisis-de-desempeno) | Resultados del análisis estático y dinámico (memoria y CPU) con sus capturas |
 
 ## Historias de usuario del sprint
 

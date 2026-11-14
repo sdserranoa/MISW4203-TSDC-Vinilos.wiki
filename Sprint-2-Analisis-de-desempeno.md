@@ -217,6 +217,273 @@ En el Nexus 6P (pantalla pequeña), la tarjeta del primer artista del detalle de
 | Recorrido manual con la API real | Listado → detalle → artista favorito → volver, sin errores |
 
 ---
+---
+layout: default
+title: "Informe Técnico de Micro-optimizaciones — HU04: Detalle de Artista"
+description: "Informe de ingeniería sobre las micro-optimizaciones, concurrencia de corrutinas, gestión de memoria, caché con Glide y pruebas E2E para la HU04, basado en el commit 0d60610."
+date: 2026-11-10
+author: "Andres Romero"
+commit: "0d60610b1fa102ebeb9ccc9fd5f611c3bab11638"
+branch: "feature/HU04-detalle-artista"
+tags:
+  - android
+  - jetpack-compose
+  - coroutines
+  - glide
+  - micro-optimizations
+  - performance
+---
+
+# Informe Técnico de Micro-optimizaciones — HU04: Detalle de Artista
+
+| dato | Detalle |
+| :--- | :--- |
+| **Historia de Usuario** | **HU04**: Detalle de Artista / Músico y Agrupación Musical |
+| **Rama Git** | `feature/HU04-detalle-artista` |
+| **Autor** | Andres Romero (`ae.romeror1@uniandes.edu.co`) |
+
+---
+
+## 1. Micro-optimizaciones
+
+### 1.1. Concurrencia de Corrutinas: Consultas Paralelas no Bloqueantes
+
+#### Diagnóstico
+Para armar la ficha consolidada de un artista (HU04), la aplicación requiere consultar cuatro endpoints independientes:
+1. El detalle del músico o banda (`/musicians/{id}` o `/bands/{id}`).
+2. La lista completa de bandas para identificar agrupaciones relacionadas (`/bands`).
+3. El catálogo general de galardones (`/prizes`).
+4. La lista de coleccionistas para identificar seguidores del artista (`/collectors`).
+
+La ejecución secuencial tradicional generaba una latencia agregada acumulativa:
+$$\text{Latencia Total} = T_{\text{artista}} + T_{\text{bandas}} + T_{\text{premios}} + T_{\text{coleccionistas}} = \sum_{i=1}^{4} T_i$$
+
+Se reestructuraron los métodos `fetchMusicianDetail` y `fetchBandDetail` en `ArtistRepository.kt` utilizando `coroutineScope` y llamadas concurrentes con `async`:
+
+```kotlin
+// [data/repository/ArtistRepository.kt]
+suspend fun getArtistDetail(id: Int, isBandHint: Boolean? = null): ArtistDetail = withContext(ioDispatcher) {
+    when (isBandHint) {
+        true -> fetchBandDetail(id)
+        false -> {
+            try { fetchMusicianDetail(id) } catch (_: Exception) { fetchBandDetail(id) }
+        }
+        null -> {
+            try { fetchMusicianDetail(id) } catch (_: Exception) { fetchBandDetail(id) }
+        }
+    }
+}
+
+private suspend fun fetchMusicianDetail(musicianId: Int): ArtistDetail = coroutineScope {
+    // Lanzamiento concurrente de las 4 peticiones a la API
+    val musicianDeferred = async { serviceAdapter.getMusician(musicianId) }
+    val allBandsDeferred = async {
+        try { serviceAdapter.getAllBands() } catch (_: Exception) { emptyList() }
+    }
+    val allPrizesDeferred = async {
+        try { serviceAdapter.getPrizes() } catch (_: Exception) { emptyList() }
+    }
+    val allCollectorsDeferred = async {
+        try { serviceAdapter.getCollectors() } catch (_: Exception) { emptyList() }
+    }
+
+    // Espera simultánea de resultados
+    val musician = musicianDeferred.await()
+    val allBands = allBandsDeferred.await()
+    val allPrizes = allPrizesDeferred.await()
+    val allCollectors = allCollectorsDeferred.await()
+    ...
+}
+```
+
+> [!NOTE]
+> **Beneficio:** La latencia percibida se reduce de la suma de tiempos a únicamente el tiempo de la petición más lenta:
+> $$\text{Latencia Optimizada} = \max(T_{\text{artista}}, T_{\text{bandas}}, T_{\text{premios}}, T_{\text{coleccionistas}})$$
+> Adicionalmente, `withContext(ioDispatcher)` garantiza que ninguna operación de red ni decodificación JSON ocurra en el hilo principal (*Main Thread*).
+
+---
+
+### 1.2. Complejidad Algorítmica $O(1)$ y Eliminación de Listas Intermedias
+
+#### Diagnóstico
+En la transformación de respuestas de red al modelo de dominio existían dos ineficiencias computacionales:
+1. **Búsqueda lineal anidada $O(M \times P)$:** Para resolver la información descriptiva de cada premio otorgado ($M$), se recorría la lista completa de premios ($P$) con `allPrizes.firstOrNull { it.id == pp.id }`.
+2. **Doble colección intermedia:** La búsqueda de bandas relacionadas encadenaba `.filter { ... }.map { ... }`, instanciando dos listas en memoria por cada consulta.
+
+```kotlin
+// [data/repository/ArtistRepository.kt]
+
+// 1. Indexación Hash O(1) de premios mediante associateBy
+val prizesById = if (allPrizes.isEmpty()) emptyMap() else allPrizes.associateBy { it.id }
+
+val prizes = musician.performerPrizes.map { pp ->
+    val prizeInfo = prizesById[pp.id] // Acceso O(1) en tabla Hash
+    ArtistPrizeItem(
+        id = pp.id,
+        name = prizeInfo?.name ?: "Reconocimiento Musical",
+        organization = prizeInfo?.organization ?: "",
+        premiationDate = pp.premiationDate,
+        description = prizeInfo?.description ?: "",
+    )
+}
+
+// 2. Proyección en un solo paso con mapNotNull (elimina asignaciones intermedias)
+val relatedBands = if (allBands.isEmpty()) {
+    emptyList()
+} else {
+    allBands.mapNotNull { band ->
+        if (band.musicians.any { it.id == musicianId }) {
+            Performer(
+                id = band.id,
+                name = band.name,
+                image = band.image,
+                description = band.description,
+                creationDate = band.creationDate,
+            )
+        } else null
+    }
+}
+```
+
+> [!IMPORTANT]
+> * **Complejidad de Premios:** Reducida de $O(M \times P)$ a $O(P + M)$.
+> * **Consumo de Heap:** Reducción del **50% en las asignaciones de colecciones** al proyectar agrupaciones relacionadas.
+
+---
+
+### 1.3. Estabilidad y Puntos de Salto en Compose (`@Immutable`)
+
+#### Diagnóstico
+El compilador de Jetpack Compose clasifica a cualquier clase de datos que contenga propiedades de tipo `List<T>` como **inestable** (*unstable*), debido a que en Kotlin la interfaz `List` puede respaldarse por una implementación mutable en tiempo de ejecución. 
+
+Como consecuencia, composables que recibían `ArtistDetail` o `ArtistDetailUiState` no eran omitibles (*non-skippable*): cada cambio local de estado (como alternar el botón de favoritos o desplegar la biografía) forzaba la recomposición total de la jerarquía de vistas.
+
+
+```kotlin
+// [model/ArtistDetail.kt] y [ui/screens/artistdetail/ArtistDetailUiState.kt]
+
+@Immutable
+data class ArtistDetail(
+    val id: Int,
+    val name: String,
+    val image: String = "",
+    val description: String = "",
+    val birthDate: String = "",
+    val creationDate: String = "",
+    val isBand: Boolean = creationDate.isNotBlank(),
+    val albums: List<Album> = emptyList(),
+    val relatedBands: List<Performer> = emptyList(),
+    val members: List<Performer> = emptyList(),
+    val prizes: List<ArtistPrizeItem> = emptyList(),
+    val collectors: List<Collector> = emptyList(),
+)
+
+@Immutable
+data class ArtistPrizeItem(...)
+
+@Immutable
+sealed interface ArtistDetailUiState {
+    @Immutable data object Loading : ArtistDetailUiState
+    @Immutable data object Error : ArtistDetailUiState
+    @Immutable data class Success(
+        val artist: ArtistDetail,
+        val isFavorite: Boolean = false,
+    ) : ArtistDetailUiState
+}
+```
+
+> [!TIP]
+> Al anotar contractualmente los modelos con `@Immutable`, el compilador de Compose genera código de omisión inteligente (*smart recomposition skips*): si las referencias de entrada no han cambiado, Compose reutiliza el resultado previo del slot table sin re-ejecutar el cuerpo del composable.
+
+---
+
+### 1.4. Precompilación de Expresiones Regulares y Valores Precalculados
+
+#### Diagnóstico
+La sanitización de URLs de miniaturas de Wikimedia Commons (`/thumb/`) se ejecutaba mediante una expresión regular declarada dentro de un getter dinámico:
+
+```kotlin
+// ANTES: Compilaba el autómata de la regex en CADA lectura del getter
+val normalizedImage: String
+    get() {
+        if (image.contains("upload.wikimedia.org") && image.contains("/thumb/")) {
+            return image.replace(Regex("/thumb/(.+)/[^/]+$"), "/$1")
+        }
+        return image
+    }
+```
+
+Cada lectura compilaba un nuevo `Pattern` de Java. Igualmente, `formattedDate` y `year` realizaban subcadenas (`take(10)` y `take(4)`) recurrentemente.
+
+
+```kotlin
+// [model/ArtistDetail.kt]
+
+// Expresión regular compilada una sola vez a nivel de archivo
+private val WIKIMEDIA_THUMB_REGEX = Regex("/thumb/(.+)/[^/]+$")
+
+@Immutable
+data class ArtistDetail(...) {
+    // Calculado una única vez durante la construcción del modelo
+    val normalizedImage: String = if (image.contains("upload.wikimedia.org") && image.contains("/thumb/")) {
+        image.replace(WIKIMEDIA_THUMB_REGEX, "/$1")
+    } else {
+        image
+    }
+
+    val dateLabel: String = if (isBand) "Creación" else "Nacimiento"
+    val formattedDate: String = (if (isBand) creationDate else birthDate).take(10)
+}
+
+@Immutable
+data class ArtistPrizeItem(...) {
+    val year: String = premiationDate.take(4).ifBlank { "" }
+}
+```
+
+---
+
+### 1.5. Caching y Remuestreo de Imágenes con Glide (`GlideImage`)
+
+#### Diagnóstico
+Las imágenes remotas de artistas y carátulas de discos suelen tener resoluciones nativas de $800 \times 800$ hasta $1600 \times 1200$ píxeles. Decodificar un bitmap ARGB_8888 de $800 \times 800$ píxeles en memoria consume:
+$$\text{RAM} = 800 \times 800 \times 4\text{ bytes} \approx 2.56\text{ MB por imagen}$$
+Mostrar varios avatares y carátulas simultáneamente podía elevar el consumo del Bitmap Heap por encima de los 30-50 MB en una sola pantalla.
+
+
+1. **Módulo de Caché en Disco y Memoria (`VinilosGlideModule.kt`)**:
+   * Asignación de un caché en disco dedicado de **100 MB** (`vinilos_glide_cache`) mediante `InternalCacheDiskCacheFactory`.
+   * Estrategia de caché completa `DiskCacheStrategy.ALL` (almacena tanto el archivo fuente descargado como la versión reescalada).
+   * Conexión con `VinilosApi.httpClient` para reutilizar la infraestructura TLS y conexiones OkHttp compartidas.
+2. **Componente Composable con Downsampling y Reciclaje (`GlideImage.kt`)**:
+   * Downsampling inteligente en decodificación: `DownsampleStrategy.CENTER_INSIDE`.
+   * Parámetros `override(overrideWidthPx, overrideHeightPx)`:
+     * **Hero Avatar:** $350 \times 350\text{ px}$ ($\approx 0.49\text{ MB}$, ahorro del $\approx 81\%$).
+     * **Integrantes de banda:** $180 \times 180\text{ px}$ ($\approx 0.13\text{ MB}$, ahorro del $\approx 95\%$).
+     * **Carátulas de vinilos asociados:** $350 \times 350\text{ px}$.
+   * **Liberación garantizada en Compose**: Se integró `DisposableEffect(model)` con llamada a `Glide.with(context).clear(target)` en `onDispose`, devolviendo la memoria del bitmap al `LruBitmapPool` inmediatamente cuando el composable se desvincula.
+
+---
+
+### 1.6. Eliminación Segura de Recursos Huérfanos (*Dead Resource Stripping*)
+
+#### Diagnóstico
+La auditoría de análisis estático (Android Lint) identificó recursos vectoriales XML y definiciones de colores heredadas de plantillas de Android Studio que no tenían ninguna referencia activa en el proyecto.
+
+#### Implementación
+* **Eliminación de Drawables Inutilizados:**
+  * `ic_bookmark_border.xml` (9 líneas eliminadas).
+  * `ic_clear.xml` (10 líneas eliminadas).
+  * `ic_launcher_background.xml` (170 líneas de vectores de fondo eliminadas).
+* **Purga de Colores Legados (`res/values/colors.xml`)**:
+  * Eliminación de `purple_200`, `purple_500`, `purple_700`, `teal_200`, `teal_700`, `black` y `white`, conservando exclusivamente la paleta oficial del proyecto (`vinilos_background` y tonos ámbar).
+
+> [!NOTE]
+> La remoción de recursos no referenciados reduce la tabla de símbolos generada en `R.java`, aligera el empaquetado del APK final y acelera los tiempos de compilación incremental.
+
+---
+
+
 
 | Anterior | Volver a | Siguiente |
 |:---|:---:|---:|

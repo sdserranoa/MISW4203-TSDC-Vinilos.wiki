@@ -6,26 +6,30 @@
 
 **Documento completo:** [PDF](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-1/entregables/2026-11-01_estrategia-pruebas-vinilos-v1.0.pdf) · [Word](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-1/entregables/2026-11-01_estrategia-pruebas-vinilos-v1.0.docx) · versión 2.0 · noviembre de 2026
 
-Esta página resume el documento. Los resultados, el inventario y los defectos están en [Artefactos de prueba](Sprint-1-Artefactos-de-prueba), y la evidencia de las pruebas manuales en [Sesión E2E manual](Sprint-1-Sesion-E2E-manual).
+Esta página resume el documento. Los resultados, el inventario y los defectos están en [Artefactos de prueba](Sprint-2-Artefactos-de-prueba), y la evidencia de las pruebas manuales en [Sesión E2E manual](Sprint-2-Sesion-E2E-manual).
 
-## Enfoque de la iteración 1
+## Enfoque de la iteración 2
 
-Según el enunciado del curso, la iteración 1 se concentra en **pruebas E2E manuales** y **pruebas E2E automatizadas con APIs de automatización de Android** para las historias seleccionadas:
+Según el enunciado del curso, la iteración 2 se concentra en **pruebas E2E automaticas** y **pruebas E2E automatizadas con APIs de automatización de Android** para las historias seleccionadas:
 
 | Historia | Funcionalidad |
 |---|---|
-| [HU01](Inception-Backlog-de-producto#hu01) | Consultar catálogo de álbumes (FC-01) |
-| [HU02](Inception-Backlog-de-producto#hu02) | Consultar la información detallada de un álbum (FC-02) |
+| [HU03](Inception-Backlog-de-producto#hu03) | Consultar el listado de artistas (FC-01) |
+| [HU04](Inception-Backlog-de-producto#hu04) | Consultar la información detallada de un artista (FC-02) |
+| [HU05](Inception-Backlog-de-producto#hu05) | Consultar listado de coleccionistas (FC-03) |
+| [HU06](Inception-Backlog-de-producto#hu06) | Consultar la información detallada de coleccionista (FC-04) |
+| [HU07](Inception-Backlog-de-producto#hu07) | Crear un álbum (FC-05) |
+| [HU08](Inception-Backlog-de-producto#hu08) | Asociar tracks con un álbum (FC-06) |
 
-Las pruebas de unidad e integración se mantienen como red de seguridad en CI.
+Las pruebas de unidad e integración se mantienen como red de seguridad en CI.*****
 
 ## Arquitectura bajo prueba
 
-La app sigue MVVM con Repository y Service Adapter; los diagramas de componentes, clases y paquetes están en [Diseño arquitectónico](Diseno-Arquitectonico-Sprint1). Cada nivel de prueba cubre una parte:
+La app sigue MVVM con Repository y Service Adapter; los diagramas de componentes, clases y paquetes están en [Diseño arquitectónico](Diseno-Arquitectonico-Sprint2). Cada nivel de prueba cubre una parte:
 
 | Nivel | Qué cubre |
 |---|---|
-| Unidad | ViewModels (`AlbumListViewModel`, `AlbumDetailViewModel`) |
+| Unidad | ViewModels (FC-01 - FC-06) |
 | Integración | Contrato JSON de la capa de red y flujos de navegación |
 | UI en JVM | Pantallas y componentes de Jetpack Compose |
 | E2E | Recorrido completo desde la UI hasta la capa de red, con un servicio falso inyectado en `VinilosApi` |

@@ -62,6 +62,92 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ## HU01 · AlbumList
 ## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU01: Consultar catálogo de álbumes
 
+
+## 1. Resumen
+
+La implementación actual de **AlbumList** aplica el patrón **MVVM + Repository + Service Adapter**, usa **corrutinas** para evitar bloqueos del hilo principal, optimiza el renderizado de listas en Compose y reutiliza la infraestructura de **caché de imágenes con Glide** ya presente en el proyecto. Los cambios documentados respecto a la versión anterior se orientan a reducir trabajo en UI, evitar procesamiento obsoleto y disminuir asignaciones/carga de memoria durante filtrado, paginación y scroll.
+
+---
+
+## 2. Corrutinas, dispatchers y prevención de ANR
+
+### 2.1. Separación de responsabilidades por dispatcher
+- **Service Adapter (`RetrofitAlbumServiceAdapter`)**: las operaciones de red se ejecutan en `ioDispatcher` (por defecto `Dispatchers.IO`) mediante `withContext`, evitando I/O en el hilo principal.
+  - `getAlbums()`, `getAlbum(id)`, `createAlbum(...)`, `postTrack(...)` delegan a `api` dentro de `withContext(ioDispatcher)`.
+- **ViewModel (`AlbumListViewModel`)**: el filtrado y el cálculo de la página se ejecutan en `defaultDispatcher` (inyectable, por defecto `Dispatchers.Default`) mediante `withContext(defaultDispatcher)`.
+- **UI**: la pantalla observa `StateFlow<AlbumListUiState>` con `collectAsStateWithLifecycle()` y solo renderiza estado, sin lógica de negocio ni trabajo CPU intensivo.
+
+### 2.2. Carga y recálculo cancelables
+- `loadAlbums()` y `showPage()` cancelan el trabajo previo con `pageJob?.cancel()` antes de lanzar una nueva corrutina en `viewModelScope`.
+- `onSearchQueryChange(...)` actualiza de inmediato la consulta visible en el estado actual y dispara un recálculo de página 1 en segundo plano, cancelando cálculos anteriores si el usuario sigue escribiendo.
+- Se preserva `CancellationException` en la carga (`catch (e: CancellationException) { throw e }`) para respetar el ciclo de vida de corrutinas.
+
+**Beneficio:** se evita bloquear el *Main Thread*, se descarta trabajo obsoleto (búsquedas/paginaciones rápidas) y se reduce consumo innecesario de CPU.
+
+---
+
+## 3. MVVM, Repository y Service Adapter
+
+### 3.1. Capas y responsabilidades
+- **View (`AlbumListScreen.kt`)**: composición de UI (`AlbumListContent`, header, buscador, grid, paginación, FAB) basada en `AlbumListUiState`.
+- **ViewModel (`AlbumListViewModel.kt`)**: orquesta carga del catálogo, búsqueda, paginación y exposición de estado inmutable desde la perspectiva de la UI (`StateFlow`).
+- **Repository (`AlbumRepository.kt`)**: fuente única de datos para la capa de presentación; delega en `AlbumServiceAdapter` (`getAlbums()`, `getAlbum(id)` con fallback a listado, creación y asociación de tracks).
+- **Service Adapter (`AlbumServiceAdapter` / `RetrofitAlbumServiceAdapter`)**: abstrae el backend Retrofit/BackVynils y encapsula el dispatcher de I/O.
+
+### 3.2. Estado de UI
+- `AlbumListUiState` modela explícitamente `Loading`, `Empty`, `Error` y `Success(...)`.
+- `Success` incluye metadatos necesarios para la UI (`albums`, `totalAlbums`, `currentPage`, `totalPages`, `searchQuery`) y propiedades derivadas (`hasPreviousPage`, `hasNextPage`), manteniendo lógica de presentación simple.
+
+---
+
+## 4. Micro-optimizaciones de filtrado, paginación y memoria
+
+### 4.1. Cálculo de página sin copias innecesarias
+- `AlbumListViewModel.pageOf(...)` filtra por nombre, género o intérprete (`contains(..., ignoreCase = true)`, `trim`) y calcula `totalPages`/`safePage`.
+- La página se expone como **vista** de la lista filtrada con `filtered.subList(fromIndex, toIndex)` en lugar de `drop(...).take(...)`, evitando crear una nueva colección intermedia con los elementos de la página.
+- Si no hay resultados, se retorna `Success` con lista vacía y metadatos coherentes (`totalAlbums = 0`, `searchQuery` preservado), permitiendo mostrar el mensaje de “sin resultados” sin estados ambiguos.
+
+### 4.2. Reutilización y estabilidad en listas (Compose)
+- `LazyVerticalGrid` conserva estado de scroll con `rememberSaveable(saver = LazyGridState.Saver)` por página (`currentPage`).
+- Ítems con claves estables: `items(items = state.albums, key = { it.id }, ...)`.
+- `contentType` definido para mejorar reutilización de slots/composables:
+  - tarjetas de álbum: `"album"`
+  - mensaje de sin resultados: `"message"`
+  - bloque de paginación: `"pagination"`
+
+**Beneficio:** menos asignaciones durante el cambio de página/filtrado y mejor comportamiento de reciclaje/recomposición durante scroll y actualizaciones de UI.
+
+---
+
+## 5. Carga y caché de imágenes (Glide)
+
+### 5.1. Uso en catálogo
+- `AlbumCard` carga carátulas con `GlideImage`:
+  - `model = album.cover`
+  - `contentDescription` accesible por álbum
+  - `contentScale = ContentScale.Crop`
+  - `overrideWidthPx = 600`, `overrideHeightPx = 600` (decodificación acotada al tamaño visual)
+
+### 5.2. Infraestructura de caché y manejo de memoria (`GlideImage`)
+- **Caché en disco**: estrategia `DiskCacheStrategy.ALL` (configurable en el componente; usada en tarjetas).
+- **Caché en memoria (LRU)** y reutilización de bitmaps gestionadas por Glide.
+- **Downsampling**: `DownsampleStrategy.CENTER_INSIDE` y `override(...)` para reducir memoria de bitmaps.
+- **Prevención de fugas/carga innecesaria**:
+  - ignora modelos nulos o en blanco antes de invocar la canalización de Glide,
+  - limpia el target en `DisposableEffect.onDispose` (`Glide.with(context).clear(target)`).
+- **Accesibilidad/pruebas**: el contenedor expone `contentDescription` vía semántica en todos los estados (cargando/error/éxito).
+
+> La caché en memoria/disco y la integración con el cliente HTTP compartido se apoyan en la configuración global de Glide del proyecto (`VinilosGlideModule`), de la cual se beneficia `AlbumList` a través de `AlbumCard`.
+
+---
+
+## 6. Impacto esperado
+
+- **Menor riesgo de ANR**: red en `Dispatchers.IO` y filtrado/paginación en `Dispatchers.Default`.
+- **UI más responsiva**: cancelación de recálculos obsoletos y actualización inmediata del texto de búsqueda.
+- **Menor presión de memoria/GC**: paginación por `subList`, decodificación de imágenes acotada y reciclaje de bitmaps.
+- **Mejor rendimiento de scroll/recomposición**: claves estables y `contentType` en `LazyVerticalGrid`.
+
 ---
 
 ## HU02 · AlbumDetail
@@ -156,8 +242,6 @@ Estas prácticas mantienen consistencia de rendimiento y patrones con otras func
 
 ## HU04 · ArtistDetail
 ## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU04: Detalle de Artista
-
----
 
 ## 1. Micro-optimizaciones
 

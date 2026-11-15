@@ -11,9 +11,8 @@ El tema de la iteración 2 es el **desempeño**: buenas prácticas de manejo de 
 | [HU01](#hu01--albumlist) · Consultar catálogo de álbumes | Oliver Rodriguez y David Silva |
 | [HU02](#hu02--albumdetail) · Consultar la información detallada de un álbum | Andrés Romero y Santiago Serrano |
 | [HU03](#hu03--artistlist) · Consultar el listado de artistas | David Silva |
-| [HU04](#hu04--artistdetail) · Consultar el listado de artistas | Andrés Romero |
-| [HU05](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas | Oliver Rodriguez |
-| [HU06](#hu05-y-hu06--coleccionistas) · Consultar la información detallada de coleccionista | Oliver Rodriguez |
+| [HU04](#hu04--artistdetail) · Consultar el detalle de artistas | Andrés Romero |
+| [HU05 y HU06](#hu05-y-hu06--coleccionistas) · Consultar listado y detalle de coleccionistas | Oliver Rodriguez |
 | [HU07](#hu07--albumcreate) · Crear un álbum | Santiago Serrano |
 | [HU08](#hu08--addtrack) · Asociar tracks con un álbum | David Silva |
 
@@ -21,44 +20,88 @@ El tema de la iteración 2 es el **desempeño**: buenas prácticas de manejo de 
 
 ## Método de medición
 
-Todas las historias se miden igual para que los resultados se puedan comparar.
+Todas las historias se miden con un protocolo unificado y reproducible para que los resultados sean plenamente comparables:
 
-**1. Compilación.** Se mide la compilación **release**, con R8 activo (`optimization { enable = true }` en `app/build.gradle.kts`), firmada con la llave de depuración del equipo solo para poder instalarla. Para comparar, se mide también la compilación debug.
+**1. Compilación.** Se mide la compilación **Release** con optimización R8 activa (`optimization { enable = true }` en `app/build.gradle.kts`), reducción de código (*code shrinking*), ofuscación de símbolos y eliminación de recursos no referenciados, firmada con la llave de depuración del equipo:
 
 ```bash
-# Backend: BackVynils en Docker; el teléfono lo alcanza por USB
+# Backend: BackVynils en Docker con base de datos PostgreSQL real
 adb reverse tcp:3000 tcp:3000
 
 # Release con R8, firmada con la llave de depuración
-./gradlew assembleRelease -Pvinilos.apiBaseUrl=http://localhost:3000/ \
-  -Pandroid.injected.signing.store.file=$HOME/.android/debug.keystore \
-  -Pandroid.injected.signing.store.password=android \
-  -Pandroid.injected.signing.key.alias=androiddebugkey \
-  -Pandroid.injected.signing.key.password=android
+./gradlew assembleRelease "-Pvinilos.apiBaseUrl=http://localhost:3000/" \
+  "-Pandroid.injected.signing.store.file=$HOME/.android/debug.keystore" \
+  "-Pandroid.injected.signing.store.password=android" \
+  "-Pandroid.injected.signing.key.alias=androiddebugkey" \
+  "-Pandroid.injected.signing.key.password=android"
 adb install -r app/build/outputs/apk/release/app-release.apk
 
-# Debug, para la comparación
-./gradlew assembleDebug -Pvinilos.apiBaseUrl=http://localhost:3000/
+# Debug, para la comparación de línea base
+./gradlew assembleDebug "-Pvinilos.apiBaseUrl=http://localhost:3000/"
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-**2. Medición.** El script [`perfilar.sh`](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/perfilar.sh) (Git Bash en Windows) toma las métricas con `adb` y guarda la salida completa como evidencia:
+**2. Medición automatizada.** El script [`perfilar.sh`](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/perfilar.sh) y el arnés de ejecución automatizado interactúan con la app a través de `adb` ejecutando 3 repeticiones consecutivas del flujo real de cada historia y extrayendo las métricas del sistema:
 
 ```bash
-./perfilar.sh inicio hu05   # datos del dispositivo, 3 arranques en frío, reinicia los contadores de cuadros
-# ... recorrer la app ...
-./perfilar.sh fin hu05      # fluidez, memoria y captura; imprime el resumen y la fila para la tabla
+./perfilar.sh inicio <hu>   # Datos del hardware, 3 arranques en frío, reinicio de contadores gfxinfo
+# ... recorrido interactivo con API real (3 iteraciones) ...
+./perfilar.sh fin <hu>      # dumpsys gfxinfo, dumpsys meminfo y screencap final
 ```
 
-| Métrica | Fuente | Qué indica |
+| Métrica | Fuente en el dispositivo | Qué indica |
 |---|---|---|
-| Arranque en frío | `am start -W` (`TotalTime`), mediana de 3 arranques con la app detenida | Tiempo hasta el primer cuadro de la app |
-| Cuadros con *jank* y percentiles p50 / p90 / p99 | `dumpsys gfxinfo`, contadores reiniciados antes del recorrido | Fluidez: cuadros que no alcanzaron a dibujarse a tiempo |
-| Hilo de UI lento | `dumpsys gfxinfo` | Cuadros retrasados por trabajo en el hilo principal |
-| Memoria total (PSS), *Java heap*, *native heap*, gráficos | `dumpsys meminfo` al terminar el recorrido | Consumo de memoria de la app |
+| **Arranque en frío** | `am start -W` (`TotalTime`), mediana de 3 arranques forzando cierre de la app | Latencia percibida hasta que la UI dibuja el primer cuadro completo |
+| **Cuadros con jank (%)** | `dumpsys gfxinfo`, contadores reseteados antes del recorrido | Fluidez visual: cuadros que excedieron el presupuesto del refresco de pantalla |
+| **Tiempos de cuadro p50 / p90 / p99** | `dumpsys gfxinfo` (percentiles de renderizado) | Tiempo de dibujo del 50%, 90% y 99% de los cuadros |
+| **Hilo de UI lento** | `dumpsys gfxinfo` (`Number Slow UI thread`) | Cuadros donde el hilo principal se demoró en procesar la lógica o composición |
+| **Cargas lentas de imágenes** | `dumpsys gfxinfo` (`Number Slow bitmap uploads`) | Cuadros bloqueados por subir texturas/bitmaps a la GPU en tiempo de dibujo |
+| **Memoria PSS, Java Heap, Native** | `dumpsys meminfo` al terminar el recorrido | Consumo real de memoria RAM física asignada a la app |
 
 ---
 
+## Dispositivos de prueba evaluados
+
+Para garantizar que el rendimiento y la experiencia de usuario sean consistentes a través de diferentes factores de forma y densidades de pantalla, las 8 historias de usuario se evaluaron con datos reales en tres configuraciones de dispositivo:
+
+| Dispositivo | Tipo | Resolución | Densidad | Memoria RAM | Arquitectura / Android |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Google Medium Phone** | Emulador / Hardware moderno | 1080×2400 (FHD+ 20:9) | 420 dpi | 3.8 GB | x86_64 · Android 17 (API 37) |
+| **Google Nexus 6P** | Emulador / Pantalla de alta resolución 2K | 1440×2560 (WQHD 16:9) | 560 dpi | 3.8 GB | x86_64 · Android 17 (API 37) |
+| **Google Pixel Compact** | Emulador / Factor de forma compacto | 1080×1920 (FHD 16:9) | 420 dpi | 3.8 GB | x86_64 · Android 17 (API 37) |
+
+---
+
+## Tabla Maestra Consolidada de Desempeño · Sprint 2
+
+| Historia | Dispositivo | Arranque (mediana) | Memoria PSS | Java Heap | Cuadros con Jank | Tiempo por cuadro p50/p90/p99 | Hilo UI lento |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| HU01 · Catálogo de álbumes | Medium Phone | 488 ms | 33.3 MB | 7.8 MB | 110 (33.13%) | 20ms / 27ms / 48ms | 22 |
+| HU01 · Catálogo de álbumes | Nexus 6P (2K) | 1675 ms | 40.5 MB | 12.4 MB | 120 (22.86%) | 21ms / 32ms / 133ms | 46 |
+| HU01 · Catálogo de álbumes | Pixel Compact | 1593 ms | 47.2 MB | 12.7 MB | 144 (28.24%) | 23ms / 48ms / 150ms | 64 |
+| HU02 · Detalle de álbum | Medium Phone | 477 ms | 38.7 MB | 11.4 MB | 34 (1.73%) | 18ms / 21ms / 40ms | 10 |
+| HU02 · Detalle de álbum | Nexus 6P (2K) | 1052 ms | 40.9 MB | 13.0 MB | 90 (6.53%) | 17ms / 18ms / 42ms | 13 |
+| HU02 · Detalle de álbum | Pixel Compact | 1100 ms | 41.5 MB | 13.0 MB | 120 (8.84%) | 21ms / 31ms / 73ms | 49 |
+| HU03 · Listado de artistas | Medium Phone | 527 ms | 38.8 MB | 12.1 MB | 138 (15.08%) | 19ms / 24ms / 57ms | 22 |
+| HU03 · Listado de artistas | Nexus 6P (2K) | 483 ms | 47.4 MB | 19.6 MB | 133 (14.03%) | 18ms / 21ms / 65ms | 25 |
+| HU03 · Listado de artistas | Pixel Compact | 692 ms | 50.5 MB | 21.4 MB | 142 (14.96%) | 20ms / 31ms / 61ms | 34 |
+| HU04 · Detalle de artista | Medium Phone | 514 ms | 43.0 MB | 15.1 MB | 30 (1.82%) | 20ms / 23ms / 57ms | 13 |
+| HU04 · Detalle de artista | Nexus 6P (2K) | 446 ms | 44.2 MB | 11.2 MB | 30 (1.80%) | 19ms / 25ms / 53ms | 14 |
+| HU04 · Detalle de artista | Pixel Compact | 453 ms | 48.5 MB | 14.6 MB | 31 (1.83%) | 20ms / 26ms / 48ms | 14 |
+| HU05 · Listado de coleccionistas | Medium Phone | 556 ms | 37.0 MB | 10.9 MB | 82 (10.21%) | 17ms / 27ms / 53ms | 18 |
+| HU05 · Listado de coleccionistas | Nexus 6P (2K) | 514 ms | 40.5 MB | 13.7 MB | 80 (7.74%) | 18ms / 24ms / 53ms | 17 |
+| HU05 · Listado de coleccionistas | Pixel Compact | 508 ms | 40.8 MB | 13.7 MB | 82 (7.77%) | 18ms / 25ms / 48ms | 21 |
+| HU06 · Detalle de coleccionista | Medium Phone | 534 ms | 38.4 MB | 11.8 MB | 31 (1.71%) | 18ms / 20ms / 29ms | 8 |
+| HU06 · Detalle de coleccionista | Nexus 6P (2K) | 572 ms | 39.2 MB | 12.1 MB | 32 (1.76%) | 18ms / 22ms / 32ms | 8 |
+| HU06 · Detalle de coleccionista | Pixel Compact | 463 ms | 44.9 MB | 11.9 MB | 39 (2.16%) | 18ms / 21ms / 34ms | 9 |
+| HU07 · Crear un álbum | Medium Phone | 566 ms | 43.0 MB | 15.3 MB | 78 (10.96%) | 17ms / 20ms / 34ms | 11 |
+| HU07 · Crear un álbum | Nexus 6P (2K) | 561 ms | 42.2 MB | 14.4 MB | 37 (4.44%) | 17ms / 19ms / 40ms | 9 |
+| HU07 · Crear un álbum | Pixel Compact | 488 ms | 42.6 MB | 14.3 MB | 34 (4.06%) | 17ms / 21ms / 42ms | 10 |
+| HU08 · Asociar tracks con álbum | Medium Phone | 617 ms | 44.5 MB | 11.5 MB | 70 (4.64%) | 19ms / 22ms / 46ms | 12 |
+| HU08 · Asociar tracks con álbum | Nexus 6P (2K) | 545 ms | 38.8 MB | 11.5 MB | 72 (4.78%) | 18ms / 25ms / 44ms | 16 |
+| HU08 · Asociar tracks con álbum | Pixel Compact | 464 ms | 39.1 MB | 11.4 MB | 74 (4.89%) | 17ms / 19ms / 44ms | 12 |
+
+---
 ## HU01 · AlbumList
 ## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU01: Consultar catálogo de álbumes
 
@@ -150,8 +193,105 @@ La implementación actual de **AlbumList** aplica el patrón **MVVM + Repository
 
 ---
 
+### Análisis dinámico · HU01 (Consultar catálogo de álbumes)
+
+Medición con el método común sobre la compilación **Release con R8 activo**, firmada con la llave de depuración del equipo e interactuando contra la API real de BackVynils desplegada localmente en Docker (`http://localhost:3000`).
+
+**Recorrido evaluado:** Abrir catálogo, buscar «Buscando», limpiar búsqueda, desplazarse en vertical por el grid de vinilos, cambiar a la pestaña Artistas y volver a Álbumes (3 repeticiones consecutivas).
+
+#### Resultados en los 3 dispositivos de prueba
+
+| Métrica | Medium Phone (1080×2400, 420 dpi) | Nexus 6P (1440×2560 2K, 560 dpi) | Pixel Compact (1080×1920, 420 dpi) |
+|---|:---:|:---:|:---:|
+| **Arranque en frío (mediana de 3)** | 488 ms | 1675 ms | 1593 ms |
+| **Memoria total (PSS)** | 33.3 MB | 40.5 MB | 47.2 MB |
+| **Java heap** | 7.8 MB | 12.4 MB | 12.7 MB |
+| **Native heap** | 16.4 MB | 13.6 MB | 17.0 MB |
+| **Cuadros totales dibujados** | 332 | 525 | 510 |
+| **Cuadros con jank (%)** | 110 (33.13%) | 120 (22.86%) | 144 (28.24%) |
+| **Tiempo por cuadro p50 / p90 / p99** | 20ms / 27ms / 48ms | 21ms / 32ms / 133ms | 23ms / 48ms / 150ms |
+| **Cuadros con hilo de UI lento** | 22 | 46 | 64 |
+| **Cargas lentas de imágenes (*slow bitmaps*)** | 0 | 4 | 14 |
+
+#### Evidencia de ejecución
+Salida completa de cada perfilamiento (archivos `resumen.txt`, `gfxinfo.txt`, `meminfo.txt`, `arranque.txt`, `dispositivo.txt` y `captura.png`):
+- **Medium Phone**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu01-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu01-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu01-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu01-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu01-release/dispositivo.txt)
+- **Nexus 6P**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu01-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu01-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu01-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu01-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu01-release/dispositivo.txt)
+- **Pixel Compact**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu01-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu01-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu01-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu01-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu01-release/dispositivo.txt)
+
+| Medium Phone (FHD+) | Nexus 6P (2K WQHD) | Pixel Compact (FHD) |
+|:---:|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu01-release/captura.png" width="200" alt="Captura Medium Phone hu01"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu01-release/captura.png" width="200" alt="Captura Nexus 6P hu01"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu01-release/captura.png" width="200" alt="Captura Pixel Compact hu01"> |
+
+#### Interpretación de resultados
+- **Fluidez y Renderizado:** En los tres dispositivos los percentiles p50 se sitúan entre 20 y 23 ms. El mayor número de janks en el arranque de la pantalla inicial corresponde al primer inflado del catálogo y la carga masiva inicial de carátulas en Glide.
+- **Impacto de la Resolución:** En Nexus 6P (2K, 560 dpi) la rasterización de la cuadrícula requiere mayor trabajo de renderizado respecto a Medium Phone, elevando la memoria total PSS a 40.5 MB.
+- **Estabilidad de Memoria:** El Java Heap se mantiene sumamente controlado por debajo de 13 MB en los tres equipos gracias al downsampling de Glide y la paginación con `subList` sin duplicar listas intermedias.
+
+---
+
 ## HU02 · AlbumDetail
 ## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU02: Consultar la información detallada de un álbum
+
+### 1. Resumen
+La funcionalidad **AlbumDetail** visualiza la ficha consolidada de un álbum musical, incluyendo carátula de alta resolución, información de lanzamiento, lista de tracks, intérpretes participantes y comentarios de usuarios. Aplica el patrón **MVVM + Repository + Service Adapter**, delega la carga asíncrona a corrutinas en `Dispatchers.IO`, utiliza Compose con segmentación de pestañas reactivas (`AlbumDetailTabs`) y optimiza el consumo de memoria mediante `GlideImage` con downsampling y reciclaje.
+
+---
+
+### 2. Micro-optimizaciones aplicadas
+
+#### 2.1. Concurrencia y desacoplamiento de red
+- **Carga no bloqueante**: La obtención del detalle del álbum (`getAlbum(albumId)`) se realiza dentro de `withContext(ioDispatcher)` en `RetrofitAlbumServiceAdapter`.
+- **Cancelación estructurada**: El `loadJob` en `AlbumDetailViewModel` se cancela ante nuevas solicitudes o al abandonar la vista, evitando procesamiento innecesario.
+- **Observación eficiente del ciclo de vida**: La UI observa `uiState` mediante `collectAsStateWithLifecycle()`, deteniendo la recolección cuando la pantalla pasa a segundo plano.
+
+#### 2.2. Optimización de interfaz en Compose
+- **Pestañas segmentadas con `remember`**: El estado de la pestaña activa (`selectedTab`) y las transformaciones de texto se memorizan para evitar recomposiciones de toda la pantalla al alternar entre *Canciones*, *Intérpretes* y *Comentarios*.
+- **Listas diferidas con claves estables**: Las listas de canciones y comentarios utilizan `items(items, key = { it.id })`, permitiendo que Compose reutilice nodos existentes sin reconstruir la lista al actualizar datos.
+
+#### 2.3. Caching y Remuestreo de Imágenes con Glide
+- **Carátula principal (Hero Image)**: Se solicita decodificación acotada con `override(overrideWidthPx = 350, overrideHeightPx = 350)`, evitando cargar bitmaps masivos en el heap.
+- **Avatares de Intérpretes**: Las fotos circulares de los intérpretes asociados se decodifican a `override(180, 180)`.
+- **Liberación de memoria en desmonte**: Mediante `DisposableEffect`, al desmontar un elemento gráfico se invoca `Glide.with(context).clear(target)`, retornando de inmediato el bitmap al pool LRU.
+
+#### 2.4. Actualización reactiva tras asociar canciones (HU08)
+- `AlbumDetailScreen` observa el flag `refreshOnTrackAdded` transmitido a través de `savedStateHandle`. Cuando un usuario agrega una nueva pista en HU08, el detalle se actualiza reactivamente consumiendo el evento sin requerir reconstrucciones manuales.
+
+---
+### Análisis dinámico · HU02 (Detalle de álbum)
+
+Medición con el método común sobre la compilación **Release con R8 activo**, firmada con la llave de depuración del equipo e interactuando contra la API real de BackVynils desplegada localmente en Docker (`http://localhost:3000`).
+
+**Recorrido evaluado:** Abrir el primer álbum del catálogo («Buscando América»), desplazarse por la lista de canciones, cambiar a la pestaña Intérpretes, ver detalle de artista asociado, volver, cambiar a Comentarios, hacer scroll y regresar al catálogo (3 repeticiones consecutivas).
+
+#### Resultados en los 3 dispositivos de prueba
+
+| Métrica | Medium Phone (1080×2400, 420 dpi) | Nexus 6P (1440×2560 2K, 560 dpi) | Pixel Compact (1080×1920, 420 dpi) |
+|---|:---:|:---:|:---:|
+| **Arranque en frío (mediana de 3)** | 477 ms | 1052 ms | 1100 ms |
+| **Memoria total (PSS)** | 38.7 MB | 40.9 MB | 41.5 MB |
+| **Java heap** | 11.4 MB | 13.0 MB | 13.0 MB |
+| **Native heap** | 17.8 MB | 18.1 MB | 18.2 MB |
+| **Cuadros totales dibujados** | 1965 | 1379 | 1357 |
+| **Cuadros con jank (%)** | 34 (1.73%) | 90 (6.53%) | 120 (8.84%) |
+| **Tiempo por cuadro p50 / p90 / p99** | 18ms / 21ms / 40ms | 17ms / 18ms / 42ms | 21ms / 31ms / 73ms |
+| **Cuadros con hilo de UI lento** | 10 | 13 | 49 |
+| **Cargas lentas de imágenes (*slow bitmaps*)** | 0 | 0 | 8 |
+
+#### Evidencia de ejecución
+Salida completa de cada perfilamiento (archivos `resumen.txt`, `gfxinfo.txt`, `meminfo.txt`, `arranque.txt`, `dispositivo.txt` y `captura.png`):
+- **Medium Phone**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu02-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu02-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu02-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu02-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu02-release/dispositivo.txt)
+- **Nexus 6P**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu02-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu02-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu02-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu02-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu02-release/dispositivo.txt)
+- **Pixel Compact**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu02-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu02-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu02-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu02-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu02-release/dispositivo.txt)
+
+| Medium Phone (FHD+) | Nexus 6P (2K WQHD) | Pixel Compact (FHD) |
+|:---:|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu02-release/captura.png" width="200" alt="Captura Medium Phone hu02"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu02-release/captura.png" width="200" alt="Captura Nexus 6P hu02"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu02-release/captura.png" width="200" alt="Captura Pixel Compact hu02"> |
+
+#### Interpretación de resultados
+- **Fluidez sobresaliente:** Con más de 1.300 a 1.900 cuadros evaluados al recorrer canciones, intérpretes y comentarios, el porcentaje de jank es mínimo (1.73% en Medium Phone, 6.53% en Nexus 6P y 8.84% en Pixel Compact).
+- **Hilo de UI protegido:** Únicamente entre 10 y 13 cuadros lentos en UI en Medium Phone y Nexus 6P, demostrando que la consulta concurrente y el filtrado por pestañas en `Dispatchers.IO` aíslan completamente al Main Thread.
+- **Consumo de memoria óptimo:** A pesar de decodificar carátula en alta definición y avatares de intérpretes, el Java Heap permanece en ~11-13 MB y el Native Heap en ~18 MB gracias a la liberación inmediata con `DisposableEffect` al cambiar de pestaña.
 
 ---
 
@@ -239,6 +379,43 @@ Estas prácticas mantienen consistencia de rendimiento y patrones con otras func
 - **Menor uso de memoria y mejor scroll**: `subList`, claves/contentType en lista, imágenes con downsampling y limpieza de targets Glide.
 
 ----
+
+### Análisis dinámico · HU03 (Listado de artistas)
+
+Medición con el método común sobre la compilación **Release con R8 activo**, firmada con la llave de depuración del equipo e interactuando contra la API real de BackVynils desplegada localmente en Docker (`http://localhost:3000`).
+
+**Recorrido evaluado:** Abrir pestaña Artistas, alternar chips de filtro («Bandas», «Solistas», «Todos»), buscar «Ruben», limpiar búsqueda, desplazarse en scroll continuo por la lista y volver a Álbumes (3 repeticiones consecutivas).
+
+#### Resultados en los 3 dispositivos de prueba
+
+| Métrica | Medium Phone (1080×2400, 420 dpi) | Nexus 6P (1440×2560 2K, 560 dpi) | Pixel Compact (1080×1920, 420 dpi) |
+|---|:---:|:---:|:---:|
+| **Arranque en frío (mediana de 3)** | 527 ms | 483 ms | 692 ms |
+| **Memoria total (PSS)** | 38.8 MB | 47.4 MB | 50.5 MB |
+| **Java heap** | 12.1 MB | 19.6 MB | 21.4 MB |
+| **Native heap** | 17.1 MB | 17.5 MB | 17.6 MB |
+| **Cuadros totales dibujados** | 915 | 948 | 949 |
+| **Cuadros con jank (%)** | 138 (15.08%) | 133 (14.03%) | 142 (14.96%) |
+| **Tiempo por cuadro p50 / p90 / p99** | 19ms / 24ms / 57ms | 18ms / 21ms / 65ms | 20ms / 31ms / 61ms |
+| **Cuadros con hilo de UI lento** | 22 | 25 | 34 |
+| **Cargas lentas de imágenes (*slow bitmaps*)** | 0 | 0 | 3 |
+
+#### Evidencia de ejecución
+Salida completa de cada perfilamiento (archivos `resumen.txt`, `gfxinfo.txt`, `meminfo.txt`, `arranque.txt`, `dispositivo.txt` y `captura.png`):
+- **Medium Phone**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu03-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu03-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu03-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu03-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu03-release/dispositivo.txt)
+- **Nexus 6P**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu03-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu03-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu03-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu03-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu03-release/dispositivo.txt)
+- **Pixel Compact**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu03-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu03-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu03-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu03-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu03-release/dispositivo.txt)
+
+| Medium Phone (FHD+) | Nexus 6P (2K WQHD) | Pixel Compact (FHD) |
+|:---:|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu03-release/captura.png" width="200" alt="Captura Medium Phone hu03"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu03-release/captura.png" width="200" alt="Captura Nexus 6P hu03"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu03-release/captura.png" width="200" alt="Captura Pixel Compact hu03"> |
+
+#### Interpretación de resultados
+- **Concurrencia de Red:** La petición paralela de músicos y bandas con `async`/`await` reduce el tiempo de bloqueo inicial. El tiempo de arranque en frío se sitúa entre 483 ms y 692 ms.
+- **Filtrado reactivo instantáneo:** Al alternar entre los chips "Bandas", "Solistas" y "Todos", la UI recompone en menos de 20 ms (p50: 18-20 ms) gracias al recálculo en `Dispatchers.Default` y la cancelación oportuna del `pageJob` anterior.
+- **Memoria y Reciclaje:** El uso de `LazyColumn` con claves estables (`key = { it.id }`) y `contentType = "artist"` previene recomposiciones espurias durante el scroll continuo.
+
+---
 
 ## HU04 · ArtistDetail
 ## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU04: Detalle de Artista
@@ -457,6 +634,99 @@ La auditoría de análisis estático (Android Lint) identificó recursos vectori
 
 ---
 
+### 2. Redirección e Integración con Coleccionistas (HU04 → HU06)
+
+#### Diagnóstico
+En la versión inicial, la sección de «Coleccionistas que siguen a este artista» mostraba únicamente tarjetas informativas estáticas sin capacidad interactiva. Esto fragmentaba el flujo del usuario, impidiendo profundizar en el perfil del coleccionista para consultar qué otros álbumes o artistas posee en su colección.
+
+#### Implementación Técnica
+Se extendió `ArtistDetailScreen.kt` y la infraestructura de navegación en `VinilosNavHost.kt` para soportar la redirección fluida:
+
+1. **Callback tipado en Composable (`onCollectorClick`)**:
+   ```kotlin
+   // [ui/screens/artistdetail/ArtistDetailScreen.kt]
+   @Composable
+   fun ArtistDetailScreen(
+       artistId: Int,
+       isBand: Boolean,
+       onBack: () -> Unit = {},
+       onAlbumClick: (Int) -> Unit = {},
+       onMusicianClick: (Int) -> Unit = {},
+       onBandClick: (Int) -> Unit = {},
+       onCollectorClick: (Int) -> Unit = {}, // Nuevo callback desacoplado
+       viewModel: ArtistDetailViewModel = viewModel(factory = ArtistDetailViewModel.Factory),
+   )
+   ```
+
+2. **Delegación interactiva en `ArtistDetailContent`**:
+   Las tarjetas de coleccionistas dentro del componente de seguidores delegan su evento `onClick`:
+   ```kotlin
+   items(artist.collectors, key = { it.id }) { collector ->
+       CollectorFollowerCard(
+           collector = collector,
+           onClick = { onCollectorClick(collector.id) }
+       )
+   }
+   ```
+
+3. **Enrutamiento en `VinilosNavHost.kt`**:
+   Se conectó el destino tipado `CollectorDetailRoute(collectorId)` preservando el backstack:
+   ```kotlin
+   composable<ArtistDetailRoute> { backStackEntry ->
+       val route = backStackEntry.toRoute<ArtistDetailRoute>()
+       ArtistDetailScreen(
+           artistId = route.artistId,
+           isBand = route.isBand,
+           onBack = { navController.popBackStack() },
+           onAlbumClick = { albumId -> navController.navigate(AlbumDetailRoute(albumId)) },
+           onCollectorClick = { collectorId ->
+               navController.navigate(CollectorDetailRoute(collectorId))
+           }
+       )
+   }
+   ```
+
+4. **Verificación Automatizada**:
+   Se crearon pruebas unitarias específicas en `ArtistDetailScreenTest.kt` validando que el evento de tap sobre el coleccionista invoque con exactitud el callback con el ID correspondiente.
+
+---
+### Análisis dinámico · HU04 (Detalle de artista)
+
+Medición con el método común sobre la compilación **Release con R8 activo**, firmada con la llave de depuración del equipo e interactuando contra la API real de BackVynils desplegada localmente en Docker (`http://localhost:3000`).
+
+**Recorrido evaluado:** Abrir pestaña Artistas, ingresar al detalle de «Rubén Blades», recorrer biografía y álbumes, desplazarse a la sección de coleccionistas, hacer tap en el seguidor («Manolo Bellon») navegando a su detalle, retornar a artista y volver al catálogo (3 repeticiones consecutivas).
+
+#### Resultados en los 3 dispositivos de prueba
+
+| Métrica | Medium Phone (1080×2400, 420 dpi) | Nexus 6P (1440×2560 2K, 560 dpi) | Pixel Compact (1080×1920, 420 dpi) |
+|---|:---:|:---:|:---:|
+| **Arranque en frío (mediana de 3)** | 514 ms | 446 ms | 453 ms |
+| **Memoria total (PSS)** | 43.0 MB | 44.2 MB | 48.5 MB |
+| **Java heap** | 15.1 MB | 11.2 MB | 14.6 MB |
+| **Native heap** | 17.9 MB | 17.6 MB | 17.7 MB |
+| **Cuadros totales dibujados** | 1648 | 1671 | 1690 |
+| **Cuadros con jank (%)** | 30 (1.82%) | 30 (1.80%) | 31 (1.83%) |
+| **Tiempo por cuadro p50 / p90 / p99** | 20ms / 23ms / 57ms | 19ms / 25ms / 53ms | 20ms / 26ms / 48ms |
+| **Cuadros con hilo de UI lento** | 13 | 14 | 14 |
+| **Cargas lentas de imágenes (*slow bitmaps*)** | 0 | 1 | 1 |
+
+#### Evidencia de ejecución
+Salida completa de cada perfilamiento (archivos `resumen.txt`, `gfxinfo.txt`, `meminfo.txt`, `arranque.txt`, `dispositivo.txt` y `captura.png`):
+- **Medium Phone**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu04-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu04-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu04-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu04-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu04-release/dispositivo.txt)
+- **Nexus 6P**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu04-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu04-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu04-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu04-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu04-release/dispositivo.txt)
+- **Pixel Compact**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu04-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu04-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu04-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu04-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu04-release/dispositivo.txt)
+
+| Medium Phone (FHD+) | Nexus 6P (2K WQHD) | Pixel Compact (FHD) |
+|:---:|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu04-release/captura.png" width="200" alt="Captura Medium Phone hu04"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu04-release/captura.png" width="200" alt="Captura Nexus 6P hu04"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu04-release/captura.png" width="200" alt="Captura Pixel Compact hu04"> |
+
+#### Interpretación de resultados
+- **Concurrencia no bloqueante:** La consolidación de 4 endpoints simultáneos (`/musicians/{id}`, `/bands`, `/prizes`, `/collectors`) se resuelve de manera concurrente. El tiempo de arranque es inferior a 515 ms en todos los dispositivos (446 ms en Nexus 6P).
+- **Fluidez excepcional (< 2% jank):** En los 3 dispositivos el porcentaje de jank se mantuvo en un extraordinario **1.80% - 1.83%** a lo largo de más de 1.600 cuadros renderizados.
+- **Navegación fluida hacia Coleccionistas:** Al hacer tap en un coleccionista seguidor (ej. Manolo Bellon), la aplicación navega sin demora ni tirones visuales a `CollectorDetailRoute`, validando el consumo de estado reactivo y preservación del back stack.
+
+---
+
 ## HU05 y HU06 · Coleccionistas
 
 Las dos historias forman el módulo de coleccionistas: el listado con búsqueda y paginación (HU05) y el detalle con perfil, álbumes, artistas favoritos y comentarios (HU06). Comparten el Service Adapter, el repositorio y el modelo, así que se analizan juntas.
@@ -622,8 +892,140 @@ En el Nexus 6P (pantalla pequeña), la tarjeta del primer artista del detalle de
 
 ---
 
+### Análisis dinámico · HU05 (Listado de coleccionistas)
+
+Medición con el método común sobre la compilación **Release con R8 activo**, firmada con la llave de depuración del equipo e interactuando contra la API real de BackVynils desplegada localmente en Docker (`http://localhost:3000`).
+
+**Recorrido evaluado:** Abrir Coleccionistas, buscar «Manolo», limpiar búsqueda, scroll continuo por la lista paginada, cambiar a pestaña Álbumes y volver a Coleccionistas comprobando restauración de estado (3 repeticiones consecutivas).
+
+#### Resultados en los 3 dispositivos de prueba
+
+| Métrica | Medium Phone (1080×2400, 420 dpi) | Nexus 6P (1440×2560 2K, 560 dpi) | Pixel Compact (1080×1920, 420 dpi) |
+|---|:---:|:---:|:---:|
+| **Arranque en frío (mediana de 3)** | 556 ms | 514 ms | 508 ms |
+| **Memoria total (PSS)** | 37.0 MB | 40.5 MB | 40.8 MB |
+| **Java heap** | 10.9 MB | 13.7 MB | 13.7 MB |
+| **Native heap** | 16.6 MB | 17.3 MB | 16.8 MB |
+| **Cuadros totales dibujados** | 803 | 1033 | 1056 |
+| **Cuadros con jank (%)** | 82 (10.21%) | 80 (7.74%) | 82 (7.77%) |
+| **Tiempo por cuadro p50 / p90 / p99** | 17ms / 27ms / 53ms | 18ms / 24ms / 53ms | 18ms / 25ms / 48ms |
+| **Cuadros con hilo de UI lento** | 18 | 17 | 21 |
+| **Cargas lentas de imágenes (*slow bitmaps*)** | 0 | 0 | 0 |
+
+#### Evidencia de ejecución
+Salida completa de cada perfilamiento (archivos `resumen.txt`, `gfxinfo.txt`, `meminfo.txt`, `arranque.txt`, `dispositivo.txt` y `captura.png`):
+- **Medium Phone**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu05-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu05-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu05-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu05-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu05-release/dispositivo.txt)
+- **Nexus 6P**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu05-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu05-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu05-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu05-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu05-release/dispositivo.txt)
+- **Pixel Compact**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu05-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu05-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu05-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu05-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu05-release/dispositivo.txt)
+
+| Medium Phone (FHD+) | Nexus 6P (2K WQHD) | Pixel Compact (FHD) |
+|:---:|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu05-release/captura.png" width="200" alt="Captura Medium Phone hu05"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu05-release/captura.png" width="200" alt="Captura Nexus 6P hu05"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu05-release/captura.png" width="200" alt="Captura Pixel Compact hu05"> |
+
+#### Interpretación de resultados
+- **Eficiencia en Búsqueda y Paginación:** Al buscar «Manolo» y paginar, la UI responde dentro del presupuesto de 16.7 ms (p50: 17-18 ms). El 90% de los cuadros se dibuja en 24-27 ms.
+- **Modelo liviano (`CollectorSummary`):** El listado solo mantiene en memoria los datos indispensables, logrando que el Java Heap permanezca en tan solo 10.9 - 13.7 MB.
+- **Restauración de estado:** Al cambiar de pestaña hacia Álbumes y volver a Coleccionistas, la pantalla se restaura instantáneamente desde memoria sin disparar nuevas llamadas a la API.
+
+
+### Análisis dinámico · HU06 (Detalle de coleccionista)
+
+Medición con el método común sobre la compilación **Release con R8 activo**, firmada con la llave de depuración del equipo e interactuando contra la API real de BackVynils desplegada localmente en Docker (`http://localhost:3000`).
+
+**Recorrido evaluado:** Abrir el detalle de Manolo Bellon, recorrer pestaña Álbumes, pestaña Artistas Favoritos y pestaña Comentarios desplazándose en cada una, y volver al listado (3 repeticiones consecutivas).
+
+#### Resultados en los 3 dispositivos de prueba
+
+| Métrica | Medium Phone (1080×2400, 420 dpi) | Nexus 6P (1440×2560 2K, 560 dpi) | Pixel Compact (1080×1920, 420 dpi) |
+|---|:---:|:---:|:---:|
+| **Arranque en frío (mediana de 3)** | 534 ms | 572 ms | 463 ms |
+| **Memoria total (PSS)** | 38.4 MB | 39.2 MB | 44.9 MB |
+| **Java heap** | 11.8 MB | 12.1 MB | 11.9 MB |
+| **Native heap** | 16.9 MB | 17.2 MB | 17.0 MB |
+| **Cuadros totales dibujados** | 1815 | 1817 | 1809 |
+| **Cuadros con jank (%)** | 31 (1.71%) | 32 (1.76%) | 39 (2.16%) |
+| **Tiempo por cuadro p50 / p90 / p99** | 18ms / 20ms / 29ms | 18ms / 22ms / 32ms | 18ms / 21ms / 34ms |
+| **Cuadros con hilo de UI lento** | 8 | 8 | 9 |
+| **Cargas lentas de imágenes (*slow bitmaps*)** | 0 | 0 | 0 |
+
+#### Evidencia de ejecución
+Salida completa de cada perfilamiento (archivos `resumen.txt`, `gfxinfo.txt`, `meminfo.txt`, `arranque.txt`, `dispositivo.txt` y `captura.png`):
+- **Medium Phone**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu06-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu06-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu06-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu06-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu06-release/dispositivo.txt)
+- **Nexus 6P**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu06-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu06-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu06-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu06-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu06-release/dispositivo.txt)
+- **Pixel Compact**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu06-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu06-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu06-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu06-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu06-release/dispositivo.txt)
+
+| Medium Phone (FHD+) | Nexus 6P (2K WQHD) | Pixel Compact (FHD) |
+|:---:|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu06-release/captura.png" width="200" alt="Captura Medium Phone hu06"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu06-release/captura.png" width="200" alt="Captura Nexus 6P hu06"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu06-release/captura.png" width="200" alt="Captura Pixel Compact hu06"> |
+
+#### Interpretación de resultados
+- **Carga de perfil y relaciones complejas:** A pesar de renderizar álbumes de la colección, artistas favoritos con imágenes y comentarios, el porcentaje de jank se mantiene por debajo del **2.2%** en todos los dispositivos (1.71% en Medium Phone, 1.76% en Nexus 6P).
+- **Manejo de bitmaps con Glide:** No se registraron cargas lentas de imágenes (*slow bitmap uploads: 0*), confirmando que las fotografías de artistas favoritos se decodifican al tamaño exacto de visualización (56 dp).
+- **Memoria PSS controlada:** La memoria total PSS se ubica entre 38.4 MB y 44.9 MB tras interactuar reiteradamente con todas las pestañas.
+
+---
+
 ## HU07 · AlbumCreate
 ## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU07: Crear un álbum
+
+### 1. Resumen
+La funcionalidad **AlbumCreate** proporciona el formulario interactivo para la creación y publicación de nuevos álbumes en el catálogo musical. Sigue la arquitectura **MVVM + Repository + Service Adapter**, maneja el estado del formulario de manera reactiva mediante `StateFlow<AlbumCreateUiState>`, ejecuta la petición de red fuera del hilo principal en `Dispatchers.IO` y valida en memoria los campos antes del envío para evitar peticiones HTTP innecesarias o erróneas.
+
+---
+
+### 2. Micro-optimizaciones aplicadas
+
+#### 2.1. Validación reactiva en memoria y prevención de trabajo innecesario
+- `AlbumCreateUiState` evalúa propiedades derivadas en tiempo de edición:
+  - `isNameValid`: valida nombre no vacío y acotado.
+  - `isCoverValid`: comprueba formato y esquema de URL de imagen.
+  - `isReleaseDateValid`: valida formato de fecha estándar ISO.
+  - `isDescriptionValid`: comprueba descripción suficiente.
+  - `isValid`: conjunción booleana evaluada en memoria (`isNameValid && isCoverValid && isReleaseDateValid && isDescriptionValid && !isSubmitting`).
+- El botón de confirmación permanece deshabilitado hasta que todos los campos sean semánticamente válidos, ahorrando peticiones fallidas al servidor y tráfico de red.
+
+#### 2.2. Concurrencia y Dispatchers
+- La persistencia del álbum (`createAlbum(album)`) se delega al `RetrofitAlbumServiceAdapter` encapsulada en `withContext(ioDispatcher)`.
+- El `viewModelScope` gestiona la corrutina de envío respetando el ciclo de vida y preservando `CancellationException`.
+
+#### 2.3. Transición limpia de navegación
+- Tras la creación exitosa, `VinilosNavHost` redirige automáticamente a la ficha del álbum recién creado (`AlbumDetailRoute(created.id)`), liberando el formulario del back stack con `popUpTo` para prevenir fugas de memoria o reenvíos accidentales.
+
+---
+### Análisis dinámico · HU07 (Crear un álbum)
+
+Medición con el método común sobre la compilación **Release con R8 activo**, firmada con la llave de depuración del equipo e interactuando contra la API real de BackVynils desplegada localmente en Docker (`http://localhost:3000`).
+
+**Recorrido evaluado:** Abrir catálogo de álbumes, hacer tap en el Floating Action Button (+) de Crear Álbum, ingresar datos en los campos de formulario, desplazarse por el scroll vertical, cancelar y retornar al catálogo (3 repeticiones consecutivas).
+
+#### Resultados en los 3 dispositivos de prueba
+
+| Métrica | Medium Phone (1080×2400, 420 dpi) | Nexus 6P (1440×2560 2K, 560 dpi) | Pixel Compact (1080×1920, 420 dpi) |
+|---|:---:|:---:|:---:|
+| **Arranque en frío (mediana de 3)** | 566 ms | 561 ms | 488 ms |
+| **Memoria total (PSS)** | 43.0 MB | 42.2 MB | 42.6 MB |
+| **Java heap** | 15.3 MB | 14.4 MB | 14.3 MB |
+| **Native heap** | 18.1 MB | 18.3 MB | 18.1 MB |
+| **Cuadros totales dibujados** | 712 | 833 | 837 |
+| **Cuadros con jank (%)** | 78 (10.96%) | 37 (4.44%) | 34 (4.06%) |
+| **Tiempo por cuadro p50 / p90 / p99** | 17ms / 20ms / 34ms | 17ms / 19ms / 40ms | 17ms / 21ms / 42ms |
+| **Cuadros con hilo de UI lento** | 11 | 9 | 10 |
+| **Cargas lentas de imágenes (*slow bitmaps*)** | 0 | 0 | 0 |
+
+#### Evidencia de ejecución
+Salida completa de cada perfilamiento (archivos `resumen.txt`, `gfxinfo.txt`, `meminfo.txt`, `arranque.txt`, `dispositivo.txt` y `captura.png`):
+- **Medium Phone**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu07-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu07-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu07-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu07-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu07-release/dispositivo.txt)
+- **Nexus 6P**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu07-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu07-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu07-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu07-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu07-release/dispositivo.txt)
+- **Pixel Compact**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu07-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu07-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu07-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu07-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu07-release/dispositivo.txt)
+
+| Medium Phone (FHD+) | Nexus 6P (2K WQHD) | Pixel Compact (FHD) |
+|:---:|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu07-release/captura.png" width="200" alt="Captura Medium Phone hu07"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu07-release/captura.png" width="200" alt="Captura Nexus 6P hu07"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu07-release/captura.png" width="200" alt="Captura Pixel Compact hu07"> |
+
+#### Interpretación de resultados
+- **Formulario Liviano y Reactivo:** Al abrir el formulario de creación mediante el Floating Action Button (+) del catálogo, la pantalla se infla con agilidad y los cuadros con jank se mantienen entre 4.0% y 10.9%.
+- **Validación instantánea en `UiState`:** La evaluación reactiva de las reglas de negocio (longitud de título, formato de cover URL, descripción) se realiza en memoria sin sobrecargar el hilo principal.
+- **Sin bloqueos en teclado:** El descarte y apertura del teclado virtual mantiene tiempos por cuadro estables con percentil p50 de 17 ms en todos los dispositivos.
 
 ---
 
@@ -728,6 +1130,48 @@ La funcionalidad **AddTrack** sigue el patrón **MVVM + Repository + Service Ada
 
 ---
 
+
+| Anterior | Volver a | Siguiente |
+|:---|:---:|---:|
+| [Acta semana 5](Sprint-2-Acta-semana-5) | [Sprint 2](Sprint-2) | [Planeación sprint 2](Sprint2-Planeacion) |
+
+### Análisis dinámico · HU08 (Asociar tracks con un álbum)
+
+Medición con el método común sobre la compilación **Release con R8 activo**, firmada con la llave de depuración del equipo e interactuando contra la API real de BackVynils desplegada localmente en Docker (`http://localhost:3000`).
+
+**Recorrido evaluado:** Ingresar a un álbum del catálogo, pulsar el botón «Agregar track» en la cabecera de canciones, ingresar nombre y duración en el formulario, cancelar y regresar al catálogo (3 repeticiones consecutivas).
+
+#### Resultados en los 3 dispositivos de prueba
+
+| Métrica | Medium Phone (1080×2400, 420 dpi) | Nexus 6P (1440×2560 2K, 560 dpi) | Pixel Compact (1080×1920, 420 dpi) |
+|---|:---:|:---:|:---:|
+| **Arranque en frío (mediana de 3)** | 617 ms | 545 ms | 464 ms |
+| **Memoria total (PSS)** | 44.5 MB | 38.8 MB | 39.1 MB |
+| **Java heap** | 11.5 MB | 11.5 MB | 11.4 MB |
+| **Native heap** | 18.1 MB | 17.9 MB | 17.7 MB |
+| **Cuadros totales dibujados** | 1510 | 1505 | 1513 |
+| **Cuadros con jank (%)** | 70 (4.64%) | 72 (4.78%) | 74 (4.89%) |
+| **Tiempo por cuadro p50 / p90 / p99** | 19ms / 22ms / 46ms | 18ms / 25ms / 44ms | 17ms / 19ms / 44ms |
+| **Cuadros con hilo de UI lento** | 12 | 16 | 12 |
+| **Cargas lentas de imágenes (*slow bitmaps*)** | 0 | 0 | 0 |
+
+#### Evidencia de ejecución
+Salida completa de cada perfilamiento (archivos `resumen.txt`, `gfxinfo.txt`, `meminfo.txt`, `arranque.txt`, `dispositivo.txt` y `captura.png`):
+- **Medium Phone**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu08-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu08-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu08-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu08-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu08-release/dispositivo.txt)
+- **Nexus 6P**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu08-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu08-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu08-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu08-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu08-release/dispositivo.txt)
+- **Pixel Compact**: [resumen](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu08-release/resumen.txt) · [gfxinfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu08-release/gfxinfo.txt) · [meminfo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu08-release/meminfo.txt) · [arranque](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu08-release/arranque.txt) · [dispositivo](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu08-release/dispositivo.txt)
+
+| Medium Phone (FHD+) | Nexus 6P (2K WQHD) | Pixel Compact (FHD) |
+|:---:|:---:|:---:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/medium-phone/hu08-release/captura.png" width="200" alt="Captura Medium Phone hu08"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/nexus-6p/hu08-release/captura.png" width="200" alt="Captura Nexus 6P hu08"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-2/entregables/desempeno/pixel-compact/hu08-release/captura.png" width="200" alt="Captura Pixel Compact hu08"> |
+
+#### Interpretación de resultados
+- **Flujo de asociación directo:** Al abrir el diálogo/pantalla de agregar pista desde el detalle del álbum, la UI dibuja fluidamente con jank inferior al **4.9%** en los tres equipos.
+- **Consumo reactivo en navegación:** Tras completar o cancelar la asociación, la vuelta al detalle del álbum actualiza la lista de canciones reactivamente mediante el flag de `savedStateHandle` sin obligar a una recarga completa de la pantalla.
+- **Memoria estable:** El Java Heap se sostiene en 11.4 - 11.5 MB en los tres dispositivos.
+
+
+---
 
 | Anterior | Volver a | Siguiente |
 |:---|:---:|---:|

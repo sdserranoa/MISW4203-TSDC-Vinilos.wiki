@@ -11,9 +11,11 @@ El tema de la iteración 2 es el **desempeño**: buenas prácticas de manejo de 
 | [HU01](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas | Oliver Rodriguez y David Silva |
 | [HU02](#hu02--albumdetail) · Consultar la información detallada de un álbum | Andrés Romero y Santiago Serrano |
 | [HU03](#hu03--artistlist) · Consultar el listado de artistas | David Silva |
-| [HU04](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas | Oliver Rodriguez |
+| [HU04](#hu04--artistdetail) · Consultar el listado de artistas | Andrés Romero |
 | [HU05](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas | Oliver Rodriguez |
 | [HU06](#hu05-y-hu06--coleccionistas) · Consultar la información detallada de coleccionista | Oliver Rodriguez |
+| [HU04](#hu07--albumcreate) · Crear un álbum | Santiago Serrano |
+| [HU08](#hu08--addtrack) · Asociar tracks con un álbum | David Silva |
 
 ---
 
@@ -148,7 +150,8 @@ Estas prácticas mantienen consistencia de rendimiento y patrones con otras func
 
 ----
 
-# Informe Técnico de Micro-optimizaciones — HU04: Detalle de Artista
+## HU04 · ArtistDetail
+## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU04: Detalle de Artista
 
 | dato | Detalle |
 | :--- | :--- |

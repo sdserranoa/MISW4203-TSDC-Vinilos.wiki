@@ -51,6 +51,10 @@ La interfaz de Vinilos está hecha completamente con Jetpack Compose y no usa vi
 | OBJ-01 | Al menos 2 casos automatizados (positivos y negativos) por funcionalidad core, tasa de éxito ≥ 95 % y **cobertura de líneas ≥ 60 %** |
 | OBJ-02 | Al menos 8 pruebas E2E automatizadas con Compose UI Test que pasen en Android 6.0, en el Samsung Galaxy S24 FE y en un emulador API 37|
 | OBJ-03 | Al menos 2 sesiones de pruebas E2E manuales, una de ellas en Android 6.0, con los defectos registrados como issues |
+| OBJ-04 | Evaluar el desempeño de los recorridos de HU01 a HU08 mediante análisis estático con Android Lint y mediciones reproducibles de arranque en frío, memoria y fluidez. Documentar por recorrido las optimizaciones aplicadas, el dispositivo, la versión evaluada, los resultados y sus evidencias. |
+
+
+
 
 ## Niveles y técnicas (pirámide de automatización)
 

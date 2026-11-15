@@ -10,7 +10,9 @@ Esta página resume el documento. Los resultados, el inventario y los defectos e
 
 ## Enfoque de la iteración 2
 
-Según el enunciado del curso, la iteración 2 se concentra en **pruebas E2E automaticas** y **pruebas E2E automatizadas con APIs de automatización de Android** para las historias seleccionadas:
+La estrategia del Sprint 2 contempla pruebas funcionales de HU03 a HU08 y pruebas de regresión de HU01 y HU02. Se emplean pruebas unitarias, de integración, de interfaz en JVM y recorridos instrumentados en Android. La estrategia se complementa con análisis estático y dinámico de desempeño, documentado en [Análisis de desempeño](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint-2-Analisis-de-desempeno).
+
+Las historias seleccionadas:
 
 | Historia | Funcionalidad |
 |---|---|
@@ -21,18 +23,18 @@ Según el enunciado del curso, la iteración 2 se concentra en **pruebas E2E aut
 | [HU07](Inception-Backlog-de-producto#hu07) | Crear un álbum (FC-05) |
 | [HU08](Inception-Backlog-de-producto#hu08) | Asociar tracks con un álbum (FC-06) |
 
-Las pruebas de unidad e integración se mantienen como red de seguridad en CI.*****
+Las pruebas de unidad e integración se mantienen como red de seguridad en CI.
 
 ## Arquitectura bajo prueba
 
 La app sigue MVVM con Repository y Service Adapter; los diagramas de componentes, clases y paquetes están en [Diseño arquitectónico](Diseno-Arquitectonico-Sprint2). Cada nivel de prueba cubre una parte:
 
-| Nivel | Qué cubre |
-|---|---|
-| Unidad | ViewModels (FC-01 - FC-06) |
-| Integración | Contrato JSON de la capa de red y flujos de navegación |
-| UI en JVM | Pantallas y componentes de Jetpack Compose |
-| E2E | Recorrido completo desde la UI hasta la capa de red, con un servicio falso inyectado en `VinilosApi` |
+Nivel | Qué cubre
+-- | --
+Unidad | ViewModels, modelos, repositorios y adaptadores con dependencias controladas o falsas.
+Integración | Serialización de datos y flujos entre navegación, pantallas y capas de la aplicación.
+UI en JVM | Pantallas y componentes Compose mediante Robolectric.
+Instrumentadas | Recorridos desde MainActivity hasta un servicio falso inyectado; no verifican la comunicación con el backend real.
 
 ## Herramienta E2E: Jetpack Compose UI Test sobre Espresso
 
@@ -40,12 +42,14 @@ Las pruebas E2E usan **Jetpack Compose UI Test** (`createAndroidComposeRule`), q
 
 La interfaz de Vinilos está hecha completamente con Jetpack Compose y no usa vistas XML. Los `ViewMatchers` clásicos de Espresso (`onView`, `withId`) no encuentran composables, mientras que Compose UI Test aplica el mismo modelo de Espresso —buscar, actuar y verificar— sobre el árbol semántico (`onNodeWithText`, `onNodeWithContentDescription`, `performClick`, `performScrollTo`, `assertIsDisplayed`).
 
+> **Nota — Estas pruebas se ejecutan en Android con Compose UI Test y un servicio falso. Su aprobación no sustituye la validación manual de la conexión y persistencia con BackVynils.
+
 ## Objetivos
 
 | ID | Objetivo |
 |---|---|
 | OBJ-01 | Al menos 2 casos automatizados (positivos y negativos) por funcionalidad core, tasa de éxito ≥ 95 % y **cobertura de líneas ≥ 60 %** |
-| OBJ-02 | Al menos 8 pruebas E2E automatizadas con Compose UI Test que pasen en Android 6.0, en el Samsung Galaxy S24 FE y en un emulador API 37, antes de la semana 8 |
+| OBJ-02 | Al menos 8 pruebas E2E automatizadas con Compose UI Test que pasen en Android 6.0, en el Samsung Galaxy S24 FE y en un emulador API 37|
 | OBJ-03 | Al menos 2 sesiones de pruebas E2E manuales, una de ellas en Android 6.0, con los defectos registrados como issues |
 
 ## Niveles y técnicas (pirámide de automatización)
@@ -56,6 +60,10 @@ La interfaz de Vinilos está hecha completamente con Jetpack Compose y no usa vi
 | Integración | Caja blanca, positiva y negativa | JUnit 4 + kotlinx.serialization (contrato JSON) y Compose UI Test + Robolectric | OBJ-01 |
 | Sistema (E2E automatizada) | Caja negra, positiva y negativa | Jetpack Compose UI Test + AndroidJUnitRunner/Espresso | OBJ-01, OBJ-02 |
 | Aceptación (E2E manual) | Caja negra, positiva | Escenarios guiados contra la API BackVynils real | OBJ-03 |
+| UI en JVM | Interacción y verificación de pantallas y componentes | Compose UI Test + Robolectric | OBJ-01 |
+
+
+
 
 ## Entornos de ejecución
 
@@ -83,8 +91,8 @@ La interfaz de Vinilos está hecha completamente con Jetpack Compose y no usa vi
 | R-01 | Pruebas inestables (*flaky*) | Esperas de Compose UI Test en lugar de tiempos fijos, servicio falso para aislar la red, hasta 3 ejecuciones por suite |
 | R-02 | Fragilidad ante cambios de UI | Selectores semánticos |
 | R-03 | Curva de aprendizaje | Codelabs del curso y documentación oficial |
-| R-04 | Carga académica del equipo | Priorizar FC-01 y FC-02; criterios de suspensión |
-| R-05 | Fallos propios de Android 6.0 | Suite E2E y sesión manual en el emulador con Android 6.0 antes de cada release. **Se materializó:** defecto D-01 |
+| R-04 | Carga académica del equipo | Priorizar FC-03 a FC-05; criterios de suspensión |
+| R-05 | Fallos propios de Android 6.0 | Suite E2E y sesión manual en el emulador con Android 6.0 antes de cada release. **Se materializó:** defecto D-01 y documentación |
 | R-06 | Inestabilidad de los emuladores | Arranque en frío, `am instrument`, hasta 3 corridas y confirmación en el teléfono físico |
 
 ## Criterios de finalización
@@ -94,8 +102,10 @@ La interfaz de Vinilos está hecha completamente con Jetpack Compose y no usa vi
 - Mínimo 2 sesiones E2E manuales, una en Android 6.0.
 - Sin defectos de severidad Alta abiertos y todos los defectos registrados como issues.
 
+> **Nota — El cumplimiento se verificará con los reportes de pruebas JVM y cobertura, los resultados instrumentados por dispositivo, las evidencias de las sesiones manuales y los issues de defectos.
+
 ---
 
 | Anterior | Volver a | Siguiente |
 |:---|:---:|---:|
-| [Diseño arquitectónico](Diseno-Arquitectonico-Sprint1) | [Sprint 1](Sprint-1) | [Artefactos de prueba](Sprint-1-Artefactos-de-prueba) |
+| [Diseño arquitectónico](Diseno-Arquitectonico-Sprint2) | [Sprint 2](Sprint-2) | [Artefactos de prueba](Sprint-2-Artefactos-de-prueba) |

@@ -14,7 +14,7 @@ El tema de la iteración 2 es el **desempeño**: buenas prácticas de manejo de 
 | [HU04](#hu04--artistdetail) · Consultar el listado de artistas | Andrés Romero |
 | [HU05](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas | Oliver Rodriguez |
 | [HU06](#hu05-y-hu06--coleccionistas) · Consultar la información detallada de coleccionista | Oliver Rodriguez |
-| [HU04](#hu07--albumcreate) · Crear un álbum | Santiago Serrano |
+| [HU07](#hu07--albumcreate) · Crear un álbum | Santiago Serrano |
 | [HU08](#hu08--addtrack) · Asociar tracks con un álbum | David Silva |
 
 ---
@@ -59,14 +59,18 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ---
 
-## HU03 · ArtistList
-## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU03: Listado de Artistas (ArtistList)
+## HU01 · AlbumList
+## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU01: Consultar catálogo de álbumes
 
-| Dato | Detalle |
-| :--- | :--- |
-| **Historia de Usuario** | **HU03**: Consultar listado de artistas (músicos y bandas) |
-| **Alcance** | `ArtistListScreen`, `ArtistListViewModel`, `ArtistListUiState`, `ArtistRepository`, `ArtistServiceAdapter`, `ArtistCard`, `GlideImage` |
-| **Fuente** | Código actual del repositorio |
+---
+
+## HU02 · AlbumDetail
+## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU02: Consultar la información detallada de un álbum
+
+---
+
+## HU03 · ArtistList
+## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU03: Listado de Artistas
 
 ## 1. Resumen
 
@@ -152,12 +156,6 @@ Estas prácticas mantienen consistencia de rendimiento y patrones con otras func
 
 ## HU04 · ArtistDetail
 ## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU04: Detalle de Artista
-
-| dato | Detalle |
-| :--- | :--- |
-| **Historia de Usuario** | **HU04**: Detalle de Artista / Músico y Agrupación Musical |
-| **Rama Git** | `feature/HU04-detalle-artista` |
-| **Autor** | Andres Romero (`ae.romeror1@uniandes.edu.co`) |
 
 ---
 
@@ -375,9 +373,6 @@ La auditoría de análisis estático (Android Lint) identificó recursos vectori
 
 ---
 
-
----
-
 ## HU05 y HU06 · Coleccionistas
 
 Las dos historias forman el módulo de coleccionistas: el listado con búsqueda y paginación (HU05) y el detalle con perfil, álbumes, artistas favoritos y comentarios (HU06). Comparten el Service Adapter, el repositorio y el modelo, así que se analizan juntas.
@@ -543,7 +538,15 @@ En el Nexus 6P (pantalla pequeña), la tarjeta del primer artista del detalle de
 
 ---
 
+## HU07 · AlbumCreate
+## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU07: Crear un álbum
 
+---
+
+## HU08 · AddTrack
+## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU08: Asociar tracks con un álbum
+
+---
 
 
 | Anterior | Volver a | Siguiente |

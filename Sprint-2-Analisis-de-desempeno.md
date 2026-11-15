@@ -8,7 +8,7 @@ El tema de la iteración 2 es el **desempeño**: buenas prácticas de manejo de 
 
 | Historia | Responsable |
 |---|---|
-| [HU01](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas | Oliver Rodriguez y David Silva |
+| [HU01](#hu01--albumlist) · Consultar catálogo de álbumes | Oliver Rodriguez y David Silva |
 | [HU02](#hu02--albumdetail) · Consultar la información detallada de un álbum | Andrés Romero y Santiago Serrano |
 | [HU03](#hu03--artistlist) · Consultar el listado de artistas | David Silva |
 | [HU04](#hu04--artistdetail) · Consultar el listado de artistas | Andrés Romero |

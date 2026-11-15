@@ -53,6 +53,323 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ---
 
+# Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU03: Listado de Artistas (ArtistList)
+
+| Dato | Detalle |
+| :--- | :--- |
+| **Historia de Usuario** | **HU03**: Consultar listado de artistas (músicos y bandas) |
+| **Alcance** | `ArtistListScreen`, `ArtistListViewModel`, `ArtistListUiState`, `ArtistRepository`, `ArtistServiceAdapter`, `ArtistCard`, `GlideImage` |
+| **Fuente** | Código actual del repositorio |
+
+## 1. Resumen
+
+La funcionalidad **ArtistList** implementa el patrón **MVVM + Repository + Service Adapter** con carga concurrente de músicos y bandas, filtrado/paginación fuera del hilo principal y renderizado eficiente en Compose. El consumo de imágenes se apoya en `GlideImage` con downsampling, caché y liberación de recursos, reduciendo memoria y latencia percibida en el catálogo.
+
+## 2. Corrutinas, concurrencia y prevención de ANR
+
+### 2.1. Carga de catálogo en paralelo y mapeo fuera de UI
+- **`ArtistRepository.getArtists()`** usa `coroutineScope` + `async` para obtener músicos y bandas en paralelo:
+  - `async { serviceAdapter.getMusicians() }`
+  - `async { serviceAdapter.getAllBands() }`
+- Tras `await()`, la consolidación y transformación a `Performer` se ejecuta en `withContext(defaultDispatcher)` (por defecto `Dispatchers.Default`), evitando trabajo de mapeo en el hilo principal.
+- **`RetrofitArtistServiceAdapter`** ejecuta cada llamada de red en `withContext(ioDispatcher)` (`Dispatchers.IO` por defecto), desacoplando I/O de cómputo y UI.
+
+### 2.2. Filtrado y paginación cancelables en el ViewModel
+- **`ArtistListViewModel`** inyecta `defaultDispatcher` y mantiene `pageJob` para cancelar recálculos previos:
+  - `loadArtists()`, `onFilterTypeChange(...)`, `onSearchQueryChange(...)` y `showPage(...)` cancelan `pageJob` antes de iniciar un nuevo trabajo.
+- El filtrado por texto/tipo y el cálculo de la sublista paginada se realizan en `withContext(defaultDispatcher)` (`computePage`).
+- `onSearchQueryChange(...)` actualiza el estado visible con la consulta y recalcula la página 1 en background, mejorando respuesta ante escritura rápida.
+- Se preserva `CancellationException` en la carga para no interferir con la cancelación estructurada.
+
+**Beneficio:** latencia de carga reducida por concurrencia de red, menor riesgo de ANR y descarte de cómputo obsoleto en interacciones frecuentes (búsqueda/filtros/paginación).
+\## 3. MVVM, Repository y Service Adapter
+
+### 3.1. Separación de capas
+- **View (`ArtistListScreen.kt`)**: UI declarativa con `Scaffold`, búsqueda, filtros (`ArtistFilterType`), lista paginada y barra de paginación; consume `uiState` vía `collectAsStateWithLifecycle()`.
+- **ViewModel (`ArtistListViewModel.kt`)**: estado en `StateFlow<ArtistListUiState>`, control de búsqueda/filtro/paginación y reglas de presentación (p. ej. mensaje vacío contextual).
+- **UiState (`ArtistListUiState.kt`)**: `Loading`, `Empty`, `Error`, `Success(...)` con metadatos y flags de navegación (`hasPreviousPage`, `hasNextPage`).
+- **Repository (`ArtistRepository.kt`)**: consolida fuentes remotas y aplica transformaciones/ensamblado en `defaultDispatcher`.
+- **Service Adapter (`ArtistServiceAdapter` / `RetrofitArtistServiceAdapter`)**: contrato de acceso a API (músicos, bandas, premios, coleccionistas) y ejecución en `Dispatchers.IO`.
+
+### 3.2. Modelado para consumo eficiente en UI
+- El catálogo se maneja como `List<Performer>` unificado (músicos y bandas), simplificando el renderizado y el filtrado.
+- `Performer` incluye propiedades derivadas (`isBand`, `performerType`, `featuredAlbum`, `year`, `shortDescription`) que evitan repetir lógica de presentación en la vista.
+
+## 4. Micro-optimizaciones de filtrado, paginación y listas
+
+### 4.1. Paginación por vista (`subList`)
+- `pageOf(...)` calcula filtrado y paginación en una función pura de apoyo:
+  - filtro por tipo (`ALL`, `BANDS`, `MUSICIANS`) y por nombre (`trim`, `contains(ignoreCase = true)`),
+  - cálculo de `totalPages` y página segura,
+  - retorno de la página con `filtered.subList(fromIndex, min(fromIndex + PAGE_SIZE, filtered.size))`, evitando copias de los elementos mostrados.
+
+### 4.2. `LazyColumn` con claves y tipos de contenido
+- `ArtistListContent` usa `LazyColumn` con estado `rememberSaveable(saver = LazyListState.Saver)`.
+- Elementos con `contentType` para reutilización: `"artist"`, `"empty"`, `"pagination"`.
+- Ítems de artista con clave estable: `items(items = state.artists, key = { it.id }, contentType = { "artist" })`.
+- Cambio de página ejecuta scroll al inicio (`listState.scrollToItem(0)`), evitando estados de scroll inconsistentes.
+
+**Beneficio:** menor presión de memoria en paginación y mejor reciclaje/rendimiento de composición en listas.
+
+## 5. Optimización de imágenes y caché (Glide)
+
+### 5.1. Tarjetas de artista (`ArtistCard`)
+- Las imágenes se cargan con `GlideImage` usando el retrato normalizado del artista (`performer.normalizedImage`).
+- Se solicita decodificación acotada: `overrideWidthPx = 240`, `overrideHeightPx = 240`, adecuada al tamaño del avatar circular en la tarjeta.
+- Se proveen `placeholderRes` y `errorRes` específicos, evitando estados visuales inconsistentes durante carga/fallo.
+
+### 5.2. Componente `GlideImage` y prevención de fugas
+- Uso de caché de Glide (memoria LRU y disco, estrategia por defecto `DiskCacheStrategy.ALL`).
+- `DownsampleStrategy.CENTER_INSIDE` + `override(...)` para reducir tamaño de bitmaps en memoria.
+- `DisposableEffect` limpia el target al desmontar el composable (`Glide.with(context).clear(target)`), ayudando a reciclar recursos.
+- Filtrado temprano de `model` nulo/vacío para no invocar innecesariamente la canalización de carga.
+- Exposición de `contentDescription` en semántica para accesibilidad y pruebas.
+
+## 6. Optimizaciones adicionales en el dominio de artistas (repositorio)
+
+Aunque el foco de HU03 es el listado, `ArtistRepository` incluye mejoras de desempeño reutilizables en el dominio:
+- **Índice hash para premios (`associateBy`)** en detalle de artista, reduciendo búsquedas repetidas al resolver premios.
+- **Proyección en un solo paso (`mapNotNull`)** para relaciones derivadas (p. ej. bandas relacionadas), evitando colecciones intermedias innecesarias.
+- **Carga concurrente** de recursos complementarios en detalle (`async`/`await`) con tolerancia a fallos parciales en fuentes auxiliares.
+
+Estas prácticas mantienen consistencia de rendimiento y patrones con otras funcionalidades.
+
+## 7. Impacto esperado
+
+- **Carga más rápida del catálogo**: petición paralela de músicos y bandas.
+- **UI fluida**: filtrado/paginación en `Dispatchers.Default`, I/O en `Dispatchers.IO`.
+- **Menor trabajo obsoleto**: cancelación de jobs ante cambios de búsqueda/filtro/página.
+- **Menor uso de memoria y mejor scroll**: `subList`, claves/contentType en lista, imágenes con downsampling y limpieza de targets Glide.
+
+----
+
+# Informe Técnico de Micro-optimizaciones — HU04: Detalle de Artista
+
+| dato | Detalle |
+| :--- | :--- |
+| **Historia de Usuario** | **HU04**: Detalle de Artista / Músico y Agrupación Musical |
+| **Rama Git** | `feature/HU04-detalle-artista` |
+| **Autor** | Andres Romero (`ae.romeror1@uniandes.edu.co`) |
+
+---
+
+## 1. Micro-optimizaciones
+
+### 1.1. Concurrencia de Corrutinas: Consultas Paralelas no Bloqueantes
+
+#### Diagnóstico
+Para armar la ficha consolidada de un artista (HU04), la aplicación requiere consultar cuatro endpoints independientes:
+1. El detalle del músico o banda (`/musicians/{id}` o `/bands/{id}`).
+2. La lista completa de bandas para identificar agrupaciones relacionadas (`/bands`).
+3. El catálogo general de galardones (`/prizes`).
+4. La lista de coleccionistas para identificar seguidores del artista (`/collectors`).
+
+La ejecución secuencial tradicional generaba una latencia agregada acumulativa:
+$$\text{Latencia Total} = T_{\text{artista}} + T_{\text{bandas}} + T_{\text{premios}} + T_{\text{coleccionistas}} = \sum_{i=1}^{4} T_i$$
+
+Se reestructuraron los métodos `fetchMusicianDetail` y `fetchBandDetail` en `ArtistRepository.kt` utilizando `coroutineScope` y llamadas concurrentes con `async`:
+
+```kotlin
+// [data/repository/ArtistRepository.kt]
+suspend fun getArtistDetail(id: Int, isBandHint: Boolean? = null): ArtistDetail = withContext(ioDispatcher) {
+    when (isBandHint) {
+        true -> fetchBandDetail(id)
+        false -> {
+            try { fetchMusicianDetail(id) } catch (_: Exception) { fetchBandDetail(id) }
+        }
+        null -> {
+            try { fetchMusicianDetail(id) } catch (_: Exception) { fetchBandDetail(id) }
+        }
+    }
+}
+
+private suspend fun fetchMusicianDetail(musicianId: Int): ArtistDetail = coroutineScope {
+    // Lanzamiento concurrente de las 4 peticiones a la API
+    val musicianDeferred = async { serviceAdapter.getMusician(musicianId) }
+    val allBandsDeferred = async {
+        try { serviceAdapter.getAllBands() } catch (_: Exception) { emptyList() }
+    }
+    val allPrizesDeferred = async {
+        try { serviceAdapter.getPrizes() } catch (_: Exception) { emptyList() }
+    }
+    val allCollectorsDeferred = async {
+        try { serviceAdapter.getCollectors() } catch (_: Exception) { emptyList() }
+    }
+
+    // Espera simultánea de resultados
+    val musician = musicianDeferred.await()
+    val allBands = allBandsDeferred.await()
+    val allPrizes = allPrizesDeferred.await()
+    val allCollectors = allCollectorsDeferred.await()
+    ...
+}
+```
+
+### 1.2. Complejidad Algorítmica $O(1)$ y Eliminación de Listas Intermedias
+
+#### Diagnóstico
+En la transformación de respuestas de red al modelo de dominio existían dos ineficiencias computacionales:
+1. **Búsqueda lineal anidada $O(M \times P)$:** Para resolver la información descriptiva de cada premio otorgado ($M$), se recorría la lista completa de premios ($P$) con `allPrizes.firstOrNull { it.id == pp.id }`.
+2. **Doble colección intermedia:** La búsqueda de bandas relacionadas encadenaba `.filter { ... }.map { ... }`, instanciando dos listas en memoria por cada consulta.
+
+```kotlin
+// [data/repository/ArtistRepository.kt]
+
+// 1. Indexación Hash O(1) de premios mediante associateBy
+val prizesById = if (allPrizes.isEmpty()) emptyMap() else allPrizes.associateBy { it.id }
+
+val prizes = musician.performerPrizes.map { pp ->
+    val prizeInfo = prizesById[pp.id] // Acceso O(1) en tabla Hash
+    ArtistPrizeItem(
+        id = pp.id,
+        name = prizeInfo?.name ?: "Reconocimiento Musical",
+        organization = prizeInfo?.organization ?: "",
+        premiationDate = pp.premiationDate,
+        description = prizeInfo?.description ?: "",
+    )
+}
+
+// 2. Proyección en un solo paso con mapNotNull (elimina asignaciones intermedias)
+val relatedBands = if (allBands.isEmpty()) {
+    emptyList()
+} else {
+    allBands.mapNotNull { band ->
+        if (band.musicians.any { it.id == musicianId }) {
+            Performer(
+                id = band.id,
+                name = band.name,
+                image = band.image,
+                description = band.description,
+                creationDate = band.creationDate,
+            )
+        } else null
+    }
+}
+```
+
+### 1.3. Estabilidad y Puntos de Salto en Compose (`@Immutable`)
+
+#### Diagnóstico
+El compilador de Jetpack Compose clasifica a cualquier clase de datos que contenga propiedades de tipo `List<T>` como **inestable** (*unstable*), debido a que en Kotlin la interfaz `List` puede respaldarse por una implementación mutable en tiempo de ejecución. 
+
+Como consecuencia, composables que recibían `ArtistDetail` o `ArtistDetailUiState` no eran omitibles (*non-skippable*): cada cambio local de estado (como alternar el botón de favoritos o desplegar la biografía) forzaba la recomposición total de la jerarquía de vistas.
+
+
+```kotlin
+// [model/ArtistDetail.kt] y [ui/screens/artistdetail/ArtistDetailUiState.kt]
+
+@Immutable
+data class ArtistDetail(
+    val id: Int,
+    val name: String,
+    val image: String = "",
+    val description: String = "",
+    val birthDate: String = "",
+    val creationDate: String = "",
+    val isBand: Boolean = creationDate.isNotBlank(),
+    val albums: List<Album> = emptyList(),
+    val relatedBands: List<Performer> = emptyList(),
+    val members: List<Performer> = emptyList(),
+    val prizes: List<ArtistPrizeItem> = emptyList(),
+    val collectors: List<Collector> = emptyList(),
+)
+
+@Immutable
+data class ArtistPrizeItem(...)
+
+@Immutable
+sealed interface ArtistDetailUiState {
+    @Immutable data object Loading : ArtistDetailUiState
+    @Immutable data object Error : ArtistDetailUiState
+    @Immutable data class Success(
+        val artist: ArtistDetail,
+        val isFavorite: Boolean = false,
+    ) : ArtistDetailUiState
+}
+```
+
+### 1.4. Precompilación de Expresiones Regulares y Valores Precalculados
+
+#### Diagnóstico
+La sanitización de URLs de miniaturas de Wikimedia Commons (`/thumb/`) se ejecutaba mediante una expresión regular declarada dentro de un getter dinámico:
+
+```kotlin
+// ANTES: Compilaba el autómata de la regex en CADA lectura del getter
+val normalizedImage: String
+    get() {
+        if (image.contains("upload.wikimedia.org") && image.contains("/thumb/")) {
+            return image.replace(Regex("/thumb/(.+)/[^/]+$"), "/$1")
+        }
+        return image
+    }
+```
+
+Cada lectura compilaba un nuevo `Pattern` de Java. Igualmente, `formattedDate` y `year` realizaban subcadenas (`take(10)` y `take(4)`) recurrentemente.
+
+
+```kotlin
+// [model/ArtistDetail.kt]
+
+// Expresión regular compilada una sola vez a nivel de archivo
+private val WIKIMEDIA_THUMB_REGEX = Regex("/thumb/(.+)/[^/]+$")
+
+@Immutable
+data class ArtistDetail(...) {
+    // Calculado una única vez durante la construcción del modelo
+    val normalizedImage: String = if (image.contains("upload.wikimedia.org") && image.contains("/thumb/")) {
+        image.replace(WIKIMEDIA_THUMB_REGEX, "/$1")
+    } else {
+        image
+    }
+
+    val dateLabel: String = if (isBand) "Creación" else "Nacimiento"
+    val formattedDate: String = (if (isBand) creationDate else birthDate).take(10)
+}
+
+@Immutable
+data class ArtistPrizeItem(...) {
+    val year: String = premiationDate.take(4).ifBlank { "" }
+}
+```
+
+### 1.5. Caching y Remuestreo de Imágenes con Glide (`GlideImage`)
+
+#### Diagnóstico
+Las imágenes remotas de artistas y carátulas de discos suelen tener resoluciones nativas de $800 \times 800$ hasta $1600 \times 1200$ píxeles. Decodificar un bitmap ARGB_8888 de $800 \times 800$ píxeles en memoria consume:
+$$\text{RAM} = 800 \times 800 \times 4\text{ bytes} \approx 2.56\text{ MB por imagen}$$
+Mostrar varios avatares y carátulas simultáneamente podía elevar el consumo del Bitmap Heap por encima de los 30-50 MB en una sola pantalla.
+
+
+1. **Módulo de Caché en Disco y Memoria (`VinilosGlideModule.kt`)**:
+   * Asignación de un caché en disco dedicado de **100 MB** (`vinilos_glide_cache`) mediante `InternalCacheDiskCacheFactory`.
+   * Estrategia de caché completa `DiskCacheStrategy.ALL` (almacena tanto el archivo fuente descargado como la versión reescalada).
+   * Conexión con `VinilosApi.httpClient` para reutilizar la infraestructura TLS y conexiones OkHttp compartidas.
+2. **Componente Composable con Downsampling y Reciclaje (`GlideImage.kt`)**:
+   * Downsampling inteligente en decodificación: `DownsampleStrategy.CENTER_INSIDE`.
+   * Parámetros `override(overrideWidthPx, overrideHeightPx)`:
+     * **Hero Avatar:** $350 \times 350\text{ px}$ ($\approx 0.49\text{ MB}$, ahorro del $\approx 81\%$).
+     * **Integrantes de banda:** $180 \times 180\text{ px}$ ($\approx 0.13\text{ MB}$, ahorro del $\approx 95\%$).
+     * **Carátulas de vinilos asociados:** $350 \times 350\text{ px}$.
+   * **Liberación garantizada en Compose**: Se integró `DisposableEffect(model)` con llamada a `Glide.with(context).clear(target)` en `onDispose`, devolviendo la memoria del bitmap al `LruBitmapPool` inmediatamente cuando el composable se desvincula.
+
+### 1.6. Eliminación Segura de Recursos Huérfanos (*Dead Resource Stripping*)
+
+#### Diagnóstico
+La auditoría de análisis estático (Android Lint) identificó recursos vectoriales XML y definiciones de colores heredadas de plantillas de Android Studio que no tenían ninguna referencia activa en el proyecto.
+
+#### Implementación
+* **Eliminación de Drawables Inutilizados:**
+  * `ic_bookmark_border.xml` (9 líneas eliminadas).
+  * `ic_clear.xml` (10 líneas eliminadas).
+  * `ic_launcher_background.xml` (170 líneas de vectores de fondo eliminadas).
+* **Purga de Colores Legados (`res/values/colors.xml`)**:
+  * Eliminación de `purple_200`, `purple_500`, `purple_700`, `teal_200`, `teal_700`, `black` y `white`, conservando exclusivamente la paleta oficial del proyecto (`vinilos_background` y tonos ámbar).
+
+---
+
+
+---
+
 ## HU05 y HU06 · Coleccionistas
 
 Las dos historias forman el módulo de coleccionistas: el listado con búsqueda y paginación (HU05) y el detalle con perfil, álbumes, artistas favoritos y comentarios (HU06). Comparten el Service Adapter, el repositorio y el modelo, así que se analizan juntas.
@@ -217,271 +534,7 @@ En el Nexus 6P (pantalla pequeña), la tarjeta del primer artista del detalle de
 | Recorrido manual con la API real | Listado → detalle → artista favorito → volver, sin errores |
 
 ---
----
-layout: default
-title: "Informe Técnico de Micro-optimizaciones — HU04: Detalle de Artista"
-description: "Informe de ingeniería sobre las micro-optimizaciones, concurrencia de corrutinas, gestión de memoria, caché con Glide y pruebas E2E para la HU04, basado en el commit 0d60610."
-date: 2026-11-10
-author: "Andres Romero"
-commit: "0d60610b1fa102ebeb9ccc9fd5f611c3bab11638"
-branch: "feature/HU04-detalle-artista"
-tags:
-  - android
-  - jetpack-compose
-  - coroutines
-  - glide
-  - micro-optimizations
-  - performance
----
 
-# Informe Técnico de Micro-optimizaciones — HU04: Detalle de Artista
-
-| dato | Detalle |
-| :--- | :--- |
-| **Historia de Usuario** | **HU04**: Detalle de Artista / Músico y Agrupación Musical |
-| **Rama Git** | `feature/HU04-detalle-artista` |
-| **Autor** | Andres Romero (`ae.romeror1@uniandes.edu.co`) |
-
----
-
-## 1. Micro-optimizaciones
-
-### 1.1. Concurrencia de Corrutinas: Consultas Paralelas no Bloqueantes
-
-#### Diagnóstico
-Para armar la ficha consolidada de un artista (HU04), la aplicación requiere consultar cuatro endpoints independientes:
-1. El detalle del músico o banda (`/musicians/{id}` o `/bands/{id}`).
-2. La lista completa de bandas para identificar agrupaciones relacionadas (`/bands`).
-3. El catálogo general de galardones (`/prizes`).
-4. La lista de coleccionistas para identificar seguidores del artista (`/collectors`).
-
-La ejecución secuencial tradicional generaba una latencia agregada acumulativa:
-$$\text{Latencia Total} = T_{\text{artista}} + T_{\text{bandas}} + T_{\text{premios}} + T_{\text{coleccionistas}} = \sum_{i=1}^{4} T_i$$
-
-Se reestructuraron los métodos `fetchMusicianDetail` y `fetchBandDetail` en `ArtistRepository.kt` utilizando `coroutineScope` y llamadas concurrentes con `async`:
-
-```kotlin
-// [data/repository/ArtistRepository.kt]
-suspend fun getArtistDetail(id: Int, isBandHint: Boolean? = null): ArtistDetail = withContext(ioDispatcher) {
-    when (isBandHint) {
-        true -> fetchBandDetail(id)
-        false -> {
-            try { fetchMusicianDetail(id) } catch (_: Exception) { fetchBandDetail(id) }
-        }
-        null -> {
-            try { fetchMusicianDetail(id) } catch (_: Exception) { fetchBandDetail(id) }
-        }
-    }
-}
-
-private suspend fun fetchMusicianDetail(musicianId: Int): ArtistDetail = coroutineScope {
-    // Lanzamiento concurrente de las 4 peticiones a la API
-    val musicianDeferred = async { serviceAdapter.getMusician(musicianId) }
-    val allBandsDeferred = async {
-        try { serviceAdapter.getAllBands() } catch (_: Exception) { emptyList() }
-    }
-    val allPrizesDeferred = async {
-        try { serviceAdapter.getPrizes() } catch (_: Exception) { emptyList() }
-    }
-    val allCollectorsDeferred = async {
-        try { serviceAdapter.getCollectors() } catch (_: Exception) { emptyList() }
-    }
-
-    // Espera simultánea de resultados
-    val musician = musicianDeferred.await()
-    val allBands = allBandsDeferred.await()
-    val allPrizes = allPrizesDeferred.await()
-    val allCollectors = allCollectorsDeferred.await()
-    ...
-}
-```
-
-> [!NOTE]
-> **Beneficio:** La latencia percibida se reduce de la suma de tiempos a únicamente el tiempo de la petición más lenta:
-> $$\text{Latencia Optimizada} = \max(T_{\text{artista}}, T_{\text{bandas}}, T_{\text{premios}}, T_{\text{coleccionistas}})$$
-> Adicionalmente, `withContext(ioDispatcher)` garantiza que ninguna operación de red ni decodificación JSON ocurra en el hilo principal (*Main Thread*).
-
----
-
-### 1.2. Complejidad Algorítmica $O(1)$ y Eliminación de Listas Intermedias
-
-#### Diagnóstico
-En la transformación de respuestas de red al modelo de dominio existían dos ineficiencias computacionales:
-1. **Búsqueda lineal anidada $O(M \times P)$:** Para resolver la información descriptiva de cada premio otorgado ($M$), se recorría la lista completa de premios ($P$) con `allPrizes.firstOrNull { it.id == pp.id }`.
-2. **Doble colección intermedia:** La búsqueda de bandas relacionadas encadenaba `.filter { ... }.map { ... }`, instanciando dos listas en memoria por cada consulta.
-
-```kotlin
-// [data/repository/ArtistRepository.kt]
-
-// 1. Indexación Hash O(1) de premios mediante associateBy
-val prizesById = if (allPrizes.isEmpty()) emptyMap() else allPrizes.associateBy { it.id }
-
-val prizes = musician.performerPrizes.map { pp ->
-    val prizeInfo = prizesById[pp.id] // Acceso O(1) en tabla Hash
-    ArtistPrizeItem(
-        id = pp.id,
-        name = prizeInfo?.name ?: "Reconocimiento Musical",
-        organization = prizeInfo?.organization ?: "",
-        premiationDate = pp.premiationDate,
-        description = prizeInfo?.description ?: "",
-    )
-}
-
-// 2. Proyección en un solo paso con mapNotNull (elimina asignaciones intermedias)
-val relatedBands = if (allBands.isEmpty()) {
-    emptyList()
-} else {
-    allBands.mapNotNull { band ->
-        if (band.musicians.any { it.id == musicianId }) {
-            Performer(
-                id = band.id,
-                name = band.name,
-                image = band.image,
-                description = band.description,
-                creationDate = band.creationDate,
-            )
-        } else null
-    }
-}
-```
-
-> [!IMPORTANT]
-> * **Complejidad de Premios:** Reducida de $O(M \times P)$ a $O(P + M)$.
-> * **Consumo de Heap:** Reducción del **50% en las asignaciones de colecciones** al proyectar agrupaciones relacionadas.
-
----
-
-### 1.3. Estabilidad y Puntos de Salto en Compose (`@Immutable`)
-
-#### Diagnóstico
-El compilador de Jetpack Compose clasifica a cualquier clase de datos que contenga propiedades de tipo `List<T>` como **inestable** (*unstable*), debido a que en Kotlin la interfaz `List` puede respaldarse por una implementación mutable en tiempo de ejecución. 
-
-Como consecuencia, composables que recibían `ArtistDetail` o `ArtistDetailUiState` no eran omitibles (*non-skippable*): cada cambio local de estado (como alternar el botón de favoritos o desplegar la biografía) forzaba la recomposición total de la jerarquía de vistas.
-
-
-```kotlin
-// [model/ArtistDetail.kt] y [ui/screens/artistdetail/ArtistDetailUiState.kt]
-
-@Immutable
-data class ArtistDetail(
-    val id: Int,
-    val name: String,
-    val image: String = "",
-    val description: String = "",
-    val birthDate: String = "",
-    val creationDate: String = "",
-    val isBand: Boolean = creationDate.isNotBlank(),
-    val albums: List<Album> = emptyList(),
-    val relatedBands: List<Performer> = emptyList(),
-    val members: List<Performer> = emptyList(),
-    val prizes: List<ArtistPrizeItem> = emptyList(),
-    val collectors: List<Collector> = emptyList(),
-)
-
-@Immutable
-data class ArtistPrizeItem(...)
-
-@Immutable
-sealed interface ArtistDetailUiState {
-    @Immutable data object Loading : ArtistDetailUiState
-    @Immutable data object Error : ArtistDetailUiState
-    @Immutable data class Success(
-        val artist: ArtistDetail,
-        val isFavorite: Boolean = false,
-    ) : ArtistDetailUiState
-}
-```
-
-> [!TIP]
-> Al anotar contractualmente los modelos con `@Immutable`, el compilador de Compose genera código de omisión inteligente (*smart recomposition skips*): si las referencias de entrada no han cambiado, Compose reutiliza el resultado previo del slot table sin re-ejecutar el cuerpo del composable.
-
----
-
-### 1.4. Precompilación de Expresiones Regulares y Valores Precalculados
-
-#### Diagnóstico
-La sanitización de URLs de miniaturas de Wikimedia Commons (`/thumb/`) se ejecutaba mediante una expresión regular declarada dentro de un getter dinámico:
-
-```kotlin
-// ANTES: Compilaba el autómata de la regex en CADA lectura del getter
-val normalizedImage: String
-    get() {
-        if (image.contains("upload.wikimedia.org") && image.contains("/thumb/")) {
-            return image.replace(Regex("/thumb/(.+)/[^/]+$"), "/$1")
-        }
-        return image
-    }
-```
-
-Cada lectura compilaba un nuevo `Pattern` de Java. Igualmente, `formattedDate` y `year` realizaban subcadenas (`take(10)` y `take(4)`) recurrentemente.
-
-
-```kotlin
-// [model/ArtistDetail.kt]
-
-// Expresión regular compilada una sola vez a nivel de archivo
-private val WIKIMEDIA_THUMB_REGEX = Regex("/thumb/(.+)/[^/]+$")
-
-@Immutable
-data class ArtistDetail(...) {
-    // Calculado una única vez durante la construcción del modelo
-    val normalizedImage: String = if (image.contains("upload.wikimedia.org") && image.contains("/thumb/")) {
-        image.replace(WIKIMEDIA_THUMB_REGEX, "/$1")
-    } else {
-        image
-    }
-
-    val dateLabel: String = if (isBand) "Creación" else "Nacimiento"
-    val formattedDate: String = (if (isBand) creationDate else birthDate).take(10)
-}
-
-@Immutable
-data class ArtistPrizeItem(...) {
-    val year: String = premiationDate.take(4).ifBlank { "" }
-}
-```
-
----
-
-### 1.5. Caching y Remuestreo de Imágenes con Glide (`GlideImage`)
-
-#### Diagnóstico
-Las imágenes remotas de artistas y carátulas de discos suelen tener resoluciones nativas de $800 \times 800$ hasta $1600 \times 1200$ píxeles. Decodificar un bitmap ARGB_8888 de $800 \times 800$ píxeles en memoria consume:
-$$\text{RAM} = 800 \times 800 \times 4\text{ bytes} \approx 2.56\text{ MB por imagen}$$
-Mostrar varios avatares y carátulas simultáneamente podía elevar el consumo del Bitmap Heap por encima de los 30-50 MB en una sola pantalla.
-
-
-1. **Módulo de Caché en Disco y Memoria (`VinilosGlideModule.kt`)**:
-   * Asignación de un caché en disco dedicado de **100 MB** (`vinilos_glide_cache`) mediante `InternalCacheDiskCacheFactory`.
-   * Estrategia de caché completa `DiskCacheStrategy.ALL` (almacena tanto el archivo fuente descargado como la versión reescalada).
-   * Conexión con `VinilosApi.httpClient` para reutilizar la infraestructura TLS y conexiones OkHttp compartidas.
-2. **Componente Composable con Downsampling y Reciclaje (`GlideImage.kt`)**:
-   * Downsampling inteligente en decodificación: `DownsampleStrategy.CENTER_INSIDE`.
-   * Parámetros `override(overrideWidthPx, overrideHeightPx)`:
-     * **Hero Avatar:** $350 \times 350\text{ px}$ ($\approx 0.49\text{ MB}$, ahorro del $\approx 81\%$).
-     * **Integrantes de banda:** $180 \times 180\text{ px}$ ($\approx 0.13\text{ MB}$, ahorro del $\approx 95\%$).
-     * **Carátulas de vinilos asociados:** $350 \times 350\text{ px}$.
-   * **Liberación garantizada en Compose**: Se integró `DisposableEffect(model)` con llamada a `Glide.with(context).clear(target)` en `onDispose`, devolviendo la memoria del bitmap al `LruBitmapPool` inmediatamente cuando el composable se desvincula.
-
----
-
-### 1.6. Eliminación Segura de Recursos Huérfanos (*Dead Resource Stripping*)
-
-#### Diagnóstico
-La auditoría de análisis estático (Android Lint) identificó recursos vectoriales XML y definiciones de colores heredadas de plantillas de Android Studio que no tenían ninguna referencia activa en el proyecto.
-
-#### Implementación
-* **Eliminación de Drawables Inutilizados:**
-  * `ic_bookmark_border.xml` (9 líneas eliminadas).
-  * `ic_clear.xml` (10 líneas eliminadas).
-  * `ic_launcher_background.xml` (170 líneas de vectores de fondo eliminadas).
-* **Purga de Colores Legados (`res/values/colors.xml`)**:
-  * Eliminación de `purple_200`, `purple_500`, `purple_700`, `teal_200`, `teal_700`, `black` y `white`, conservando exclusivamente la paleta oficial del proyecto (`vinilos_background` y tonos ámbar).
-
-> [!NOTE]
-> La remoción de recursos no referenciados reduce la tabla de símbolos generada en `R.java`, aligera el empaquetado del APK final y acelera los tiempos de compilación incremental.
-
----
 
 
 

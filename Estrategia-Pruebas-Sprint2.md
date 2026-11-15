@@ -42,7 +42,7 @@ Las pruebas E2E usan **Jetpack Compose UI Test** (`createAndroidComposeRule`), q
 
 La interfaz de Vinilos está hecha completamente con Jetpack Compose y no usa vistas XML. Los `ViewMatchers` clásicos de Espresso (`onView`, `withId`) no encuentran composables, mientras que Compose UI Test aplica el mismo modelo de Espresso —buscar, actuar y verificar— sobre el árbol semántico (`onNodeWithText`, `onNodeWithContentDescription`, `performClick`, `performScrollTo`, `assertIsDisplayed`).
 
-> **Nota — Estas pruebas se ejecutan en Android con Compose UI Test y un servicio falso. Su aprobación no sustituye la validación manual de la conexión y persistencia con BackVynils.
+> **Nota** — Estas pruebas se ejecutan en Android con Compose UI Test y un servicio falso. Su aprobación no sustituye la validación manual de la conexión y persistencia con BackVynils.
 
 ## Objetivos
 
@@ -105,8 +105,9 @@ La interfaz de Vinilos está hecha completamente con Jetpack Compose y no usa vi
 - Mínimo 8 pruebas E2E automatizadas que pasen en Android 6.0, Android 16 y API 37.
 - Mínimo 2 sesiones E2E manuales, una en Android 6.0.
 - Sin defectos de severidad Alta abiertos y todos los defectos registrados como issues.
+- Análisis de desempeño documentado para los recorridos de HU01 a HU08, con resultados de análisis estático, comparación debug/release, métricas de arranque, memoria y fluidez, y evidencias identificadas por dispositivo y versión.
 
-> **Nota — El cumplimiento se verificará con los reportes de pruebas JVM y cobertura, los resultados instrumentados por dispositivo, las evidencias de las sesiones manuales y los issues de defectos.
+> **Nota** — El cumplimiento se verificará con los reportes de pruebas JVM y cobertura, los resultados instrumentados por dispositivo, las evidencias de las sesiones manuales y los issues de defectos.
 
 ---
 

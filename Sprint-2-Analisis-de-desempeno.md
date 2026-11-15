@@ -6,10 +6,14 @@
 
 El tema de la iteración 2 es el **desempeño**: buenas prácticas de manejo de CPU y memoria, y evaluación de la app con análisis **estático** (Android Lint) y **dinámico** (medición en dispositivo). En esta página cada historia de usuario documenta las micro-optimizaciones que aplicó, cómo se midió y qué resultados se obtuvieron.
 
-| Historia | Responsable | Pull request |
-|---|---|---|
-| [HU05](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas ([#20](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/20)) | Oliver Rodriguez | [#114](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/114) |
-| [HU06](#hu05-y-hu06--coleccionistas) · Consultar la información detallada de coleccionista ([#21](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/21)) | Oliver Rodriguez | [#115](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/115) |
+| Historia | Responsable |
+|---|---|
+| [HU01](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas | Oliver Rodriguez y David Silva |
+| [HU02](#hu02--albumdetail) · Consultar la información detallada de un álbum | Andrés Romero y Santiago Serrano |
+| [HU03](#hu03--artistlist) · Consultar el listado de artistas | David Silva |
+| [HU04](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas | Oliver Rodriguez |
+| [HU05](#hu05-y-hu06--coleccionistas) · Consultar listado de coleccionistas | Oliver Rodriguez |
+| [HU06](#hu05-y-hu06--coleccionistas) · Consultar la información detallada de coleccionista | Oliver Rodriguez |
 
 ---
 
@@ -53,7 +57,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ---
 
-# Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU03: Listado de Artistas (ArtistList)
+## HU03 · ArtistList
+## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU03: Listado de Artistas (ArtistList)
 
 | Dato | Detalle |
 | :--- | :--- |

@@ -630,6 +630,102 @@ En el Nexus 6P (pantalla pequeña), la tarjeta del primer artista del detalle de
 ## HU08 · AddTrack
 ## Informe Técnico de Micro-optimizaciones y Mejoras de Desempeño — HU08: Asociar tracks con un álbum
 
+
+## 1. Resumen
+
+La funcionalidad **AddTrack** sigue el patrón **MVVM + Repository + Service Adapter**, ejecuta operaciones de red mediante **corrutinas** y separa el estado de UI en `Loading`, `ErrorLoadingAlbum` y `Form`. Aunque es una pantalla de formulario (sin listas grandes), incorpora prácticas de desempeño y robustez: I/O fuera del hilo principal, validaciones derivadas del estado, carga eficiente de imagen del encabezado del álbum con Glide y actualización del detalle del álbum tras un alta exitosa.
+
+---
+
+## 2. Corrutinas y prevención de ANR
+
+### 2.1. Operaciones asíncronas en el ViewModel
+- **`AddTrackViewModel`** usa `viewModelScope.launch` para:
+  - `loadAlbumHeader()`: obtiene el álbum (`repository.getAlbum(albumId)`) y publica `Loading -> Form` o `ErrorLoadingAlbum`.
+  - `submitTrack(...)`: envía la asociación (`repository.addTrackToAlbum(...)`), actualiza flags de envío/éxito/error y dispara navegación de retorno.
+- Se preserva `CancellationException` en ambos flujos para respetar la cancelación del ciclo de vida.
+
+### 2.2. Red en dispatcher de I/O
+- **`AlbumRepository`** delega en `AlbumServiceAdapter`.
+- **`RetrofitAlbumServiceAdapter`** ejecuta llamadas Retrofit dentro de `withContext(ioDispatcher)` (`Dispatchers.IO` por defecto):
+  - `getAlbums()`, `getAlbum(albumId)`, `createAlbum(album)`, `postTrack(albumId, track)`.
+- Esto evita bloqueos del hilo principal durante carga del encabezado y envío del formulario.
+
+**Beneficio:** interfaz responsiva durante operaciones de red y manejo correcto de estados de carga/error/envío.
+
+---
+
+## 3. MVVM, Repository y Service Adapter
+
+### 3.1. Separación de responsabilidades
+- **View (`AddTrackScreen.kt` / `AddTrackContent`)**:
+  - observa `uiState` con `collectAsStateWithLifecycle()`,
+  - renderiza top bar, estados y formulario,
+  - delega eventos al ViewModel (`onRetry`, `onNameChange`, `onDurationChange`, `onSubmit`).
+- **ViewModel (`AddTrackViewModel.kt`)**:
+  - mantiene estado en `MutableStateFlow/AddTrackUiState`,
+  - aplica reglas de edición (límite de longitud del nombre, limpieza de error al editar),
+  - controla envío (`isSubmitting`, `isSuccess`, `errorMessage`) y callbacks de navegación.
+- **UiState (`AddTrackUiState.kt`)**:
+  - estado sellado con `Form` que encapsula datos y validaciones derivadas.
+- **Repository/Service Adapter**:
+  - `AlbumRepository.addTrackToAlbum(...)` construye `TrackRequest` y delega al adaptador;
+  - `AlbumServiceAdapter` abstrae el backend para facilitar pruebas y desacoplamiento.
+
+### 3.2. Validación y consistencia de estado
+- `AddTrackUiState.Form` calcula propiedades derivadas sin recomputar lógica dispersa en la UI:
+  - `isNameValid` (no vacío tras `trim`, máximo 60),
+  - `isDurationValid` (formato `MM:SS`, minutos >= 0, segundos 0..59),
+  - `isValid` (`isNameValid && isDurationValid && !isSubmitting`).
+- El botón de envío se habilita según `formState.isValid`, evitando solicitudes inválidas y reduciendo errores/llamadas innecesarias.
+
+---
+
+## 4. Micro-optimizaciones de UI y memoria
+
+### 4.1. Composición y estado local
+- La pantalla usa `rememberScrollState()` y `verticalScroll(...)` para un formulario simple, con estructura declarativa clara y estado centralizado en el ViewModel.
+- `onNameChange` limita la entrada a 60 caracteres en el ViewModel, reduciendo correcciones tardías y cambios de estado inválidos.
+- Se reutilizan componentes comunes (`LoadingMessage`, `StateMessage`) para estados transitorios/errores.
+
+### 4.2. Carga eficiente de imagen del encabezado
+- El resumen del álbum (`AlbumHeaderSummary`) muestra la carátula con `GlideImage` cuando `album.cover` no está en blanco:
+  - `overrideWidthPx = 160`, `overrideHeightPx = 160` (miniatura del formulario),
+  - `ContentScale.Crop`, tamaño visual fijo (`52.dp`).
+- Si no hay carátula, se usa un placeholder gráfico local (sin invocar carga remota).
+- `GlideImage` aporta caché en memoria/disco, downsampling, limpieza de target en `onDispose` y manejo seguro de modelos vacíos/nulos, disminuyendo uso de memoria y riesgo de fugas.
+
+---
+
+## 5. Flujo de actualización tras asociar canción (consistencia y experiencia)
+
+- Al completar exitosamente la asociación, la navegación establece `track_added = true` en el `savedStateHandle` de la entrada previa (`AlbumDetail`) y realiza `popBackStack()` (flujo implementado en `VinilosNavHost`).
+- `AlbumDetailScreen` observa ese flag, ejecuta `viewModel.loadAlbum()` y consume el estado (`remove("track_added")`), garantizando que el detalle muestre las pistas actualizadas (incluida la nueva) sin requerir recarga manual.
+
+**Beneficio:** consistencia de datos percibida por el usuario y evitación de navegación/reconstrucciones adicionales innecesarias.
+
+---
+
+## 6. Patrones y prácticas de desempeño aplicadas
+
+- **MVVM**: UI reactiva a `StateFlow`, sin lógica de negocio en composables.
+- **Repository + Service Adapter**: acceso a datos desacoplado y testeable.
+- **Corrutinas estructuradas**: `viewModelScope` + preservación de cancelación.
+- **Dispatcher correcto para I/O**: Retrofit en `Dispatchers.IO` vía adaptador.
+- **Uso eficiente de imágenes**: Glide con dimensiones acotadas para miniatura.
+- **Reducción de errores/operaciones inválidas**: validación derivada y botón deshabilitado cuando el formulario no es válido.
+
+> Nota: `AddTrackViewModel` no inyecta `defaultDispatcher` porque su lógica es principalmente de orquestación de I/O y validaciones ligeras sobre el estado del formulario; el trabajo de red pesado permanece encapsulado en la capa de adaptador (`Dispatchers.IO`).
+
+---
+
+## 7. Impacto esperado
+
+- **Menor riesgo de ANR** durante carga del álbum y envío del track.
+- **Menor consumo de memoria** en encabezado gracias a decodificación acotada de imagen.
+- **Menos solicitudes inválidas** por validación centralizada en `UiState`/ViewModel.
+- **Actualización inmediata y coherente** del detalle del álbum tras la operación exitosa.
+
 ---
 
 

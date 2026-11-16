@@ -21,7 +21,8 @@
 | README con instrucciones para resolver dependencias y hacer el *setup* | [README](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos#readme) | Pendiente |
 | Diseño arquitectónico | Página `Sprint-2-Arquitectura` · *por crear* | Pendiente |
 | Estrategia de pruebas | Página `Sprint-2-Estrategia-de-pruebas` · *por crear* | Pendiente |
-| Artefactos de prueba (detalle abajo) | Página `Sprint-2-Artefactos-de-prueba` · *por crear* | Pendiente |
+| [Artefactos de prueba](Sprint-2-Artefactos-de-prueba) | Página [Artefactos de prueba](Sprint-2-Artefactos-de-prueba) | Completado |
+| [Análisis de desempeño](Sprint-2-Analisis-de-desempeno) | Página [Análisis de desempeño](Sprint-2-Analisis-de-desempeno) | Completado |
 | Retrospectiva | Página `Sprint-2-Retrospectiva` · *por crear* | Pendiente |
 
 ### Artefactos de prueba de este sprint

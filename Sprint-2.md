@@ -6,64 +6,42 @@
 
 > **Tema del curso en este sprint:** **Desempeño.** Buenas prácticas para el manejo de CPU y memoria y evaluación del desempeño de la app con análisis estático y dinámico.
 
-## Objetivo del sprint
-
-> **[Por completar]** Qué quedará funcionando al final del sprint.
-
 **Meta de historias de usuario:** **5 historias de usuario** implementadas en total.
 
 ## Entregables
 
 | Entregable | Dónde está | Estado |
 |---|---|:-:|
-| APK listo para instalar | Release `sprint-2` en [Releases](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases) | Pendiente |
-| Código de la app con las historias del sprint | Rama `main` del [repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos) | Pendiente |
-| README con instrucciones para resolver dependencias y hacer el *setup* | [README](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos#readme) | Pendiente |
-| Diseño arquitectónico | Página `Sprint-2-Arquitectura` · *por crear* | Pendiente |
-| Estrategia de pruebas | Página `Sprint-2-Estrategia-de-pruebas` · *por crear* | Pendiente |
-| [Artefactos de prueba](Sprint-2-Artefactos-de-prueba) | Página [Artefactos de prueba](Sprint-2-Artefactos-de-prueba) | Completado |
-| [Análisis de desempeño](Sprint-2-Analisis-de-desempeno) | Página [Análisis de desempeño](Sprint-2-Analisis-de-desempeno) | Completado |
+| APK listo para instalar | Release `sprint-2` en [Releases](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/releases/tag/v2026.11.15-1) | L:isto |
+| Código de la app con las historias del sprint | Rama `main` del [repositorio](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos) | Listo |
+| README con instrucciones para resolver dependencias y hacer el *setup* | [README](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/blob/main/README.md) | Listo |
+| Diseño arquitectónico | [Sprint-2-Arquitectura](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Diseno-Arquitectonico-Sprint2) | Listo |
+| Estrategia de pruebas | [Estrategia de pruebas](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Estrategia-Pruebas-Sprint2) | Listo |
+| Artefactos de prueba | Página [Artefactos de prueba](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint-2-Artefactos-de-prueba) | Listo |
+| [Análisis de desempeño](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint-2-Analisis-de-desempeno) | Página [Análisis de desempeño](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint-2-Analisis-de-desempeno) | Listo |
 | Retrospectiva | Página `Sprint-2-Retrospectiva` · *por crear* | Pendiente |
-
-### Artefactos de prueba de este sprint
-
-| Artefacto | Contenido |
-|---|---|
-| Inventario de pruebas | Tabla con los casos de prueba de cada historia de usuario |
-| Scripts / casos de prueba en Espresso | Código en el repositorio (`app/src/androidTest`), enlazado desde la página de artefactos |
-| Reportes de defectos | Issues de los defectos encontrados, enlazadas desde la página de artefactos |
-| [Análisis de desempeño](Sprint-2-Analisis-de-desempeno) | Resultados del análisis estático y dinámico (memoria y CPU) con sus capturas |
 
 ## Historias de usuario del sprint
 
 Según el [Plan por sprint](Inception-Plan-por-sprint).
 
-| Historia | Puntos | Responsables | Estado |
-|---|:-:|---|:-:|
-| **[Por completar]** | | | Pendiente |
-
-## Seguimiento semanal
-
-| Semana | Fecha | Qué pasa | Captura del tablero |
-|:-:|---|---|---|
-| 5 | Dom. 8 nov., 11:59 p. m. | Envío del avance de la iteración | **[Por completar]** |
-| 6 | Dom. 15 nov., 11:59 p. m. | Entrega de la iteración terminada | **[Por completar]** |
-| — | Mié. 18 nov., 11:59 p. m. | Plazo para recibir la retroalimentación de la entrega | — |
+| Historia | PHU | Estimación (h) | Responsable | Issue | Estado |
+|---|---|---|---|---|---|
+| HU01 | 5 | 5 | David Silva y Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/1) | Completado |
+| HU02 | 8 | 6 | Andrés Romero y Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/13) | Completado |
+| HU03 | 5 | 6 | David Silva | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/14) | Completado |
+| HU04 | 8 | 8 | Andrés Romero | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/15) | Completado |
+| HU05 | 5 | 5 | Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/20) | Completado |
+| HU06 | 5 | 4.5 | Oliver Rodriguez | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/21) | Completado |
+| HU07 | 8 | 8 | Santiago Serrano | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/16) | Completado |
+| HU08 | 3 | 3 | David Silva | [Issue](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/17) | Completado |
 
 ## Reuniones
 
 | Semana | Acta | Evidencia |
 |:-:|---|:-:|
-| 5 | `Sprint-2-Acta-semana-5` · *por crear* | Pendiente |
-| 6 | `Sprint-2-Acta-semana-6` · *por crear* | Pendiente |
-
-## Comentarios Uniandes
-
-Comentarios recibidos sobre este sprint y cómo se incorporaron en la siguiente entrega. Página `Sprint-2-Comentarios-Uniandes` · *por crear* (misma estructura que [Comentarios Uniandes](Inception-Comentarios-Uniandes) del Inception).
-
----
-
-> **Cómo crear las páginas *por crear*:** al empezar el sprint, usen el botón **New page** de la wiki con el nombre exacto que aparece aquí (por ejemplo `Sprint-2-Arquitectura`). Luego cambien el nombre en esta página por un enlace, por ejemplo `[Diseño arquitectónico](Sprint-2-Arquitectura)`, y agréguenlo a la barra lateral (`_Sidebar`). Las capturas y los reportes van en `evidencias/sprint-2/` (ver [Evidencias](Evidencias)).
+| 5 | [Acta semana 5](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint-2-Acta-semana-5) | Listo |
+| 6 | [Acta semana 6](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint-2-Acta-semana-6) | Listo |
 
 ---
 

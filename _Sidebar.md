@@ -45,3 +45,12 @@
   - [Planeación sprint 2](Sprint2-Planeacion)
   - [Release y APK Sprint2](Release-Sprint2)
 - [Sprint 3](Sprint-3) · semanas 7 y 8
+  - [Acta semana 7](Sprint-3-Acta-semana-7)
+  - [Acta semana 8](Sprint-3-Acta-semana-8)
+  - [Diseño Arquitectónico Sprint3](Diseno-Arquitectonico-Sprint3)
+  - [Estrategia de Pruebas Sprint3](Estrategia-Pruebas-Sprint3)
+  - [Artefactos de prueba](Sprint-3-Artefactos-de-prueba)
+  - [Sesión E2E manual](Sprint-3-Sesion-E2E-manual)
+  - [Análisis de desempeño](Sprint-3-Analisis-de-desempeno)
+  - [Planeación sprint 3](Sprint3-Planeacion)
+  - [Release y APK Sprint3](Release-Sprint3)

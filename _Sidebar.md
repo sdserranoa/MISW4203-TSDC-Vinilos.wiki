@@ -44,6 +44,7 @@
   - [Análisis de desempeño](Sprint-2-Analisis-de-desempeno)
   - [Planeación sprint 2](Sprint2-Planeacion)
   - [Release y APK Sprint2](Release-Sprint2)
+  - [Retrospectiva](Sprint2-Retrospectiva)
 - [Sprint 3](Sprint-3) · semanas 7 y 8
   - [Acta semana 7](Sprint-3-Acta-semana-7)
   - [Acta semana 8](Sprint-3-Acta-semana-8)

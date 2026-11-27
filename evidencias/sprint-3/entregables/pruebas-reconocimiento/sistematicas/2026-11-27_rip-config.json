@@ -1,0 +1,8 @@
+{
+  "apkPath": "C:/Users/User/rip-vinilos/vinilos.apk",
+  "outputFolder": "C:/Users/User/rip-vinilos/resultados/2026-11-27_1809_rip-60min-v3",
+  "isHybrid": false,
+  "executionMode": "time",
+  "executionParams": { "events": 1000, "time": 60 },
+  "usesLogin": false
+}

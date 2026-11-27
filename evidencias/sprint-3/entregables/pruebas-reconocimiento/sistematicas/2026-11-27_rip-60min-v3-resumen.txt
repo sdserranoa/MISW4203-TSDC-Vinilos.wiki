@@ -1,0 +1,10 @@
+Fecha:              2026-11-27 18:30
+Dispositivo:        sdk_gphone64_x86_64 · Android 17 (API 37)
+App:                com.example.misw4203_tsdc_vinilos · commit eea1df9 · vinilos-eea1df9.apk
+Herramienta:        RIP (RIPBase) con adaptaciones para Android 12+
+Límite:             60 min o 1000 eventos
+Duración real:      20 min (código 0)
+Resultado RIP:      EXPLORATION FINISHED, 19 states discovered, 106 events executed, in 20 minutes
+Estados nuevos:     19
+Excepciones en log: 0
+FATAL EXCEPTION:    0 · ANR: 0

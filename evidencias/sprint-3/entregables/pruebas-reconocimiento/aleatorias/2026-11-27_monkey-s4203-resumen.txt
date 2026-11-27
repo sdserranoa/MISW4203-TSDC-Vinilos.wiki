@@ -1,0 +1,12 @@
+Fecha:               2026-11-27 17:09
+Dispositivo:         sdk_gphone64_x86_64 · Android 17 (API 37) · emulator-5554
+App:                 com.example.misw4203_tsdc_vinilos 2.0 · commit eea1df9
+Comando:             monkey -p com.example.misw4203_tsdc_vinilos -s 4203 --throttle 300 --pct-syskeys 0 --monitor-native-crashes -v -v -v 3000
+Eventos solicitados: 3000
+Eventos inyectados:  3000
+Duración:            221 s
+Terminó completo:    sí (código 0)
+Cierres (CRASH):     0  · FATAL EXCEPTION en logcat: 0
+ANR:                 0  · ANR en logcat: 0
+Relanzamientos app:  15
+Capturas periódicas: 10 (cada 20 s)

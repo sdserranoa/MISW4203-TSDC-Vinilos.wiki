@@ -1,0 +1,66 @@
+diff --git a/src/main/java/helper/EmulatorHelper.java b/src/main/java/helper/EmulatorHelper.java
+index 6141ff6..5a973e2 100644
+--- a/src/main/java/helper/EmulatorHelper.java
++++ b/src/main/java/helper/EmulatorHelper.java
+@@ -258,7 +258,8 @@ public class EmulatorHelper {
+ 				resp += line;
+ 			}
+ 			pss.waitFor();
+-			
++			// Adaptación Vinilos: Android 12+ ya no expone mAppTransitionState; se espera un tiempo fijo
++			if (resp.trim().isEmpty()) { Thread.sleep(1500); running = true; termino = true; System.out.println("mAppTransitionState no disponible: espera fija 1500 ms"); continue; }
+ 			if(running && resp.contains("IDLE")) {
+ 				termino = true;
+ 				Thread.sleep(200);
+@@ -289,7 +290,8 @@ public class EmulatorHelper {
+ 				resp += line;
+ 			}
+ 			pss.waitFor();
+-			
++			// Adaptación Vinilos: Android 12+ ya no expone mAppTransitionState; se espera un tiempo fijo
++			if (resp.trim().isEmpty()) { Thread.sleep(1500); termino = true; System.out.println("mAppTransitionState no disponible: espera fija 1500 ms"); continue; }
+ 			if(resp.contains("IDLE")) {
+ 				termino = true;
+ 				Thread.sleep(200);
+@@ -1075,7 +1077,8 @@ public class EmulatorHelper {
+ 
+ 		String actual = getCurrentFocus();
+ 		System.out.println(actual);
+-		if (actual.contains("launcher") || actual.contains("Launcher")) {
++		// Adaptación Vinilos: el selector de compartir de Android 10+ (ChooserActivityLauncher) no es la pantalla de inicio
++		if ((actual.contains("launcher") || actual.contains("Launcher")) && !actual.contains("intentresolver") && !actual.contains("Chooser")) {
+ 			ans = true;
+ 		}
+ 		System.out.println(ans);
+@@ -1135,8 +1138,14 @@ public class EmulatorHelper {
+ 		List<String> answer = ExternalProcess2.executeProcess(commands, "CHEKING IF KEYBOARD IS SHOWN", null, null);
+ 
+ 		String[] ans = answer.get(0).split("\n");
+-		String input = ans[1].substring(ans[1].indexOf("inputType="), ans[1].indexOf("ime")).replaceAll("\\s+", "");
+-		String number = input.split("=")[1].split("x")[1];
++		String number;
++		try {
++			String input = ans[1].substring(ans[1].indexOf("inputType="), ans[1].indexOf("ime")).replaceAll("\\s+", "");
++			number = input.split("=")[1].split("x")[1];
++		} catch (Exception e) {
++			// Adaptación Vinilos: en Android 12+ el formato de dumpsys input_method cambió; se asume campo de texto
++			return 1;
++		}
+ 		if (number.equals("0") || number == null || number.equals(null)) {
+ 			ret = 0; // No input type
+ 		} else if (number.endsWith("1")) {
+diff --git a/src/main/java/helper/ExternalProcess2.java b/src/main/java/helper/ExternalProcess2.java
+index 06f2b49..2059dfa 100644
+--- a/src/main/java/helper/ExternalProcess2.java
++++ b/src/main/java/helper/ExternalProcess2.java
+@@ -57,7 +57,9 @@ public class ExternalProcess2 {
+ 		System.out.println("- - - - - - - - - - - - - - - - - - -");
+ 		//Helper.getInstance("./").logMessage(commandName, Arrays.toString(commands.toArray(new String[]{})), err);
+ 
+-		if (!err.equals("")) {
++		// Adaptación Vinilos: el adb actual escribe en stderr mensajes informativos (p. ej. "1 file pulled")
++		String errReal = err.replaceAll("(?m)^.*(file pulled|files pulled|Performing Streamed Install|Success).*$\\R?", "").trim();
++		if (!errReal.equals("")) {
+ 			throw new RipException(err);
+ 		}
+ 

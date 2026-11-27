@@ -1,4 +1,4 @@
-# Diseño arquitectónico de la solución - Sprint 2
+# Diseño arquitectónico de la solución - Sprint 3
 
 ## Resumen
 Aplicación Android nativa (Kotlin + Jetpack Compose) que consume la API REST del

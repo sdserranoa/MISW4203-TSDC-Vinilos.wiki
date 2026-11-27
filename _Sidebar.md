@@ -53,5 +53,6 @@
   - [Artefactos de prueba](Sprint-3-Artefactos-de-prueba)
   - [Sesión E2E manual](Sprint-3-Sesion-E2E-manual)
   - [Análisis de desempeño](Sprint-3-Analisis-de-desempeno)
+  - [Revisión de accesibilidad](Sprint-3-Revision-de-accesibilidad)
   - [Planeación sprint 3](Sprint3-Planeacion)
   - [Release y APK Sprint3](Release-Sprint3)

@@ -1,0 +1,12 @@
+A continuación, encontrarás una lista de oportunidades para mejorar la accesibilidad de MISW4203-TSDC-Vinilos. Cada elemento corresponde a un área descrita en la captura de pantalla adjunta.
+
+Texto no expuesto
+[123,440][838,1155]
+Posible texto detectado: Rubén
+Comprueba que la etiqueta de accesibilidad de este elemento incluya su texto de forma visible.
+
+Texto no expuesto
+[123,440][838,1155]
+Posible texto detectado: Blades y Seis del Solar
+Comprueba que la etiqueta de accesibilidad de este elemento incluya su texto de forma visible.
+

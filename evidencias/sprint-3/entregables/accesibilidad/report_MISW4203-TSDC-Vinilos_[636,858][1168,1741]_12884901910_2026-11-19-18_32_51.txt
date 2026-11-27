@@ -1,0 +1,7 @@
+A continuación, encontrarás una lista de oportunidades para mejorar la accesibilidad de MISW4203-TSDC-Vinilos. Cada elemento corresponde a un área descrita en la captura de pantalla adjunta.
+
+Texto no expuesto
+[636,858][1168,1741]
+Hemos detectado varios textos que posiblemente no se estén mostrando, incluido "FINIA".
+Es posible que este elemento no muestre su contenido a los servicios de accesibilidad.
+

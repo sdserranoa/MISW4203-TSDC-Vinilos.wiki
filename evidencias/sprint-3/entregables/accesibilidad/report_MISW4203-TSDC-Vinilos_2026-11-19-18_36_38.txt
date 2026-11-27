@@ -1,0 +1,17 @@
+A continuación, encontrarás una lista de oportunidades para mejorar la accesibilidad de MISW4203-TSDC-Vinilos. Cada elemento corresponde a un área descrita en la captura de pantalla adjunta.
+
+Contraste del texto
+[381,1101][475,1153]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 2.68. Esta cifra se basa en una estimación del color #8A5A00 del primer plano y del color #222222 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño. Es posible que este elemento quede oculto por el contenido que aparece en pantalla. Comprueba el contraste del elemento manualmente.
+
+Contraste del texto
+[862,1101][956,1153]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 2.68. Esta cifra se basa en una estimación del color #8A5A00 del primer plano y del color #222222 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño. Es posible que este elemento quede oculto por el contenido que aparece en pantalla. Comprueba el contraste del elemento manualmente.
+
+Texto no expuesto
+[540,600][982,1179]
+Hemos detectado varios textos que posiblemente no se estén mostrando, incluido "FINIA".
+Es posible que este elemento no muestre su contenido a los servicios de accesibilidad.
+

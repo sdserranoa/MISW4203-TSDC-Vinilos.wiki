@@ -1,0 +1,47 @@
+A continuación, encontrarás una lista de oportunidades para mejorar la accesibilidad de MISW4203-TSDC-Vinilos. Cada elemento corresponde a un área descrita en la captura de pantalla adjunta.
+
+Contraste del texto
+[208,335][740,396]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.63. Esta cifra se basa en una estimación del color #3D3D3D del primer plano y del color #181818 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño.
+
+Contraste del texto
+[208,760][1010,821]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.63. Esta cifra se basa en una estimación del color #3D3D3D del primer plano y del color #181818 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño.
+
+Contraste del texto
+[65,1389][738,1441]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.72. Esta cifra se basa en una estimación del color #3D3D3D del primer plano y del color #121212 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño.
+
+Contraste del texto
+[1053,1389][1155,1441]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.72. Esta cifra se basa en una estimación del color #3D3D3D del primer plano y del color #121212 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño.
+
+Contraste del texto
+[215,1623][989,1675]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.63. Esta cifra se basa en una estimación del color #3D3D3D del primer plano y del color #181818 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño.
+
+Descripciones de elementos
+[104,1064][1116,1324]
+Hay varios elementos con la misma descripción.
+El texto hablado de este elemento en el que se puede hacer clic: "Descripción curatorial" es idéntico al de otros 1 elementos.
+
+Descripciones de elementos
+[394,633][424,685]
+Hay varios elementos con la misma descripción.
+El texto hablado de este elemento en el que no se puede hacer clic: "*" es idéntico al de otros 1 elementos.
+
+Texto no expuesto
+[104,1064][1116,1324]
+Posible texto detectado: Escribe el contexto histórico, detalles de
+Comprueba que la etiqueta de accesibilidad de este elemento incluya su texto de forma visible.
+
+Texto no expuesto
+[104,1064][1116,1324]
+Posible texto detectado: masterización o relevancia de este prensado..
+Comprueba que la etiqueta de accesibilidad de este elemento incluya su texto de forma visible.
+

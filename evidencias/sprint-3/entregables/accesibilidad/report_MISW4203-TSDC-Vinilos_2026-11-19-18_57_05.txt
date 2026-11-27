@@ -1,0 +1,52 @@
+A continuación, encontrarás una lista de oportunidades para mejorar la accesibilidad de MISW4203-TSDC-Vinilos. Cada elemento corresponde a un área descrita en la captura de pantalla adjunta.
+
+Contraste del texto
+[208,459][736,520]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.63. Esta cifra se basa en una estimación del color #3D3D3D del primer plano y del color #181818 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño.
+
+Contraste del texto
+[65,581][504,633]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.72. Esta cifra se basa en una estimación del color #3D3D3D del primer plano y del color #121212 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño.
+
+Contraste del texto
+[208,825][740,886]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.63. Esta cifra se basa en una estimación del color #3D3D3D del primer plano y del color #181818 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño.
+
+Contraste del texto
+[208,1250][1010,1311]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.63. Esta cifra se basa en una estimación del color #3D3D3D del primer plano y del color #181818 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño.
+
+Contraste del texto
+[65,1879][738,1896]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.70. Esta cifra se basa en una estimación del color #3C3C3C del primer plano y del color #121212 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño. Es posible que este elemento solo sea parcialmente visible en un contenedor desplazable.
+
+Contraste del texto
+[1053,1879][1155,1896]
+¿Por qué no aumentas la relación de contraste entre el color de fondo y de primer plano del texto de este elemento?
+La relación de contraste del texto del elemento es 1.70. Esta cifra se basa en una estimación del color #3C3C3C del primer plano y del color #121212 del segundo plano. Te recomendamos que uses colores que aumenten la relación de contraste más de 4.50 para textos de pequeño tamaño o a 3.00 para textos de gran tamaño. Es posible que este elemento solo sea parcialmente visible en un contenedor desplazable.
+
+Descripciones de elementos
+[104,1554][1116,1814]
+Hay varios elementos con la misma descripción.
+El texto hablado de este elemento en el que se puede hacer clic: "Descripción curatorial" es idéntico al de otros 1 elementos.
+
+Descripciones de elementos
+[468,339][498,391]
+Hay varios elementos con la misma descripción.
+El texto hablado de este elemento en el que no se puede hacer clic: "*" es idéntico al de otros 3 elementos.
+
+Texto no expuesto
+[104,1554][1116,1814]
+Posible texto detectado: Escribe el contexto histórico, detalles de
+Comprueba que la etiqueta de accesibilidad de este elemento incluya su texto de forma visible.
+
+Texto no expuesto
+[104,1554][1116,1814]
+Posible texto detectado: masterización o relevancia de este prensado.
+Comprueba que la etiqueta de accesibilidad de este elemento incluya su texto de forma visible.
+

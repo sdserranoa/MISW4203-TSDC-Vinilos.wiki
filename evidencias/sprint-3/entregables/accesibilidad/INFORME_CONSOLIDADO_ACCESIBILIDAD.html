@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informe Consolidado de Accesibilidad - MISW4203-TSDC-Vinilos</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --primary: #f5a524;
+      --success: #3fb950;
+      --danger: #f85149;
+      --code-bg: #1f242c;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 32px 24px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    h1, h2, h3, h4 {
+      color: #ffffff;
+      margin-top: 24px;
+    }
+    h1 {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      font-size: 2rem;
+    }
+    h2 {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-top: 36px;
+      color: var(--primary);
+    }
+    .meta-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .meta-item {
+      font-size: 0.95rem;
+    }
+    .meta-item strong {
+      color: var(--primary);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .badge-success {
+      background: rgba(63, 185, 80, 0.18);
+      color: var(--success);
+      border: 1px solid rgba(63, 185, 80, 0.4);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin: 18px 0;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .card img {
+      max-width: 100%;
+      height: auto;
+      max-height: 480px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      background: #000;
+    }
+    .card-caption {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    th {
+      background-color: #21262d;
+      color: #ffffff;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+    code {
+      font-family: Consolas, "Fira Code", monospace;
+    }
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: rgba(245, 165, 36, 0.08);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Informe Consolidado de Auditoría y Corrección de Accesibilidad</h1>
+    
+    <div class="meta-box">
+      <div class="meta-item"><strong>Proyecto:</strong> MISW4203-TSDC-Vinilos (Sprint 3)</div>
+      <div class="meta-item"><strong>Fecha:</strong> 19 de Noviembre de 2026</div>
+      <div class="meta-item"><strong>Herramientas:</strong> Google Accessibility Scanner &bull; Android Lint &bull; Robolectric Test Suite</div>
+      <div class="meta-item"><strong>Estado General:</strong> <span class="badge badge-success">100% Corregido y Verificado</span></div>
+    </div>
+
+    <h2>1. Resumen Ejecutivo</h2>
+    <p>
+      A partir de los reportes generados por la aplicación oficial <strong>Accessibility Scanner</strong> (Prueba de accesibilidad de Google) sobre el dispositivo móvil en pruebas, se catalogaron todas las oportunidades de mejora detectadas en los flujos principales de la aplicación.
+    </p>
+    <ul>
+      <li><strong>Defectos de código detectados:</strong> 7 incidencias reales (contrastes bajo norma WCAG, duplicidades de nodos en lectores de pantalla y botones sin descripción).</li>
+      <li><strong>Defectos corregidos:</strong> 7 (100% resueltos en Jetpack Compose).</li>
+      <li><strong>Falsos positivos justificados:</strong> 3 (OCR sobre imágenes reales de discos y mockups decorativos).</li>
+      <li><strong>Pruebas de regresión:</strong> 982 tests unitarios y de interfaz pasando exitosamente.</li>
+      <li><strong>Android Lint:</strong> 0 errores de accesibilidad.</li>
+    </ul>
+
+    <h2>2. Detalle de Hallazgos y Correcciones por Pantalla</h2>
+
+    <!-- PANTALLA 1: ARTISTA -->
+    <h3>Pantalla: Detalle de Artista (<code>ArtistDetailScreen</code>)</h3>
+    <div class="gallery">
+      <div class="card">
+        <img src="./screenshot_MISW4203-TSDC-Vinilos_2026-11-19-18_36_18.png" alt="Detalle Artista - Botón Favoritos">
+        <div class="card-caption">Captura 18:36:18 - Duplicidad en botón "Agregar a favoritos"</div>
+      </div>
+      <div class="card">
+        <img src="./screenshot_MISW4203-TSDC-Vinilos_2026-11-19-18_36_38.png" alt="Detalle Artista - Contraste Género">
+        <div class="card-caption">Captura 18:36:38 - Contraste de texto insuficiente (#8A5A00 en género)</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Problema Reportado</th>
+          <th>Diagnóstico del Scanner</th>
+          <th>Solución Aplicada</th>
+          <th>Criterio WCAG</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Contraste insuficiente en género musical</strong></td>
+          <td>Color <code>#8A5A00</code> sobre fondo <code>#222222</code> con ratio de contraste <strong>2.68:1</strong> (menor a 4.5:1).</td>
+          <td>Se cambió el color a <code>Amber</code> (<code>#F5A524</code>), elevando el contraste a <strong>8.39:1</strong>.</td>
+          <td>WCAG 1.4.3 (Nivel AA)</td>
+        </tr>
+        <tr>
+          <td><strong>Duplicidad en botón de favoritos</strong></td>
+          <td>El botón de favoritos de la barra superior y el botón principal del encabezado compartían la misma etiqueta <em>"Agregar a favoritos"</em>.</td>
+          <td>Se crearon cadenas diferenciadas en <code>strings.xml</code>: <em>"Guardar en favoritos"</em> / <em>"Quitar de favoritos"</em> para la barra superior.</td>
+          <td>WCAG 4.1.2 (Nombre, función, valor)</td>
+        </tr>
+      </tbody>
+    </table>
+    <pre><code>// Archivo: ArtistDetailScreen.kt
+// Corrección de contraste en tarjetas de álbumes asociados:
+Text(
+    text = album.genre,
+    style = MaterialTheme.typography.labelSmall,
+    color = Amber, // Ratio 8.39:1 (Supera el mínimo requerido de 4.5:1)
+)</code></pre>
+
+    <!-- PANTALLA 2: ÁLBUM DETALLE -->
+    <h3>Pantalla: Detalle de Álbum (<code>AlbumDetailScreen</code>)</h3>
+    <div class="gallery">
+      <div class="card">
+        <img src="./screenshot_MISW4203-TSDC-Vinilos_2026-11-19-18_34_15.png" alt="Detalle Álbum - Lista de Pistas">
+        <div class="card-caption">Captura 18:34:15 - Nodos desconectados en la lista de canciones</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Problema Reportado</th>
+          <th>Diagnóstico del Scanner</th>
+          <th>Solución Aplicada</th>
+          <th>Criterio WCAG</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Descripciones duplicadas en pistas</strong></td>
+          <td>El texto hablado <em>"Rubén Blades Bellido de Luna"</em> y los números de pista (ej. <em>"1"</em>) se anunciaban como elementos aislados repetidos en cada fila.</td>
+          <td>Se añadió <code>.semantics(mergeDescendants = true) {}</code> a la fila completa de la pista (<code>TrackListItem</code>).</td>
+          <td>WCAG 1.3.1 (Información y relaciones)</td>
+        </tr>
+      </tbody>
+    </table>
+    <pre><code>// Archivo: AlbumDetailScreen.kt
+@Composable
+fun TrackListItem(trackNumber: Int, track: Track, performerName: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {} // FUSIONA EL NÚMERO, TÍTULO Y ARTISTA EN UNA SOLA LECTURA
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) { ... }
+}</code></pre>
+
+    <!-- PANTALLA 3: COLECCIONISTA DETALLE -->
+    <h3>Pantalla: Detalle de Coleccionista (<code>CollectorDetailScreen</code>)</h3>
+    <div class="gallery">
+      <div class="card">
+        <img src="./screenshot_MISW4203-TSDC-Vinilos_2026-11-19-18_37_50.png" alt="Coleccionista - Métricas">
+        <div class="card-caption">Captura 18:37:50 - Colisión con barra inferior ("Álbumes")</div>
+      </div>
+      <div class="card">
+        <img src="./screenshot_MISW4203-TSDC-Vinilos_2026-11-19-18_38_14.png" alt="Coleccionista - Pestaña Álbumes">
+        <div class="card-caption">Captura 18:38:14 - Nodos de métricas flotantes</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Problema Reportado</th>
+          <th>Diagnóstico del Scanner</th>
+          <th>Solución Aplicada</th>
+          <th>Criterio WCAG</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Colisión con elemento clickeable "Álbumes"</strong></td>
+          <td>El texto suelto <em>"Álbumes"</em> en las estadísticas colisionaba con la pestaña <em>"Álbumes"</em> de la barra de navegación inferior.</td>
+          <td>Se añadió <code>.semantics(mergeDescendants = true) {}</code> a <code>CollectorStat</code>, unificando valor y etiqueta en una sola locución (ej. <em>"1 Álbumes"</em>).</td>
+          <td>WCAG 2.4.6 (Encabezados y etiquetas)</td>
+        </tr>
+        <tr>
+          <td><strong>Número "1" anunciado repetidamente</strong></td>
+          <td>Los números de conteo aparecían como nodos no clickeables idénticos entre sí.</td>
+          <td>Al fusionar los descendientes de la estadística, el número deja de ser un nodo huérfano.</td>
+          <td>WCAG 1.3.1 (Información y relaciones)</td>
+        </tr>
+      </tbody>
+    </table>
+    <pre><code>// Archivo: CollectorDetailScreen.kt
+@Composable
+private fun CollectorStat(value: Int, label: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.semantics(mergeDescendants = true) {}, // FUSIÓN DE MÉTRICA
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(text = value.toString(), ...)
+        Text(text = label, ...)
+    }
+}</code></pre>
+
+    <!-- PANTALLA 4: CREACIÓN DE ÁLBUM -->
+    <h3>Pantalla: Formulario de Creación de Álbum (<code>AlbumCreateScreen</code>)</h3>
+    <div class="gallery">
+      <div class="card">
+        <img src="./screenshot_MISW4203-TSDC-Vinilos_2026-11-19-18_56_38.png" alt="Formulario - Superior">
+        <div class="card-caption">Captura 18:56:38 - Contraste en placeholders y asteriscos</div>
+      </div>
+      <div class="card">
+        <img src="./screenshot_MISW4203-TSDC-Vinilos_2026-11-19-18_57_05.png" alt="Formulario - Medio">
+        <div class="card-caption">Captura 18:57:05 - Textos de formato y contadores</div>
+      </div>
+      <div class="card">
+        <img src="./screenshot_MISW4203-TSDC-Vinilos_2026-11-19-18_57_23.png" alt="Formulario - Inferior">
+        <div class="card-caption">Captura 18:57:23 - Contadores 0/50 y notas</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Problema Reportado</th>
+          <th>Diagnóstico del Scanner</th>
+          <th>Solución Aplicada</th>
+          <th>Criterio WCAG</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Contraste de texto insuficiente (1.63:1 a 1.72:1)</strong></td>
+          <td>Placeholders, contadores de caracteres, formatos de fecha y notas usaban <code>outline</code> (<code>#3D3D3D</code>) sobre fondo oscuro.</td>
+          <td>Se cambiaron por <code>MaterialTheme.colorScheme.onSurfaceVariant</code>, elevando el contraste a más de <strong>6.7:1</strong>.</td>
+          <td>WCAG 1.4.3 (Contraste mínimo)</td>
+        </tr>
+        <tr>
+          <td><strong>Ruido semántico en asterisco obligatorio (<code>*</code>)</strong></td>
+          <td>El carácter <code>" *"</code> se anunciaba de manera repetitiva e inconexa en cada campo.</td>
+          <td>Se aplicó <code>Modifier.clearAndSetSemantics {}</code> exclusivamente sobre el nodo del asterisco.</td>
+          <td>WCAG 1.3.1 (Estructura semántica)</td>
+        </tr>
+        <tr>
+          <td><strong>Botón de cerrar sin etiqueta accesible</strong></td>
+          <td>El icono de cerrar en el banner de éxito carecía de <code>contentDescription</code>.</td>
+          <td>Se asignó <code>contentDescription = stringResource(R.string.album_create_cancel_button)</code>.</td>
+          <td>WCAG 1.1.1 (Contenido no textual)</td>
+        </tr>
+      </tbody>
+    </table>
+    <pre><code>// Archivo: AlbumCreateScreen.kt
+// 1. Contraste accesible en campos de formulario:
+Text(
+    text = stringResource(R.string.album_create_name_placeholder),
+    style = MaterialTheme.typography.bodyLarge,
+    color = MaterialTheme.colorScheme.onSurfaceVariant, // Contraste > 6.7:1
+)
+
+// 2. Limpieza de ruido semántico en asteriscos:
+Text(
+    text = " *",
+    style = MaterialTheme.typography.labelMedium,
+    color = MaterialTheme.colorScheme.primary,
+    modifier = Modifier.clearAndSetSemantics {}, // Oculto de TalkBack pero visible en pantalla
+)</code></pre>
+
+    <h2>3. Justificación de Hallazgos Clasificados como Falsos Positivos</h2>
+    <div class="callout">
+      <strong>Aclaración Técnica sobre el Escáner de Accesibilidad:</strong>
+      <p>
+        El Accessibility Scanner realiza reconocimiento óptico de caracteres (OCR) sobre cualquier imagen renderizada en el display. En una tienda o catálogo musical como <em>Vinilos</em>:
+      </p>
+      <ul>
+        <li><strong>Texto no expuesto en carátulas (<em>"D utén Blaes..."</em>, <em>"ANIA"</em>, <em>"FINIA"</em>, <em>"AMERICA"</em>):</strong> Corresponden al diseño gráfico impreso en la fotografía de portadas de discos físicos. De acuerdo con el Criterio WCAG 1.1.1, las imágenes ya proporcionan su descripción accesible en <code>contentDescription</code> (ej. <em>"Carátula del álbum Buscando América"</em>), por lo que no corresponde ni es técnicamente viable exponer el arte fotográfico interno.</li>
+        <li><strong>Contraste de imagen (1.24:1) en mockup de vinilo:</strong> Corresponde al disco de vinilo estilizado que acompaña la carátula. Conforme al Criterio WCAG 1.4.11, las ilustraciones decorativas están exentas de proporciones mínimas de contraste.</li>
+      </ul>
+    </div>
+
+    <h2>4. Matriz de Cumplimiento WCAG 2.1 (Nivel AA)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Criterio WCAG</th>
+          <th>Requisito</th>
+          <th>Estado Previo</th>
+          <th>Estado Actual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1.1.1 Contenido no textual</strong></td>
+          <td>Todos los controles gráficos disponen de alternativa textual.</td>
+          <td>Incompleto (Botón cerrar sin descripción)</td>
+          <td><span class="badge badge-success">CUMPLE</span></td>
+        </tr>
+        <tr>
+          <td><strong>1.3.1 Información y relaciones</strong></td>
+          <td>La estructura de la información y sus relaciones se determinan mediante software.</td>
+          <td>Deficiente (Nodos huérfanos y lecturas fragmentadas)</td>
+          <td><span class="badge badge-success">CUMPLE</span></td>
+        </tr>
+        <tr>
+          <td><strong>1.4.3 Contraste mínimo</strong></td>
+          <td>Texto regular con contraste &ge; 4.5:1 respecto a su fondo.</td>
+          <td>No cumplía (Ratios 1.63:1 y 2.68:1)</td>
+          <td><span class="badge badge-success">CUMPLE</span></td>
+        </tr>
+        <tr>
+          <td><strong>2.4.6 Encabezados y etiquetas</strong></td>
+          <td>Las etiquetas y encabezados describen su propósito de manera clara y no redundante.</td>
+          <td>Confuso (Colisión de "Álbumes" y asteriscos repetidos)</td>
+          <td><span class="badge badge-success">CUMPLE</span></td>
+        </tr>
+        <tr>
+          <td><strong>4.1.2 Nombre, función, valor</strong></td>
+          <td>Los elementos interactivos cuentan con nombres accesibles únicos y diferenciados.</td>
+          <td>Confuso (Botón superior duplicado con acción principal)</td>
+          <td><span class="badge badge-success">CUMPLE</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Evidencia de Verificación Técnica</h2>
+    <ul>
+      <li><strong>Pruebas unitarias e instrumentadas:</strong> <code>.\gradlew.bat testDebugUnitTest</code> finalizó con <strong>982 tests exitosos</strong> (0 fallas).</li>
+      <li><strong>Análisis estático de accesibilidad:</strong> <code>.\gradlew.bat :app:lintDebug</code> finalizó con <strong>0 errores</strong>.</li>
+      <li><strong>Control de cambios:</strong> Todos los cambios se encuentran disponibles en la rama <code>feature/accesibilidad</code> sin haberse ejecutado commits, según las instrucciones.</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+A continuación, encontrarás una lista de oportunidades para mejorar la accesibilidad de MISW4203-TSDC-Vinilos. Cada elemento corresponde a un área descrita en la captura de pantalla adjunta.
+
+Descripciones de elementos
+[180,1128][1040,1284]
+Hay varios elementos con la misma descripción.
+El texto hablado de este elemento en el que se puede hacer clic: "Agregar a favoritos" es idéntico al de otros 1 elementos.
+
+Texto no expuesto
+[59,1919][501,2299]
+Posible texto detectado: D utén Blaes y Seis del Solar
+Comprueba que la etiqueta de accesibilidad de este elemento incluya su texto de forma visible.
+
+Texto no expuesto
+[540,1919][982,2299]
+Hemos detectado varios textos que posiblemente no se estén mostrando, incluido "ANIA".
+Es posible que este elemento no muestre su contenido a los servicios de accesibilidad.
+

@@ -31,7 +31,7 @@
 | Inventario de pruebas | Tabla con los casos de prueba de cada historia de usuario |
 | Scripts / casos de prueba en Espresso | Código en el repositorio (`app/src/androidTest`), enlazado desde la página de artefactos |
 | Pruebas de reconocimiento aleatorias y de exploración sistemática | Configuración, ejecución y resultados de las pruebas |
-| Revisión de accesibilidad | Hallazgos de la revisión y cómo se corrigieron |
+| Revisión de accesibilidad | [Revisión de accesibilidad](Sprint-3-Revision-de-accesibilidad) · Hallazgos y correcciones | Completado |
 | Reportes de defectos | Issues de los defectos encontrados, enlazadas desde la página de artefactos |
 | Análisis de desempeño | Resultados del análisis estático y dinámico (memoria y CPU) con sus capturas |
 

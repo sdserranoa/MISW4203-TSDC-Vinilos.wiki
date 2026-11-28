@@ -600,7 +600,7 @@ Detalle técnico: [Sprint 2 · HU08](Sprint-2-Analisis-de-desempeno#hu08--addtra
 | **Causa** | El prototipo de HU08 dibuja el formulario como hoja inferior sobre una pantalla titulada «Nuevo Álbum» (diseño de HU07). Al implementarlo como pantalla completa, `add_track_screen_title` quedó con el mismo texto que `album_create_title`. |
 | **Corrección** | El título pasa a «Nueva Canción». `AddTrackScreenTest` y `AddTrackFlowE2ETest` ahora verifican el título de la barra superior (PR [#125](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/125)). |
 | **Issue asociado** | [#123](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/123) |
-| **Estado** | Corregido en la rama `feature/D04-titulo-agregar-cancion`; se integra a `develop` con el PR [#125](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/125). Verificado con la E2E en el Galaxy S24 FE (2 de 2). |
+| **Estado** | **Corregido y cerrado.** Integrado a `develop` con el PR [#125](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/125). Verificado con la E2E en el Galaxy S24 FE (2 de 2). |
 
 | Antes · Nexus 6P, Android 6.0 | Corregido · Galaxy S24 FE, Android 17 |
 |:-:|:-:|

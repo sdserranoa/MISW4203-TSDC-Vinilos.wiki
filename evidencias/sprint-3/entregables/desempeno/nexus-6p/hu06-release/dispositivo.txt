@@ -1,0 +1,7 @@
+Fabricante: unknown
+Modelo: Nexus 6P
+Android: 6.0 (API 23)
+RAM: 2.0 GB
+Pantalla: 1440x2560, densidad 560
+Versión de la app: 2.0
+Fecha: 2026-11-27 22:03

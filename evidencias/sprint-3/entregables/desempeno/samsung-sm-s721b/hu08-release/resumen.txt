@@ -1,0 +1,15 @@
+Dispositivo: Galaxy S24 FE · Android 17 (API 37)
+Arranque en frío (mediana de 3): 172 ms
+Memoria total (PSS): 112.1 MB
+Java heap: 23.8 MB
+Native heap: 20.8 MB
+Gráficos: 53.2 MB
+CPU del proceso durante el recorrido: 13.74 s en 67.5 s (20.4 % de un núcleo)
+Cuadros dibujados: 2254
+Cuadros con jank: 156 (6.92%)
+Tiempo por cuadro p50 / p90 / p99: 5ms / 9ms / 28ms
+Hilo de UI lento: 97
+Cargas lentas de imágenes: 0
+
+Fila para la wiki:
+| Galaxy S24 FE | 17 (API 37) | 172 ms | 112.1 MB | 23.8 MB | 20.4 % | 156 (6.92%) | 5ms / 9ms / 28ms |

@@ -1,0 +1,5 @@
+PID: 6752
+Ticks de CPU (utime+stime): 114 -> 1731 (CLK_TCK=100)
+Tiempo de CPU del proceso: 16.17 s
+Duración del recorrido: 67.9 s
+Uso promedio de CPU: 23.8 % de un núcleo

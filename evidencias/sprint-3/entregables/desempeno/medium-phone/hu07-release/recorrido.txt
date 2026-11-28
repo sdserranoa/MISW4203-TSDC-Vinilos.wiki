@@ -1,0 +1,15 @@
+Recorrido HU07: Desde el catálogo, abrir Crear álbum con el botón (+), escribir el nombre, desplazarse por el formulario, cancelar y volver al catálogo
+Repeticiones: 3
+Pantalla final esperada (Explora \d+ álbum): sí
+
+Acciones de cada repetición (calibradas en este dispositivo):
+  ["tap", 964, 2011, 2.0]
+  ["tap", 582, 650, 1.0]
+  ["text", "AlbumPrueba", 1.5]
+  ["hide_kb", 1.0]
+  ["swipe", "up", 1.5]
+  ["swipe", "up", 1.5]
+  ["swipe", "down", 1.5]
+  ["swipe", "down", 1.5]
+  ["back", 5.5]
+  ["hide_kb", 1.0]

@@ -1,0 +1,19 @@
+Recorrido HU03: Abrir Artistas, alternar los filtros Bandas, Solistas y Todos, buscar «Ruben», limpiar la búsqueda, desplazarse y volver a Álbumes
+Repeticiones: 3
+Pantalla final esperada (Explora \d+ álbum): sí
+
+Acciones de cada repetición (calibradas en este dispositivo):
+  ["tap", 540, 2274, 2.0]
+  ["hide_kb", 1.0]
+  ["tap", 351, 537, 1.0]
+  ["tap", 584, 537, 1.0]
+  ["tap", 134, 537, 1.0]
+  ["tap", 419, 368, 1.0]
+  ["text", "Ruben", 1.5]
+  ["hide_kb", 1.0]
+  ["tap", 975, 369, 1.0]
+  ["hide_kb", 1.0]
+  ["swipe", "up", 1.5]
+  ["swipe", "down", 1.5]
+  ["tap", 173, 2274, 1.5]
+  ["hide_kb", 1.0]

@@ -1,0 +1,7 @@
+Fabricante: samsung
+Modelo: Galaxy S24 FE
+Android: 17 (API 37)
+RAM: 7.1 GB
+Pantalla: 1080x2340, densidad 450
+Versión de la app: 2.0
+Fecha: 2026-11-28 10:57

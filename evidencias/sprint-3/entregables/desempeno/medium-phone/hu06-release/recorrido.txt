@@ -1,0 +1,14 @@
+Recorrido HU06: Abrir el detalle de «Manolo Bellon», recorrer las pestañas Álbumes, Artistas y Comentarios desplazándose y volver al listado
+Repeticiones: 3
+Pantalla final esperada (coleccionistas? registrados?): sí
+
+Acciones de cada repetición (calibradas en este dispositivo):
+  ["tap", 906, 2274, 2.0]
+  ["hide_kb", 1.0]
+  ["tap", 412, 642, 2.5]
+  ["swipe", "up", 1.5]
+  ["swipe", "down", 1.5]
+  ["tap", 401, 1295, 1.0]
+  ["tap", 689, 1295, 1.0]
+  ["swipe", "up", 1.5]
+  ["back", 1.5]

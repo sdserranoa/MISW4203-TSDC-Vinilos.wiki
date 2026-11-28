@@ -1,0 +1,48 @@
+Applications Memory Usage (kB):
+Uptime: 3720471 Realtime: 3720471
+
+** MEMINFO in pid 19854 [com.example.misw4203_tsdc_vinilos] **
+                   Pss  Private  Private  Swapped     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------
+  Native Heap    10332    10232        0        0    22784    21054     1729
+  Dalvik Heap    15223    15164        0        0    14674    13957      717
+ Dalvik Other     1590     1588        0        0                           
+        Stack      356      356        0        0                           
+       Ashmem        2        0        0        0                           
+    Other dev        5        0        4        0                           
+     .so mmap     1362      112      144        0                           
+    .apk mmap      207        0        8        0                           
+    .ttf mmap      161        0       80        0                           
+    .dex mmap    15368        4    15364        0                           
+    .oat mmap     1959        0      368        0                           
+    .art mmap     1352      784        0        0                           
+   Other mmap      140        8       76        0                           
+      Unknown      106      104        0        0                           
+        TOTAL    48163    28352    16044        0    37458    35011     2446
+ 
+ App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:    15948
+         Native Heap:    10232
+                Code:    16080
+               Stack:      356
+            Graphics:        0
+       Private Other:     1780
+              System:     3767
+ 
+               TOTAL:    48163      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:       11         ViewRootImpl:        1
+         AppContexts:        2           Activities:        1
+              Assets:        2        AssetManagers:        2
+       Local Binders:       11        Proxy Binders:       16
+       Parcel memory:        3         Parcel count:       14
+    Death Recipients:        0      OpenSSL Sockets:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 

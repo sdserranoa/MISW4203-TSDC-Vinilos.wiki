@@ -1,0 +1,71 @@
+Applications Graphics Acceleration Info:
+Uptime: 1968920 Realtime: 1968920
+
+** Graphics info for pid 10423 [com.example.misw4203_tsdc_vinilos] **
+
+Stats since: 1904625920600ns
+Total frames rendered: 645
+Janky frames: 485 (75.19%)
+90th percentile: 57ms
+95th percentile: 61ms
+99th percentile: 73ms
+Number Missed Vsync: 51
+Number High input latency: 3
+Number Slow UI thread: 315
+Number Slow bitmap uploads: 16
+Number Slow issue draw commands: 332
+
+Caches:
+Current memory usage / total memory usage (bytes):
+  TextureCache          4316414 / 75497472
+  LayerCache           25067520 / 50331648 (numLayers = 10)
+    Layer size 1472x2048; isTextureLayer()=0; texid=25 fbo=0; refs=1
+    Layer size 256x128; isTextureLayer()=0; texid=26 fbo=0; refs=1
+    Layer size 256x128; isTextureLayer()=0; texid=27 fbo=0; refs=1
+    Layer size 1472x2048; isTextureLayer()=0; texid=24 fbo=0; refs=1
+    Layer size 256x128; isTextureLayer()=0; texid=63 fbo=0; refs=1
+    Layer size 128x128; isTextureLayer()=0; texid=68 fbo=0; refs=1
+    Layer size 256x128; isTextureLayer()=0; texid=90 fbo=0; refs=1
+    Layer size 256x128; isTextureLayer()=0; texid=43 fbo=0; refs=1
+    Layer size 192x128; isTextureLayer()=0; texid=44 fbo=0; refs=1
+    Layer size 256x128; isTextureLayer()=0; texid=98 fbo=0; refs=1
+  Layers total   25067520 (numLayers = 10)
+  RenderBufferCache           0 /  8388608
+  GradientCache               0 /  1048576
+  PathCache                   0 / 33554432
+  TessellationCache      651672 /  1048576
+  TextDropShadowCache         0 /  6291456
+  PatchCache                  0 /   131072
+  FontRenderer 0 A8     1048576 /  1048576
+  FontRenderer 0 RGBA         0 /        0
+  FontRenderer 0 total  1048576 /  1048576
+Other:
+  FboCache                    0 /        0
+Total memory usage:
+  31084182 bytes, 29.64 MB
+
+Profile data in ms:
+
+	com.example.misw4203_tsdc_vinilos/com.example.misw4203_tsdc_vinilos.MainActivity/android.view.ViewRootImpl@c3ae98 (visibility=0)
+Stats since: 1904625920600ns
+Total frames rendered: 645
+Janky frames: 485 (75.19%)
+90th percentile: 57ms
+95th percentile: 61ms
+99th percentile: 73ms
+Number Missed Vsync: 51
+Number High input latency: 3
+Number Slow UI thread: 315
+Number Slow bitmap uploads: 16
+Number Slow issue draw commands: 332
+
+View hierarchy:
+
+  com.example.misw4203_tsdc_vinilos/com.example.misw4203_tsdc_vinilos.MainActivity/android.view.ViewRootImpl@c3ae98
+  11 views, 9.73 kB of display lists
+
+
+Total ViewRootImpl: 1
+Total Views:        11
+Total DisplayList:  9.73 kB
+

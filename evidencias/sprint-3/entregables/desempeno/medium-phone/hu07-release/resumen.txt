@@ -1,0 +1,15 @@
+Dispositivo: Medium Phone · Android 17 (API 37)
+Arranque en frío (mediana de 3): 896 ms
+Memoria total (PSS): 40.1 MB
+Java heap: 8.1 MB
+Native heap: 17.1 MB
+Gráficos: 0.0 MB
+CPU del proceso durante el recorrido: 14.03 s en 75.4 s (18.6 % de un núcleo)
+Cuadros dibujados: 733
+Cuadros con jank: 321 (43.79%)
+Tiempo por cuadro p50 / p90 / p99: 34ms / 57ms / 150ms
+Hilo de UI lento: 234
+Cargas lentas de imágenes: 2
+
+Fila para la wiki:
+| Medium Phone | 17 (API 37) | 896 ms | 40.1 MB | 8.1 MB | 18.6 % | 321 (43.79%) | 34ms / 57ms / 150ms |

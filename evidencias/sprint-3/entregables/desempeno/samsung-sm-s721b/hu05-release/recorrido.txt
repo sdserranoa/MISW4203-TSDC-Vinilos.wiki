@@ -1,0 +1,18 @@
+Recorrido HU05: Abrir Coleccionistas, buscar «Manolo», limpiar la búsqueda, desplazarse, cambiar a Álbumes y volver a Coleccionistas (restauración de estado)
+Repeticiones: 3
+Pantalla final esperada (coleccionistas? registrados?): sí
+
+Acciones de cada repetición (calibradas en este dispositivo):
+  ["tap", 907, 2137, 2.0]
+  ["hide_kb", 1.0]
+  ["tap", 409, 419, 1.0]
+  ["text", "Manolo", 1.5]
+  ["hide_kb", 1.0]
+  ["tap", 968, 420, 1.0]
+  ["hide_kb", 1.0]
+  ["swipe", "up", 1.5]
+  ["swipe", "down", 1.5]
+  ["tap", 171, 2137, 1.5]
+  ["hide_kb", 1.0]
+  ["tap", 907, 2137, 1.5]
+  ["hide_kb", 1.0]

@@ -1,0 +1,16 @@
+Recorrido HU01: Abrir catálogo, buscar «Buscando», limpiar búsqueda, desplazarse por la cuadrícula, cambiar a Artistas y volver a Álbumes
+Repeticiones: 3
+Pantalla final esperada (Explora \d+ álbum): sí
+
+Acciones de cada repetición (calibradas en este dispositivo):
+  ["tap", 720, 532, 1.0]
+  ["text", "Buscando", 1.5]
+  ["hide_kb", 1.0]
+  ["tap", 1300, 490, 1.0]
+  ["hide_kb", 1.0]
+  ["swipe", "up", 1.5]
+  ["swipe", "down", 1.5]
+  ["tap", 720, 2308, 1.5]
+  ["hide_kb", 1.0]
+  ["tap", 230, 2308, 1.5]
+  ["hide_kb", 1.0]

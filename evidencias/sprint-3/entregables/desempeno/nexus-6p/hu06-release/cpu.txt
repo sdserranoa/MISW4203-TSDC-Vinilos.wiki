@@ -1,0 +1,5 @@
+PID: 11997
+Ticks de CPU (utime+stime): 122 -> 564 (CLK_TCK=100)
+Tiempo de CPU del proceso: 4.42 s
+Duración del recorrido: 62.5 s
+Uso promedio de CPU: 7.1 % de un núcleo

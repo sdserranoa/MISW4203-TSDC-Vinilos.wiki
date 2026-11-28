@@ -1,0 +1,7 @@
+Fabricante: Google
+Modelo: Medium Phone
+Android: 17 (API 37)
+RAM: 3.8 GB
+Pantalla: 1080x2400, densidad 420
+Versión de la app: 2.0
+Fecha: 2026-11-27 22:46

@@ -1,0 +1,14 @@
+Recorrido HU04: Abrir Artistas, entrar al detalle de «Rubén Blades», recorrer biografía y álbumes, abrir el coleccionista seguidor «Manolo Bellon», volver al artista y al catálogo
+Repeticiones: 3
+Pantalla final esperada (Explora \d+ álbum): sí
+
+Acciones de cada repetición (calibradas en este dispositivo):
+  ["tap", 539, 2137, 2.0]
+  ["hide_kb", 1.0]
+  ["tap", 482, 882, 2.5]
+  ["swipe", "up", 1.5]
+  ["tap", 158, 1810, 2.5]
+  ["back", 1.5]
+  ["back", 1.5]
+  ["tap", 171, 2137, 1.5]
+  ["hide_kb", 1.0]

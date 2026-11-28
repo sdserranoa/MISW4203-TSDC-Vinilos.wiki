@@ -1,0 +1,17 @@
+Recorrido HU08: Abrir un álbum, pulsar «+ Agregar canción», escribir nombre y duración, cancelar y regresar al catálogo
+Repeticiones: 3
+Pantalla final esperada (Explora \d+ álbum): sí
+
+Acciones de cada repetición (calibradas en este dispositivo):
+  ["tap", 281, 1299, 2.5]
+  ["drag", "up", 1.5]
+  ["tap", 817, 1497, 2.0]
+  ["tap", 410, 965, 1.0]
+  ["text", "CancionPrueba", 1.0]
+  ["hide_kb", 1.0]
+  ["tap", 436, 1298, 1.0]
+  ["text", "0420", 1.0]
+  ["hide_kb", 1.0]
+  ["back", 1.5]
+  ["back", 1.5]
+  ["hide_kb", 1.0]

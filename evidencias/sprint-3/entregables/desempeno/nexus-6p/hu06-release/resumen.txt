@@ -1,0 +1,15 @@
+Dispositivo: Nexus 6P · Android 6.0 (API 23)
+Arranque en frío (mediana de 3): 1085 ms
+Memoria total (PSS): 41.2 MB
+Java heap: 13.3 MB
+Native heap: 7.3 MB
+Gráficos: 0.0 MB
+CPU del proceso durante el recorrido: 4.42 s en 62.5 s (7.1 % de un núcleo)
+Cuadros dibujados: 977
+Cuadros con jank: 732 (74.92%)
+Tiempo por cuadro p50 / p90 / p99: - / 48ms / 61ms
+Hilo de UI lento: 324
+Cargas lentas de imágenes: 12
+
+Fila para la wiki:
+| Nexus 6P | 6.0 (API 23) | 1085 ms | 41.2 MB | 13.3 MB | 7.1 % | 732 (74.92%) | - / 48ms / 61ms |

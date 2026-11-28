@@ -1,0 +1,15 @@
+Recorrido HU02: Abrir «Buscando América», desplazarse por las canciones, pestaña Intérpretes, abrir el artista, volver, pestaña Comentarios, desplazarse y regresar al catálogo
+Repeticiones: 3
+Pantalla final esperada (Explora \d+ álbum): sí
+
+Acciones de cada repetición (calibradas en este dispositivo):
+  ["tap", 357, 1588, 2.5]
+  ["swipe", "up", 1.5]
+  ["swipe", "down", 1.5]
+  ["drag", "up", 1.5]
+  ["tap", 546, 1639, 1.0]
+  ["tap", 220, 2065, 2.5]
+  ["back", 1.5]
+  ["tap", 910, 1639, 1.0]
+  ["swipe", "up", 1.5]
+  ["back", 1.5]

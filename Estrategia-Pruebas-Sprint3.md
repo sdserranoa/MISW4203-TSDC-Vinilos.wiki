@@ -4,9 +4,9 @@
 
 # Estrategia de pruebas · Sprint 3
 
-**Versión 3.0** · noviembre de 2026 · actualiza la [estrategia del Sprint 2](Estrategia-Pruebas-Sprint2) para la iteración 3.
+**Documento completo:** [PDF](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/2026-11-28_estrategia-pruebas-vinilos-v3.0.pdf) · [Word](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/2026-11-28_estrategia-pruebas-vinilos-v3.0.docx) · versión 3.0 · noviembre de 2026
 
-El inventario, los resultados y los defectos están en [Artefactos de prueba](Sprint-3-Artefactos-de-prueba). La ejecución de cada tipo de prueba no funcional está en [Revisión de accesibilidad](Sprint-3-Revision-de-accesibilidad), [Pruebas de reconocimiento](Sprint-3-Pruebas-de-reconocimiento) y [Análisis de desempeño](Sprint-3-Analisis-de-desempeno).
+Esta página resume el documento. El inventario, los resultados y los defectos están en [Artefactos de prueba](Sprint-3-Artefactos-de-prueba). La ejecución de cada tipo de prueba no funcional está en [Revisión de accesibilidad](Sprint-3-Revision-de-accesibilidad), [Pruebas de reconocimiento](Sprint-3-Pruebas-de-reconocimiento) y [Análisis de desempeño](Sprint-3-Analisis-de-desempeno).
 
 ## Enfoque de la iteración 3
 

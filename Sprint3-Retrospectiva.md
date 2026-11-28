@@ -2,7 +2,7 @@
 
 ---
 
-El equipo realizó la retrospectiva usando la metodología de Estrella de mar. Durante la tercera iteración de desarrollo, el trabajo fue óptimo. Se mantuvo la buena comunicación y el trabajo en equipo. Se logró repartir el trabajo de manera óptima con tiempo, se tuvo tiempo suficiente para la documentación, y no se presentó ningún imprevisto.
+El equipo realizó la retrospectiva usando la metodología de Estrella de mar. Durante la tercera iteración de desarrollo, el trabajo fue óptimo. Se mantuvo la buena comunicación y el trabajo en equipo. Se logró repartir el trabajo de manera óptima con tiempo, se tuvo tiempo suficiente para la documentación, y no se presentó ningún imprevisto. De la estrella de mar, lo único negativo a resaltar es que se recomienda no asumir tareas nuevas hasta no haber finalizado completamente las anteriores. Se considera que el proyecto finaliza de forma satisfactoria.
 
 ## Datos
 

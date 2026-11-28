@@ -1,0 +1,14 @@
+HU01 · Accessibility Scanner 2.5.1 · 2026-11-28 11:59
+4 suggestions
+Element 1
+[45,724][518,1571]
+Unexposed Text
+Possible text detected: Rubén Blades y Seis del Sotar
+Unexposed Text
+Possible text detected: AMERICA
+Element 2
+[563,724][1035,1502]
+Unexposed Text
+Possible text detected: FANIA
+Unexposed Text
+Possible text detected: eman and his muzsi

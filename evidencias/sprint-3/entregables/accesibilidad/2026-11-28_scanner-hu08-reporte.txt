@@ -1,0 +1,6 @@
+HU08 · Accessibility Scanner 2.5.1 · 2026-11-28 12:01
+1 suggestion
+Element 1
+[354,1513][727,1581]
+Text contrast
+Consider increasing this item's text foreground to background contrast ratio.

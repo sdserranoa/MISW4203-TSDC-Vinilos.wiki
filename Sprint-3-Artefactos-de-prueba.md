@@ -77,6 +77,7 @@ Código: [`app/src/androidTest`](https://github.com/sdserranoa/MISW4203-TSDC-Vin
 | Medium Phone · API 37 | Monkey, 3 corridas de 3000 eventos | 9000 eventos | 0 cierres · 0 ANR | — | ✅ Aprobado |
 | Medium Phone · API 37 | RIP, exploración sistemática | 3 corridas, 19 estados en la final | 0 cierres · 0 ANR | — | ✅ Aprobado |
 | Xiaomi POCO X6 Pro · Android 16 | Accessibility Scanner | 4 pantallas (HU02, HU04, HU06 y HU07) | 7 hallazgos corregidos · 3 justificados | — | ✅ Corregido |
+| Samsung Galaxy S24 FE · Android 17 | Accessibility Scanner 2.5.1 | 4 pantallas (HU01, HU03, HU05 y HU08) | Sin defectos · 5 sugerencias justificadas | — | ✅ Aprobado |
 | JVM | Android Lint (`lintDebug`) | — | 0 errores | — | ✅ Aprobado |
 | Galaxy S24 FE, Medium Phone y Nexus 6P | Perfilamiento de desempeño (8 historias × 3 dispositivos) | 24 | 24 | 0 | ✅ Aprobado |
 

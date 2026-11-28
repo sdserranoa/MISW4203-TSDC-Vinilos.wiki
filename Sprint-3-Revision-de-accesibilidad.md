@@ -6,7 +6,7 @@
 
 **Iteración:** Sprint 3 (Semanas 7 y 8) · **Estándar Evaluado:** WCAG 2.1 (Nivel AA)  
 **Herramientas de Auditoría:** Google Accessibility Scanner (Prueba de Accesibilidad v14.x) · Android Studio Lint (Android SDK) · Robolectric & Compose Test Rule Suite  
-**Dispositivo de Evaluación Física:** Xiaomi POCO X6 Pro (Android 16 / HyperOS 2.0, resolución 1220×2712, 440 dpi)  
+**Dispositivos de Evaluación Física:** Xiaomi POCO X6 Pro (Android 16 / HyperOS 2.0, resolución 1220×2712, 440 dpi) para HU02, HU04, HU06 y HU07 · Samsung Galaxy S24 FE (Android 17, 1080×2340) con Accessibility Scanner 2.5.1 para HU01, HU03, HU05 y HU08  
 **Fecha de Ejecución:** Noviembre de 2026 sobre la rama `develop` / `feature/accesibilidad`
 
 ---
@@ -16,10 +16,10 @@
 En el marco del Sprint 3, cuyo foco es la **accesibilidad, usabilidad y consolidación del producto**, se llevó a cabo una auditoría integral tanto **estática** (reglas de Android Lint) como **dinámica** (escaneo visual y semántico en pantalla con la herramienta oficial de Google) sobre los flujos de *Vinilos*.
 
 ### Métricas Globales de la Auditoría
-- **Pantallas auditadas:** 4 flujos principales (Detalle de Artista, Detalle de Álbum, Detalle de Coleccionista y Creación de Álbum).
+- **Pantallas auditadas:** 8, una por historia de usuario: Detalle de Artista, Detalle de Álbum, Detalle de Coleccionista y Creación de Álbum (sección 3.1 a 3.4), y Catálogo de álbumes, Listado de artistas, Listado de coleccionistas y Agregar canción (sección 3.5).
 - **Incidencias de código reportadas:** 7 defectos reales (contrastes bajo norma, duplicidad de etiquetas y controles sin descripción).
 - **Tasa de resolución:** **100% de los defectos corregidos** en Jetpack Compose.
-- **Falsos positivos justificados:** 3 advertencias asociadas al motor de OCR del escáner sobre carátulas de vinilo comerciales y elementos decorativos (justificados bajo WCAG 2.1).
+- **Falsos positivos justificados:** 8 advertencias: 6 del motor de OCR del escáner sobre carátulas de vinilo comerciales, 1 de contraste en un elemento decorativo y 1 de contraste en un botón deshabilitado (justificados bajo WCAG 2.1).
 - **Pruebas de no regresión:** **982 pruebas unitarias y de interfaz** ejecutadas exitosamente (`BUILD SUCCESSFUL`).
 - **Análisis estático final:** **0 errores de accesibilidad** en `lintDebug`.
 
@@ -166,6 +166,24 @@ Text(
 
 ---
 
+### 3.5. HU01, HU03, HU05 y HU08 · Catálogo, listados y Agregar canción
+
+Escaneo con Accessibility Scanner 2.5.1 (opción *Snapshot*) en el **Samsung Galaxy S24 FE (Android 17)**, el 28 de noviembre de 2026, sobre `develop` con las correcciones del sprint y la API BackVynils real.
+
+| Historia · Pantalla | Resultado del Scanner | Interpretación |
+| :--- | :---: | :--- |
+| **HU01** · Catálogo de álbumes (`AlbumListScreen`) | 4 sugerencias | Todas son «Unexposed Text» del OCR sobre las carátulas de *Buscando América* y *Poeta del pueblo*: el mismo falso positivo de la sección 4 |
+| **HU03** · Listado de artistas (`ArtistListScreen`) | **Sin sugerencias** | — |
+| **HU05** · Listado de coleccionistas (`CollectorListScreen`) | **Sin sugerencias** | — |
+| **HU08** · Agregar canción (`AddTrackScreen`), formulario vacío | 1 sugerencia | «Text contrast» en «+ Asociar Canción», que está deshabilitado hasta completar el formulario (sección 4) |
+| **HU08** · Agregar canción, formulario completo | **Sin sugerencias** | Con el botón habilitado no hay hallazgos de contraste |
+
+| HU01 · Resultado | HU03 · Pantalla escaneada | HU05 · Pantalla escaneada | HU08 · Formulario vacío | HU08 · Formulario completo |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu01-resultado.png" width="160" alt="Resultado del Scanner en el catálogo"><br><sub>[📄 Reporte](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu01-reporte.txt) · [Lista](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu01-lista.png)</sub> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu03-pantalla.png" width="160" alt="Listado de artistas escaneado"><br><sub>[📄 Reporte](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu03-reporte.txt) · [Resultado](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu03-resultado.png)</sub> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu05-pantalla.png" width="160" alt="Listado de coleccionistas escaneado"><br><sub>[📄 Reporte](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu05-reporte.txt) · [Resultado](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu05-resultado.png)</sub> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu08-resultado.png" width="160" alt="Resultado del Scanner en Agregar canción"><br><sub>[📄 Reporte](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu08-reporte.txt) · [Lista](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu08-lista.png)</sub> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu08b-pantalla.png" width="160" alt="Agregar canción con el formulario completo"><br><sub>[📄 Reporte](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu08b-reporte.txt) · [Resultado](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/2026-11-28_scanner-hu08b-resultado.png)</sub> |
+
+---
+
 ## 4. Análisis y Justificación de Falsos Positivos
 
 El escáner de accesibilidad de Google incorpora un motor de OCR automático que generó advertencias no aplicables al código:
@@ -174,11 +192,14 @@ El escáner de accesibilidad de Google incorpora un motor de OCR automático que
 | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/screenshot_MISW4203-TSDC-Vinilos_%5B123%2C440%5D%5B838%2C1155%5D_12884901902_2026-11-19-18_33_38.png" width="220" alt="OCR Blades"><br><sub>[📄 Reporte OCR Blades](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/report_MISW4203-TSDC-Vinilos_%5B123%2C440%5D%5B838%2C1155%5D_12884901902_2026-11-19-18_33_38.txt)</sub> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/screenshot_MISW4203-TSDC-Vinilos_%5B636%2C858%5D%5B1168%2C1741%5D_12884901910_2026-11-19-18_32_51.png" width="220" alt="OCR Fania"><br><sub>[📄 Reporte OCR Fania](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/accesibilidad/report_MISW4203-TSDC-Vinilos_%5B636%2C858%5D%5B1168%2C1741%5D_12884901910_2026-11-19-18_32_51.txt)</sub> |
 
-1. **"Texto no expuesto" sobre carátulas de vinilos (`"D utén Blaes..."`, `"ANIA"`, `"FINIA"`, `"AMERICA"`):**
+1. **"Texto no expuesto" sobre carátulas de vinilos (`"D utén Blaes..."`, `"ANIA"`, `"FINIA"`, `"AMERICA"`; en el catálogo de HU01, `"AMERICA"` y `"FANIA"`):**
    - *Explicación Técnica:* El OCR intentó transcribir letras serigrafiadas en el diseño artístico de carátulas fotográficas reales.
    - *Justificación WCAG 2.1 (Criterio 1.1.1):* Todas las carátulas cuentan con su atributo `contentDescription` descriptivo (*"Carátula del álbum..."*). La norma exime expresamente de transcribir tipografías impresas que forman parte de una obra artística o comercial.
 2. **"Contraste de imagen (1.24:1)" sobre mockup de vinilo:**
    - *Justificación WCAG 2.1 (Criterio 1.4.11):* El disco que asoma tras la carátula es un elemento puramente estético/decorativo, exento de requisitos de contraste.
+3. **"Contraste de texto" en el botón «+ Asociar Canción» (HU08):**
+   - *Explicación Técnica:* El botón se muestra atenuado mientras el nombre y la duración de la canción no son válidos, para indicar que todavía no se puede enviar.
+   - *Justificación WCAG 2.1 (Criterio 1.4.3):* El texto de un componente de interfaz inactivo no tiene requisito de contraste. Con el formulario completo y el botón habilitado, el Scanner no reporta sugerencias (sección 3.5).
 
 ---
 

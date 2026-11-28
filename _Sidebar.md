@@ -51,7 +51,6 @@
   - [Diseño Arquitectónico Sprint3](Diseno-Arquitectonico-Sprint3)
   - [Estrategia de Pruebas Sprint3](Estrategia-Pruebas-Sprint3)
   - [Artefactos de prueba](Sprint-3-Artefactos-de-prueba)
-  - [Sesión E2E manual](Sprint-3-Sesion-E2E-manual)
   - [Revisión de accesibilidad](Sprint-3-Revision-de-accesibilidad)
   - [Pruebas de reconocimiento](Sprint-3-Pruebas-de-reconocimiento)
   - [Análisis de desempeño](Sprint-3-Analisis-de-desempeno)

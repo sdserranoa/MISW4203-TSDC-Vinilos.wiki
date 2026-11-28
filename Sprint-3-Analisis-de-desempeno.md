@@ -581,13 +581,18 @@ Detalle técnico: [Sprint 2 · HU08](Sprint-2-Analisis-de-desempeno#hu08--addtra
 | **Pasos** | 1. En el catálogo, tocar el buscador y cerrar el teclado con Atrás; el cursor queda en el campo. 2. Tocar la pestaña **Artistas**. También ocurre al cancelar **Agregar canción** y volver al catálogo. |
 | **Esperado** | La pantalla destino se muestra sin teclado; el buscador solo toma el foco si el usuario lo toca. |
 | **Obtenido** | El buscador de la pantalla destino recibe el foco y se abre el teclado. |
-| **Causa probable** | Antes de Android 9, cuando el elemento enfocado sale de la pantalla, Android entrega el foco al primer elemento enfocable de la ventana, que en estas pantallas es el buscador. |
+| **Causa** | Antes de Android 9, cuando el elemento enfocado sale de la pantalla, Android entrega el foco al primer elemento enfocable de la ventana. Esa era la vista de Compose, que a su vez enfocaba el buscador de la pantalla nueva. |
+| **Corrección** | En `MainActivity`, la vista de Compose queda dentro de un contenedor enfocable (`FOCUS_BEFORE_DESCENDANTS`, sin relevancia para accesibilidad) que recibe ese foco. Los campos siguen enfocándose al tocarlos (PR [#126](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/pull/126)). |
 | **Issue asociado** | [#124](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/issues/124) |
-| **Estado** | Abierto. |
+| **Estado** | **Corregido y cerrado.** Verificado en el Nexus 6P con el [script de reproducción](https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/desempeno/defecto/2026-11-28_repro-d03.py): el teclado queda cerrado al llegar a Artistas (`mInputShown=false`, antes `true`). Las 22 pruebas E2E pasan en los 3 dispositivos. |
 
 | 1 · Catálogo con el cursor en el buscador | 2 · Artistas con el teclado abierto | 3 · Agregar canción | 4 · De vuelta en el catálogo |
 |:-:|:-:|:-:|:-:|
 | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/desempeno/defecto/2026-11-27_a6-foco-1-albumes-teclado-cerrado.png" width="170" alt="Catálogo en Android 6.0 con el cursor en el buscador"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/desempeno/defecto/2026-11-27_a6-foco-2-artistas-teclado-abierto.png" width="170" alt="Listado de artistas con el teclado abierto"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/desempeno/defecto/2026-11-27_a6-foco-3-agregar-cancion.png" width="170" alt="Formulario Agregar canción"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/desempeno/defecto/2026-11-27_a6-foco-4-catalogo-teclado-abierto.png" width="170" alt="Catálogo con el teclado abierto al volver"> |
+
+| Antes · Android 6.0 | Corregido · Android 6.0 |
+|:-:|:-:|
+| <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/desempeno/defecto/2026-11-28_a6-d03-antes-artistas.png" width="170" alt="Artistas con el buscador enfocado antes de la corrección"> | <img src="https://raw.githubusercontent.com/wiki/sdserranoa/MISW4203-TSDC-Vinilos/evidencias/sprint-3/entregables/desempeno/defecto/2026-11-28_a6-d03-corregido-artistas.png" width="170" alt="Artistas sin foco ni teclado después de la corrección"> |
 
 
 ### D-04 · La pantalla Agregar canción muestra el título «Nuevo Álbum»

@@ -41,6 +41,8 @@ Planeación actualizada tras sprint 1:
 
 ## Sprint 3
 
+No se planean historias nuevas: las 8 historias del MVP (47 PHU) quedaron implementadas en el Sprint 2. El sprint se dedica a la accesibilidad, las pruebas de reconocimiento, el perfilamiento en dispositivos y la consolidación del producto. Detalle en [Planeación sprint 3](Sprint3-Planeacion).
+
 ---
 
 | Anterior | Volver a | Siguiente |

@@ -24,7 +24,7 @@ Consolidar el MVP con las 8 historias de usuario, aplicar buenas prácticas de a
 | Diseño arquitectónico | [Diseño arquitectónico](Diseno-Arquitectonico-Sprint3) | Listo |
 | Estrategia de pruebas | [Estrategia de pruebas](Estrategia-Pruebas-Sprint3) | Listo |
 | Artefactos de prueba (detalle abajo) | [Artefactos de prueba](Sprint-3-Artefactos-de-prueba) | Listo |
-| Retrospectiva del Sprint 3 | Página `Sprint3-Retrospectiva` | Pendiente |
+| Retrospectiva del Sprint 3 | [Retrospectiva](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint3-Retrospectiva) | Listo |
 
 ### Artefactos de prueba de este sprint
 

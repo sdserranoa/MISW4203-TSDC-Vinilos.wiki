@@ -32,7 +32,7 @@ Según el acta, las actividades se desarrollan en equipo, sin compromisos indivi
 | Perfilamiento de desempeño en dispositivos | Jueves 26 de noviembre ([Acta semana 8](Sprint-3-Acta-semana-8)) | [Análisis de desempeño](Sprint-3-Analisis-de-desempeno) |
 | Artefactos de prueba y reporte de defectos | Semana 8 | [Artefactos de prueba](Sprint-3-Artefactos-de-prueba) |
 | Release de la versión 3.0 con el APK | Domingo 29 de noviembre | [Release y APK](Release-Sprint3) |
-| Retrospectiva del Sprint 3 | Sábado 28 de noviembre ([Acta semana 8](Sprint-3-Acta-semana-8)) | Página `Sprint3-Retrospectiva` |
+| Retrospectiva del Sprint 3 | Sábado 28 de noviembre ([Acta semana 8](Sprint-3-Acta-semana-8)) | [Retrospectiva](https://github.com/sdserranoa/MISW4203-TSDC-Vinilos/wiki/Sprint3-Retrospectiva) |
 
 ## Historias de usuario del MVP
 
